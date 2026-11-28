@@ -282,7 +282,10 @@ export const C27 = {
     const sel =
       "a[href],button:not([disabled]),input:not([type=hidden]):not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex]:not([tabindex='-1'])";
     const total = await page.evaluate((sel) => {
-      for (const e of document.querySelectorAll(sel)) delete e.__v3seen;
+      for (const e of document.querySelectorAll(sel)) {
+        delete e.__v3seen;
+        delete e.__v3sig;
+      }
       return [...document.querySelectorAll(sel)].filter(
         (e) => window.__v3.vis(e) && !e.closest("[aria-hidden=true],[inert]"),
       ).length;
@@ -292,6 +295,8 @@ export const C27 = {
     let first = null;
     let steps = 0;
     let wrapped = false;
+    let prevKey = null;
+    let segSteps = 0;
     await page.evaluate(() => {
       document.activeElement?.blur?.();
       window.scrollTo(0, 0);
@@ -325,9 +330,15 @@ export const C27 = {
           parseFloat(c.outlineWidth) > 0 &&
           window.__v3.rgba(c.outlineColor)[3] > 0;
         const withFocus = sig();
-        e.blur();
-        const without = sig();
-        e.focus({ preventScroll: true });
+        let without = withFocus;
+        /* Blur and refocus once per element: refocusing a native date box sends it back to
+           its first field, so doing it on every visit would hold focus there forever. */
+        if (!e.__v3sig) {
+          e.__v3sig = true;
+          e.blur();
+          without = sig();
+          e.focus({ preventScroll: true });
+        }
         const r = e.getBoundingClientRect();
         /* Each element keeps its own identity: label plus position collided in a sideways
            scroll strip, where every item scrolls into the same spot as focus moves (a false
@@ -337,9 +348,16 @@ export const C27 = {
           key: "#" + e.__v3id + " " + window.__v3.label(e) + "@" + Math.round(r.left) + "," + Math.round(r.top + scrollY),
           visible: outline || withFocus !== without || c.boxShadow !== "none",
           label: window.__v3.label(e),
+          /* A native date or time box takes several Tab stops of its own (month, day, year,
+             the picker button) with focus on the same element, then moves on: not a trap
+             (BerkelMD Homes date chooser, 2026-11-28). */
+          seg: e.tagName === "INPUT" && /^(date|time|datetime-local|month|week)$/.test(e.type),
         };
       });
       if (info.skip) continue;
+      if (info.seg && info.key === prevKey && ++segSteps < 8) continue;
+      if (info.key !== prevKey) segSteps = 0;
+      prevKey = info.key;
       if (info.body) {
         if (i > 0) {
           wrapped = true;
@@ -371,6 +389,9 @@ export const C27 = {
               /* Inside a closed <details> (other than its own summary) a control is not shown
                  and is skipped by Tab, even when a style still gives it a layout box. */
               !(e.closest("details:not([open])") && e.closest("details:not([open])").querySelector(":scope > summary") !== e) &&
+              /* Radio buttons are one Tab stop per group; arrow keys move inside it. A group
+                 that was reached counts every one of its buttons as reached. */
+              !(e.type === "radio" && e.name && [...document.getElementsByName(e.name)].some((x) => x.__v3seen)) &&
               e.tabIndex >= 0,
           )
           .map((e) => window.__v3.label(e)),
