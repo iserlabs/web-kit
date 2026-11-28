@@ -462,6 +462,26 @@ describe("decisions, baseline and printing", () => {
     expect(strip.status).toBe("PASS");
   }, 60000);
 
+  it("real-site regression: light text on a scrim layer over a photo is not measured against white", async () => {
+    const scrim = await runOne(
+      server,
+      browser,
+      "C44",
+      doc(
+        `<header class="bar"><a href="/">BerkelMD Homes on the photo</a></header><p>A plain paragraph with enough words to measure.</p>`,
+        ".bar{position:relative;color:#f2eee4}.bar a{color:#f2eee4}.bar::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#111,#222)}",
+      ),
+    );
+    expect(scrim.status).toBe("PASS");
+    const plain = await runOne(
+      server,
+      browser,
+      "C44",
+      doc(`<header><a href="/">BerkelMD Homes on white</a></header>`, "header a{color:#f2eee4}"),
+    );
+    expect(plain.status).toBe("FAIL");
+  }, 60000);
+
   it("real-site regression: a native date box and a radio group are not a trap or unreachable", async () => {
     const form = await runOne(
       server,

@@ -54,6 +54,13 @@ export const INPAGE = String.raw`(() => {
     for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
       const cs = getComputedStyle(e);
       if (cs.backgroundImage && cs.backgroundImage !== 'none') return null;
+      /* A scrim drawn in a ::before or ::after layer (a gradient over the hero photo) is a
+         background image too: the text sits on the photo, not on the page color behind it
+         (BerkelMD Homes header, 15:1 measured on pixels, 2026-11-28). */
+      for (const pe of ['::before', '::after']) {
+        const ps = getComputedStyle(e, pe);
+        if (ps.content !== 'none' && ps.backgroundImage && ps.backgroundImage !== 'none') return null;
+      }
       const c = rgba(cs.backgroundColor);
       if (c[3] > 0) { stack.push(c); if (c[3] >= 0.999) break; }
     }
