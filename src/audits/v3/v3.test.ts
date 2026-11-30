@@ -497,6 +497,21 @@ describe("decisions, baseline and printing", () => {
     expect(two.status).toBe("FAIL");
   }, 60000);
 
+  it("real-site regression: an autofocused field does not hide the skip link before it", async () => {
+    /* A sign-in page with autofocus: blur() alone leaves Tab's starting point on the field, so the
+       walk began after the skip link and called it unreachable (a sign-in door, 2026-11-30). */
+    const r = await runOne(
+      server,
+      browser,
+      "C27",
+      doc(
+        '<a class="skip" href="#main">Skip to content</a><form><label for="p">Password</label><input id="p" type="password" autofocus><button>Open</button></form>',
+        ".skip{position:absolute;left:-9999px}.skip:focus{left:8px}",
+      ),
+    );
+    expect(r.status).toBe("PASS");
+  }, 60000);
+
   it("real-site regression: a link inside a closed details box is not unreachable", async () => {
     const r = await runOne(
       server,
