@@ -79,3 +79,74 @@ export const columbusBrand: GuideBrand = {
   cachePrefix: "columbus-guides",
   labels: { emergencies: "In an emergency", copyButton: "Copy password" },
 };
+
+/** Peak Experience: the live guide's own palette and faces (peakhouse.html), for the kit's renders. */
+export const peakBrand: GuideBrand = {
+  id: "peak",
+  name: "Peak Experience",
+  wordmark: { kind: "text", text: "Peak Experience", face: "display" },
+  faces: {
+    display: { family: "Libre Caslon Display", fallback: "Georgia, serif", weight: 400 },
+    head: { family: "Libre Caslon Display", fallback: "Georgia, serif", weight: 400 },
+    text: { family: "Hanken Grotesk", fallback: "Arial, sans-serif", weight: 400, strong: 500 },
+    figure: { family: "Geist Mono", fallback: "ui-monospace, monospace", weight: 400, large: 400 },
+  },
+  ink: "#141413",
+  sec: "#3a3936",
+  accent: "#8a6a35",
+  accentText: "#7a5c2b",
+  onPhoto: "#ffffff",
+  button: { fill: "#141413", ink: "#f7f5f1", doneFill: "#e6c98f", doneInk: "#141413" },
+  fields: {
+    arrival: "#f1ead9",
+    first: "#f7f5f1",
+    house: "#fbf7ee",
+    know: "#f7f5f1",
+    rules: "#fbf7ee",
+    out: "#f7f5f1",
+    near: "#fbf7ee",
+    paper: "#f7f5f1",
+  },
+  phone: "allowed",
+  cachePrefix: "peak-guides",
+  labels: { copyButton: "Copy password", coverDoor: "Front door" },
+};
+
+/** Roam North Stays at Euclid Grand: the site's locked colors and faces (DECISIONS.md, 2026-12-01). */
+export const euclidBrand: GuideBrand = {
+  id: "euclid",
+  name: "Roam North Stays at Euclid Grand",
+  wordmark: { kind: "text", text: "Roam North Stays at Euclid Grand", face: "display" },
+  mark: { src: "media/mark.png", width: 138, height: 144 },
+  faces: {
+    display: { family: "Source Serif 4", fallback: "Georgia, serif", weight: 400 },
+    head: { family: "Source Serif 4", fallback: "Georgia, serif", weight: 400 },
+    text: { family: "Source Sans 3", fallback: "Arial, sans-serif", weight: 400, strong: 600 },
+    figure: {
+      family: "Source Serif 4",
+      fallback: "Georgia, serif",
+      weight: 400,
+      large: 400,
+      numeric: "lining-nums tabular-nums",
+    },
+  },
+  ink: "#313131",
+  sec: "#4f463d",
+  accent: "#3f5a6b",
+  accentText: "#3f5a6b",
+  onPhoto: "#ffffff",
+  button: { fill: "#3f5a6b", ink: "#fcfaf6", doneFill: "#313131", doneInk: "#fcfaf6" },
+  fields: {
+    arrival: "#f3eee7",
+    first: "#fcfaf6",
+    house: "#f3eee7",
+    know: "#fcfaf6",
+    rules: "#f3eee7",
+    out: "#fcfaf6",
+    near: "#f3eee7",
+    paper: "#fcfaf6",
+  },
+  phone: "allowed",
+  cachePrefix: "euclid-guides",
+  labels: { coverDoor: "Door code and KeyCafe code" },
+};

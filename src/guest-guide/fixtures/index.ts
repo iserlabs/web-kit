@@ -1,7 +1,7 @@
 import type { GuideBrand } from "../brand";
 import type { Approval } from "../copy";
 import type { GuideModel } from "../model";
-import { columbusBrand, sunMountainBrand } from "./brands";
+import { columbusBrand, euclidBrand, peakBrand, sunMountainBrand } from "./brands";
 import { columbus52Fixture } from "./columbus-52";
 import {
   longNameFixture,
@@ -10,11 +10,15 @@ import {
   unknownsFixture,
   wifiInMessageFixture,
 } from "./edge";
+import { euclid243Fixture } from "./euclid-243";
+import { peakHouseFixture } from "./peak-house";
 import { yaleFixture } from "./yale";
 
-export { columbusBrand, sunMountainBrand } from "./brands";
+export { columbusBrand, euclidBrand, peakBrand, sunMountainBrand } from "./brands";
 export { columbus52Fixture } from "./columbus-52";
 export * from "./edge";
+export { euclid243Fixture } from "./euclid-243";
+export { peakHouseFixture } from "./peak-house";
 export { yaleFixture } from "./yale";
 
 /** The day every fixture is validated against. */
@@ -57,3 +61,21 @@ export const FIXTURES: Fixture[] = [
   { id: "wifi-in-message", model: wifiInMessageFixture, brand: sunMountainBrand },
   { id: "unknowns", model: unknownsFixture, brand: sunMountainBrand },
 ];
+
+/** The day the template fixtures (peak-house, euclid-243) were ported and are validated against. */
+export const TEMPLATE_FIXTURE_TODAY = "2026-12-02";
+
+/** One real house per look: each renders in every template (sms, peak, euclid). */
+export const TEMPLATE_FIXTURES: Fixture[] = [
+  { id: "yale", model: yaleFixture, brand: sunMountainBrand },
+  { id: "peak-house", model: peakHouseFixture, brand: peakBrand },
+  { id: "euclid-243", model: euclid243Fixture, brand: euclidBrand },
+];
+
+/** The fixture brands by id, for the guide-build CLI. */
+export const FIXTURE_BRANDS: Record<string, GuideBrand> = {
+  "sun-mountain": sunMountainBrand,
+  columbus: columbusBrand,
+  peak: peakBrand,
+  euclid: euclidBrand,
+};

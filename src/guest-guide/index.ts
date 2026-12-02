@@ -51,15 +51,21 @@ export {
   iconText,
 } from "./manifest";
 export type {
+  AreaV2,
   ChapterId,
+  ClosingV2,
   ContactV2,
   CoverGroup,
   CoverV2,
   DisplayFact,
+  GlanceFact,
+  GroupInfo,
   GuideModel,
+  Interlude,
   ItemV2,
   LinkItem,
   LookV2,
+  MapPlate,
   PhotoV2,
   PickV2,
   PriceTable,
@@ -69,6 +75,7 @@ export type {
   Unknown,
   UnknownItem,
   VideoV2,
+  WalkStep,
   WifiV2,
 } from "./model";
 export { CHAPTER_ORDER, isUnknown, itemKey, kebab, RESERVED_REFS } from "./model";
