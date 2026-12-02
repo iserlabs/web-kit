@@ -138,5 +138,6 @@ html.ready .bar{transition:background-color .3s}
  .first > .wrap{overflow-y:auto;max-width:none;width:100%;padding-bottom:24px}
  .bar{right:50%}
 }
+@media (orientation:portrait) and (max-height:700px){.photo h1{font-size:var(--s5)}}
 @media print{.bar,.sheet,.acts{display:none}body{padding-bottom:0}.first{min-height:0}}
 `;
