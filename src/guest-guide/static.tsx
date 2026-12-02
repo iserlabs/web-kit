@@ -8,6 +8,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { AlpenglowGuide, type AlpenglowGuideProps } from "./alpenglow/guide";
 import { type GuideHeadInput, guideHead } from "./alpenglow/head";
+import { renderEuclidHtml } from "./euclid/render";
+import type { GuideModel } from "./model";
+import { renderPeakHtml } from "./peak/render";
 
 /** A self-hosted font file. Fallback metrics keep the swap from moving the page (CLS under 0.05). */
 export type FontFile = {
@@ -29,14 +32,32 @@ export type FontFile = {
 export type RenderGuideHtmlOptions = AlpenglowGuideProps & {
   head: Omit<GuideHeadInput, "plan" | "brand" | "imageUrl">;
   fonts?: FontFile[];
+  /** The model the plan was made from. The peak and euclid looks read it; sms needs only the plan. */
+  model?: GuideModel;
 };
+
+/** The guide looks, picked by name at build time. All three render the same model and plan. */
+export const TEMPLATES = ["sms", "peak", "euclid"] as const;
+export type TemplateName = (typeof TEMPLATES)[number];
+
+export const isTemplate = (t: unknown): t is TemplateName =>
+  typeof t === "string" && (TEMPLATES as readonly string[]).includes(t);
+
+/** A template name the kit does not have. */
+export class UnknownTemplateError extends Error {
+  constructor(name: string) {
+    super(`unknown template "${name}": use ${TEMPLATES.join(", ")}`);
+    this.name = "UnknownTemplateError";
+  }
+}
 
 const ATTR = /["<>&]/g;
 const esc = (s: string) =>
   s.replace(ATTR, (c) => ({ '"': "&quot;", "<": "&lt;", ">": "&gt;", "&": "&amp;" })[c] ?? c);
 const SAFE_CSS = /^[^;{}<>\\"]*$/;
 
-function fontCss(fonts: FontFile[]): string {
+/** The @font-face rules for self-hosted faces, each value checked as safe CSS. */
+export function fontFaceCss(fonts: FontFile[]): string {
   const out: string[] = [];
   const fallbacks = new Set<string>();
   for (const f of fonts) {
@@ -58,8 +79,37 @@ function fontCss(fonts: FontFile[]): string {
   return out.join("");
 }
 
-/** One complete HTML document for a guide. Same input, same bytes: no clock, no randomness. */
-export function renderGuideHtml(o: RenderGuideHtmlOptions): string {
+/**
+ * One complete HTML document for a guide, in the look picked by name: "sms"
+ * (Alpenglow, the default), "peak" or "euclid". Same input, same bytes: no
+ * clock, no randomness. An unknown name throws UnknownTemplateError.
+ */
+export function renderGuideHtml(
+  o: RenderGuideHtmlOptions,
+  pick: { template?: string } = {},
+): string {
+  const template = pick.template ?? "sms";
+  if (!isTemplate(template)) throw new UnknownTemplateError(template);
+  if (template === "sms") return renderSmsHtml(o);
+  if (!o.model) throw new Error(`the ${template} template reads the model: pass it as model`);
+  const input = {
+    plan: o.plan,
+    model: o.model,
+    brand: o.brand,
+    head: {
+      canonical: o.head.canonical,
+      title: o.head.title,
+      description: o.head.description,
+      ogImage: o.head.ogImage,
+    },
+    nonce: o.nonce,
+    fonts: o.fonts,
+  };
+  return template === "peak" ? renderPeakHtml(input) : renderEuclidHtml(input);
+}
+
+/** The Alpenglow ("sms") document, unchanged. */
+function renderSmsHtml(o: RenderGuideHtmlOptions): string {
   const h = guideHead({ ...o.head, plan: o.plan, brand: o.brand, imageUrl: o.imageUrl });
   const n = o.nonce ? ` nonce="${esc(o.nonce)}"` : "";
   const fonts = o.fonts ?? [];
@@ -94,8 +144,9 @@ export function renderGuideHtml(o: RenderGuideHtmlOptions): string {
       .map(
         (f) => `<link rel="preload" as="font" type="font/woff2" href="${esc(f.src)}" crossorigin>`,
       ),
-    ...(fonts.length ? [`<style${n}>${fontCss(fonts)}</style>`] : []),
+    ...(fonts.length ? [`<style${n}>${fontFaceCss(fonts)}</style>`] : []),
   ].join("\n");
-  const body = renderToStaticMarkup(<AlpenglowGuide {...o} />);
+  const { model: _model, ...props } = o;
+  const body = renderToStaticMarkup(<AlpenglowGuide {...props} />);
   return `<!doctype html>\n<html lang="en">\n<head>\n${head}\n</head>\n<body style="margin:0;background:${esc(o.brand.fields.paper)}">\n${body}\n</body>\n</html>\n`;
 }
