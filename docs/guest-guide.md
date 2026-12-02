@@ -105,9 +105,32 @@ display face: `guideIconSvg(plan, brand, { font: { data } })` embeds the site's 
 `robotsTxt({ star, guidePaths, sitemap })` writes a whole file for a static site. The `*` record is
 never changed.
 
+## Three looks from one model
+
+The same `GuideModel` builds in any of three looks, picked by name:
+
+| Name | Look | Built from |
+|---|---|---|
+| `sms` (default) | Alpenglow, React rendered to a static page | `alpenglow/` |
+| `peak` | Photo first, the arrival essentials on the first screen | `peak/` (peakexperiences.co/guide/peakhouse) |
+| `euclid` | "Alley Plate": the map plate beside the arrival steps | `euclid/` (roamnorthstays.com/stay/243) |
+
+```ts
+renderGuideHtml({ plan, brand, model, head }, { template: "peak" });
+```
+
+`peak` and `euclid` need `model` as well as `plan`; an unknown name throws `UnknownTemplateError`.
+Each look reads only optional model fields beyond the Alpenglow set (`summary`, `arrive`,
+`glance`, `timesNote`, `entry.walk`, `entry.doorRows`, `look.plate`, `look.heroFact`,
+`look.gallery`, `look.interludes`, `area`, `closing`, section `groups` and `after` and `note`,
+item `bed`, `link` and `pin`, pick `photo` and `label`, photo `focus`, contact `name`,
+`emergencyLine`, `firstLine` and `textBody`); a model without them still builds in every look.
+Every look keeps the leak, Unknown and noindex rules (`templates.test.ts`).
+
 ## CLI
 
 ```
+web-kit guide-build --model <file.ts|json> --template sms|peak|euclid --out <dir> [--brand <id>]
 GUEST_GUIDE_CODES=<codes> web-kit guide-leaks --dir <built html dir> [--slugs a,b] [--forbid "x|y"]
 GUEST_GUIDE_CODES=<codes> web-kit guide-leaks --url <origin> --paths /guides/a,/guides/b
 web-kit guide-check <url-or-html-file>
@@ -120,7 +143,8 @@ design-check sizes plus 320 x 720).
 
 ## Fixtures
 
-`src/guest-guide/fixtures/` holds two board houses (live wording, stand-in Wi-Fi values: this repo
+`src/guest-guide/fixtures/` holds `peak-house` and `euclid-243` (the two live guides the `peak`
+and `euclid` looks were ported from, stand-in phone and Wi-Fi values), two board houses (live wording, stand-in Wi-Fi values: this repo
 is public) and five edge cases. `pnpm exec tsx scripts/guide-fixture.tsx --out <dir> --assets
 <photo dir> --fetch-fonts` writes each as `<id>.html` (live copy only) and `<id>-drafts.html`
 (every held line in place). Photos are not in the repo.
