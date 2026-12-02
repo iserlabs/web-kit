@@ -131,6 +131,11 @@ export const euclid243Fixture: GuideModel = {
           text: [
             "Put 1100 Chester Ave into Google Maps, not Apple Maps. It takes you into the alley behind the building, off Chester Ave. The alley looks like a back service entrance with garage openings. That is the right place.",
           ],
+          photo: "media/alley-zach.jpg",
+          link: {
+            label: "Directions in Google Maps",
+            href: "https://www.google.com/maps/dir/?api=1&destination=1100+Chester+Ave,+Cleveland,+OH+44115&travelmode=driving",
+          },
         },
         {
           title: "Stop on the left side of the alley.",
@@ -512,6 +517,13 @@ export const euclid243Fixture: GuideModel = {
   nearby: [],
   photos: [
     ph("media/d1/plate.jpg", 1266, 760, PLATE_ALT, "Alley"),
+    ph(
+      "media/alley-zach.jpg",
+      900,
+      1328,
+      "The alley behind Euclid Grand, with Zach's arrows to the key pickup opening on the left and to Euclid Grand parking on the right",
+      "Alley",
+    ),
     {
       ...ph(
         "media/alley-left.jpg",
