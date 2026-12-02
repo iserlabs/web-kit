@@ -4,7 +4,7 @@
  *   GUEST_GUIDE_CODES=a,b web-kit guide-leaks --dir <built dir> [--slugs yale,lark] [--forbid "x|y"]
  *   GUEST_GUIDE_CODES=a,b web-kit guide-leaks --url <origin> --paths /guides/yale,/guides/lark
  *   web-kit guide-check <url-or-html-file> [--geometries all|portrait]
- *   web-kit guide-build --model <file.ts|json> --template sms|peak|euclid --out <dir> [--brand <id>]
+ *   web-kit guide-build --model <file.ts|json> --template sms|peak|euclid|tonight --out <dir> [--brand <id>]
  *
  * guide-leaks keeps the Sun Mountain script's contract: exit 0 every page
  * scanned and clean, 1 a code leaked, 2 no codes supplied, a page unreadable,
@@ -190,7 +190,7 @@ export async function runGuideCheck(args) {
 }
 
 /** The template names guide-build takes; checked here so a typo fails before tsx loads. */
-export const GUIDE_TEMPLATES = ["sms", "peak", "euclid"];
+export const GUIDE_TEMPLATES = ["sms", "peak", "euclid", "tonight"];
 
 /**
  * One model file to one static page in the named look. The renderer and the

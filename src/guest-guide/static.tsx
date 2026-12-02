@@ -11,6 +11,7 @@ import { type GuideHeadInput, guideHead } from "./alpenglow/head";
 import { renderEuclidHtml } from "./euclid/render";
 import type { GuideModel } from "./model";
 import { renderPeakHtml } from "./peak/render";
+import { renderTonightHtml } from "./tonight/render";
 
 /** A self-hosted font file. Fallback metrics keep the swap from moving the page (CLS under 0.05). */
 export type FontFile = {
@@ -32,12 +33,12 @@ export type FontFile = {
 export type RenderGuideHtmlOptions = AlpenglowGuideProps & {
   head: Omit<GuideHeadInput, "plan" | "brand" | "imageUrl">;
   fonts?: FontFile[];
-  /** The model the plan was made from. The peak and euclid looks read it; sms needs only the plan. */
+  /** The model the plan was made from. The peak, euclid and tonight looks read it; sms needs only the plan. */
   model?: GuideModel;
 };
 
-/** The guide looks, picked by name at build time. All three render the same model and plan. */
-export const TEMPLATES = ["sms", "peak", "euclid"] as const;
+/** The guide looks, picked by name at build time. All four render the same model and plan. */
+export const TEMPLATES = ["sms", "peak", "euclid", "tonight"] as const;
 export type TemplateName = (typeof TEMPLATES)[number];
 
 export const isTemplate = (t: unknown): t is TemplateName =>
@@ -81,8 +82,9 @@ export function fontFaceCss(fonts: FontFile[]): string {
 
 /**
  * One complete HTML document for a guide, in the look picked by name: "sms"
- * (Alpenglow, the default), "peak" or "euclid". Same input, same bytes: no
- * clock, no randomness. An unknown name throws UnknownTemplateError.
+ * (Alpenglow, the default), "peak", "euclid" or "tonight". Same input, same
+ * bytes: no clock, no randomness at build time (tonight reads the clock in the
+ * browser, after the page has loaded). An unknown name throws UnknownTemplateError.
  */
 export function renderGuideHtml(
   o: RenderGuideHtmlOptions,
@@ -105,6 +107,7 @@ export function renderGuideHtml(
     nonce: o.nonce,
     fonts: o.fonts,
   };
+  if (template === "tonight") return renderTonightHtml(input);
   return template === "peak" ? renderPeakHtml(input) : renderEuclidHtml(input);
 }
 

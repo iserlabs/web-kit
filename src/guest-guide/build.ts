@@ -6,7 +6,7 @@
  * brand comes from --brand, else a `brand` export, else the kit fixture brand
  * for that house.
  */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import type { GuideBrand } from "./brand";
@@ -15,6 +15,7 @@ import { FIXTURE_BRANDS, FIXTURES, TEMPLATE_FIXTURES } from "./fixtures";
 import type { GuideModel } from "./model";
 import { planGuide } from "./plan";
 import { isTemplate, renderGuideHtml, TEMPLATES } from "./static";
+import { TONIGHT_FONT_FILES } from "./tonight/render";
 
 export type BuildResult = { lines: string[]; code: 0 | 1 | 2 };
 
@@ -56,10 +57,10 @@ async function load(file: string): Promise<{ model?: GuideModel; brand?: GuideBr
   return { model, brand };
 }
 
-/** web-kit guide-build --model <file.ts|json> --template sms|peak|euclid --out <dir> [--brand <id>] */
+/** web-kit guide-build --model <file.ts|json> --template sms|peak|euclid|tonight --out <dir> [--brand <id>] */
 export async function runGuideBuild(args: string[]): Promise<BuildResult> {
   const usage =
-    "usage: web-kit guide-build --model <file.ts|json> --template sms|peak|euclid --out <dir> [--brand sun-mountain|columbus|peak|euclid] [--canonical <url>]";
+    "usage: web-kit guide-build --model <file.ts|json> --template sms|peak|euclid|tonight --out <dir> [--brand sun-mountain|columbus|peak|euclid] [--canonical <url>]";
   const file = flag(args, "--model");
   const out = flag(args, "--out");
   const template = flag(args, "--template") ?? "sms";
@@ -99,5 +100,16 @@ export async function runGuideBuild(args: string[]): Promise<BuildResult> {
   mkdirSync(out, { recursive: true });
   const dest = path.join(out, `${model.slug}.html`);
   writeFileSync(dest, html);
-  return { lines: [`wrote ${dest} (${template}, ${html.length} bytes)`], code: 0 };
+  const lines = [`wrote ${dest} (${template}, ${html.length} bytes)`];
+  if (template === "tonight") {
+    // The look's self-hosted faces, beside the page where it asks for them.
+    mkdirSync(path.join(out, "fonts"), { recursive: true });
+    for (const name of TONIGHT_FONT_FILES)
+      copyFileSync(
+        new URL(`./tonight/fonts/${name}`, import.meta.url),
+        path.join(out, "fonts", name),
+      );
+    lines.push(`copied ${TONIGHT_FONT_FILES.length} font files to ${path.join(out, "fonts")}`);
+  }
+  return { lines, code: 0 };
 }
