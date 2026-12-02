@@ -105,21 +105,22 @@ display face: `guideIconSvg(plan, brand, { font: { data } })` embeds the site's 
 `robotsTxt({ star, guidePaths, sitemap })` writes a whole file for a static site. The `*` record is
 never changed.
 
-## Three looks from one model
+## Four looks from one model
 
-The same `GuideModel` builds in any of three looks, picked by name:
+The same `GuideModel` builds in any of four looks, picked by name:
 
 | Name | Look | Built from |
 |---|---|---|
 | `sms` (default) | Alpenglow, React rendered to a static page | `alpenglow/` |
 | `peak` | Photo first, the arrival essentials on the first screen | `peak/` (peakexperiences.co/guide/peakhouse) |
 | `euclid` | "Alley Plate": the map plate beside the arrival steps | `euclid/` (roamnorthstays.com/stay/243) |
+| `tonight` | The guide follows the stay: the moment on top, the whole guide reordered under it | `tonight/` (hybrid board, direction 1) |
 
 ```ts
 renderGuideHtml({ plan, brand, model, head }, { template: "peak" });
 ```
 
-`peak` and `euclid` need `model` as well as `plan`; an unknown name throws `UnknownTemplateError`.
+`peak`, `euclid` and `tonight` need `model` as well as `plan`; an unknown name throws `UnknownTemplateError`.
 Each look reads only optional model fields beyond the Alpenglow set (`summary`, `arrive`,
 `glance`, `timesNote`, `entry.walk`, `entry.doorRows`, `look.plate`, `look.heroFact`,
 `look.gallery`, `look.interludes`, `area`, `closing`, section `groups` and `after` and `note`,
@@ -127,10 +128,40 @@ item `bed`, `link` and `pin`, pick `photo` and `label`, photo `focus`, contact `
 `emergencyLine`, `firstLine` and `textBody`); a model without them still builds in every look.
 Every look keeps the leak, Unknown and noindex rules (`templates.test.ts`).
 
+### tonight: booking dates and the clock
+
+The page reads the device clock and, when it has them, the booking dates, and puts the moment of
+the stay on top: before check-in, the times and directions with a countdown; arrival night, only
+the way in, in a low-glare night palette (6 PM to 6 AM); day 2, how the house works (washer, TV,
+heat, fireplaces, hot tub, as the house has them); the last night, tomorrow's checkout; checkout
+morning, a checklist whose ticks stay on that phone (`localStorage`, one list per stay). The whole
+guide always follows as one column, reordered (`TONIGHT_ORDER`); nothing is hidden. With no
+JavaScript the page is the full guide in its default order.
+
+A guide gets its booking dates from one URL parameter, `stay`: an ISO 8601 interval of the
+check-in and checkout moments, each with its UTC offset (a `+` offset is written `%2B`, though a
+`+` read back as a space is restored):
+
+```
+/guides/243?stay=2026-12-04T16:00-05:00/2026-12-07T10:00-05:00
+```
+
+Days and hours then count in the house's own time, whatever zone the phone is in; the hour the way
+in opens comes from the guide (the earliest of its keys or check-in time). A value with no offset,
+a date alone, or an end before the start is refused and the page falls back to the clock: 6 PM to
+6 AM leads with the way in, the rest of the day keeps the default order. The phase function is
+`tonightPhase` in `tonight/phase.ts`; the page runs that same source. To see a phase in a test,
+set the browser's clock from the test harness (Playwright `page.clock.setFixedTime` and a
+`timezoneId`); the page carries no clock override.
+
+`guide-build --template tonight` copies the look's self-hosted faces (Schibsted Grotesk, Atkinson
+Hyperlegible, SIL OFL 1.1) into `<out>/fonts/`; a site that serves them elsewhere passes `fonts`
+(`tonightFonts(base)`). The look places no video: its photos are stills only.
+
 ## CLI
 
 ```
-web-kit guide-build --model <file.ts|json> --template sms|peak|euclid --out <dir> [--brand <id>]
+web-kit guide-build --model <file.ts|json> --template sms|peak|euclid|tonight --out <dir> [--brand <id>]
 GUEST_GUIDE_CODES=<codes> web-kit guide-leaks --dir <built html dir> [--slugs a,b] [--forbid "x|y"]
 GUEST_GUIDE_CODES=<codes> web-kit guide-leaks --url <origin> --paths /guides/a,/guides/b
 web-kit guide-check <url-or-html-file>
