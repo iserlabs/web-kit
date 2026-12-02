@@ -12,7 +12,7 @@ export const TONIGHT_CSS = `:root{
   --hairline: rgb(0 0 0 / 0.1);
   --accent: oklch(0.50 0.13 42);
   --on-accent: oklch(0.99 0.005 85);
-  --scrim: rgb(10 12 20 / 0.62);
+  --scrim: rgb(10 12 20 / 0.86);
   --r: 14px; --pad: 16px; --r-in: 8px;
   --display: "Schibsted Grotesk", "Schibsted Grotesk Fallback", "Atkinson Hyperlegible", sans-serif;
   --text: "Atkinson Hyperlegible", "Atkinson Hyperlegible Fallback", "Schibsted Grotesk", sans-serif;
@@ -41,13 +41,16 @@ p{text-wrap:pretty}
 /* the first screen */
 .first{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .photo{position:relative;height:40vh;height:40dvh;min-height:260px;max-height:460px;overflow:hidden;background:var(--raised)}
-.photo img{width:100%;height:100%;object-fit:cover;display:block}
-.photo::after{content:"";position:absolute;inset:auto 0 0 0;height:70%;background:linear-gradient(to top, var(--scrim), transparent)}
-@supports (background:linear-gradient(in oklch to top, red, blue)){.photo::after{background:linear-gradient(in oklch to top, var(--scrim), transparent)}}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;object-position:var(--pos,50% 50%)}
 .photo .id{position:absolute;left:20px;right:20px;bottom:16px;z-index:1;color:oklch(0.99 0.005 85)}
+/* The scrim sits behind the words, sized by them: at 0.86 the brightest photo pixel under any
+   letter is held to a luminance of 0.14, so the near-white type keeps 5:1 or more (WCAG AA,
+   4.5:1, even for the small town line) over any photograph. It fades out above the words, so
+   the photo's subject, set by its focus, stays clear above the title. */
+.photo .id::before{content:"";position:absolute;z-index:-1;left:-20px;right:-20px;bottom:-16px;top:-64px;background:linear-gradient(to top, var(--scrim) calc(100% - 64px), rgb(10 12 20 / 0) 100%)}
 .photo .town{font:700 var(--s1)/1.2 var(--text);letter-spacing:.06em;text-transform:uppercase}
 .photo h1{font-size:var(--s6);line-height:1;font-weight:800;letter-spacing:-0.02em;margin-top:6px}
-.brand{position:absolute;top:0;left:0;right:0;z-index:1;padding:14px 20px;color:oklch(0.99 0.005 85);font:700 var(--s1)/1.2 var(--text);letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(to bottom, rgb(10 12 20 / .62), transparent)}
+.brand{position:absolute;top:0;left:0;right:0;z-index:1;padding:14px 20px 40px;color:oklch(0.99 0.005 85);font:700 var(--s1)/1.2 var(--text);letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(to bottom, var(--scrim) calc(100% - 26px), rgb(10 12 20 / 0))}
 .first > .wrap{flex:1;display:flex;flex-direction:column;width:100%}
 .clock{padding:14px 0 6px}
 .clock .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
@@ -131,6 +134,7 @@ html.ready .bar{transition:background-color .3s}
 @media (orientation:landscape) and (max-height:700px){
  .first{display:grid;grid-template-columns:1fr 1fr;height:100vh;height:100dvh;min-height:0}
  .photo{height:auto;max-height:none;min-height:0}
+ .photo img{object-position:var(--pos-l,var(--pos,50% 50%))}
  .first > .wrap{overflow-y:auto;max-width:none;width:100%;padding-bottom:24px}
  .bar{right:50%}
 }

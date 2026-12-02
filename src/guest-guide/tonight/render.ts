@@ -429,12 +429,19 @@ export function renderTonightHtml(o: LookInput): string {
       .reverse()
       .map((r) => photoOf(m, r.item.photo))
       .find(Boolean) ?? approach;
+  // A photo's focus, checked as a plain CSS position, so its subject sits where the house set it.
+  const safePos = (v: string | undefined) => (v && /^[0-9.% a-z]+$/.test(v) ? v : "50% 50%");
+  const coverLandscape = cover.kind === "photo" ? cover.focus.landscape : undefined;
   const pos = (p: PhotoV2 | undefined) =>
-    p === coverPhoto && coverFocus ? coverFocus : (p?.focus ?? "50% 50%");
+    safePos(p === coverPhoto && coverFocus ? coverFocus : p?.focus);
+  const posL = (p: PhotoV2 | undefined) =>
+    safePos(p === coverPhoto && coverLandscape ? coverLandscape : p?.focus);
   const heroData = (key: string, p: PhotoV2 | undefined) =>
-    p ? ` data-${key}="${esc(JSON.stringify({ src: p.src, alt: p.alt, pos: pos(p) }))}"` : "";
+    p
+      ? ` data-${key}="${esc(JSON.stringify({ src: p.src, alt: p.alt, pos: pos(p), posL: posL(p) }))}"`
+      : "";
   const hero = approach
-    ? `<img id="hero" src="${esc(approach.src)}" alt="${esc(approach.alt)}" width="${approach.width}" height="${approach.height}" fetchpriority="high" decoding="async" style="object-position:${esc(pos(approach))}"${heroData("approach", approach)}${heroData("stay", stayPhoto)}${heroData("leave", leavePhoto)}>`
+    ? `<img id="hero" src="${esc(approach.src)}" alt="${esc(approach.alt)}" width="${approach.width}" height="${approach.height}" fetchpriority="high" decoding="async" style="--pos:${esc(pos(approach))};--pos-l:${esc(posL(approach))}"${heroData("approach", approach)}${heroData("stay", stayPhoto)}${heroData("leave", leavePhoto)}>`
     : "";
 
   const first = `<div class="first" data-hero>
@@ -777,7 +784,7 @@ if(r&&r.phase!=='default'){
  if(t){var now=$('#now');now.innerHTML='';now.appendChild(t.content.cloneNode(true));}
  var u=$('[data-until]');if(u){if(r.dated&&r.day===1&&C.inHour>r.hour)u.textContent=dur(C.inHour-r.hour)+' '+W.fromNow+' ';else u.remove();}
  var hero=$('#hero'),k=p==='stay'||p==='eve'?'stay':p==='leave'?'leave':'approach',ph=hero&&hero.getAttribute('data-'+k);
- if(ph){ph=JSON.parse(ph);if(hero.getAttribute('src')!==ph.src){hero.src=ph.src;hero.alt=ph.alt;}hero.style.objectPosition=ph.pos;}
+ if(ph){ph=JSON.parse(ph);if(hero.getAttribute('src')!==ph.src){hero.src=ph.src;hero.alt=ph.alt;}hero.style.setProperty('--pos',ph.pos);hero.style.setProperty('--pos-l',ph.posL);}
  var main=$('main'),ord=C.order[p]||C.order['default'];
  ord.forEach(function(id){var s=main.querySelector('[data-part="'+id+'"]');if(s)main.appendChild(s);});
  if(r.night){var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content','#141a24');}
