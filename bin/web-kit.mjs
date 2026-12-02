@@ -91,12 +91,14 @@ if (cmd === "inquiry") {
   process.exit(0);
 }
 
-if (cmd === "guide-leaks" || cmd === "guide-check") {
+if (cmd === "guide-leaks" || cmd === "guide-check" || cmd === "guide-build") {
   const cli = await import("../src/guest-guide/cli.mjs");
   const { lines, code } =
     cmd === "guide-leaks"
       ? await cli.runGuideLeaks(argv.slice(1))
-      : await cli.runGuideCheck(argv.slice(1));
+      : cmd === "guide-build"
+        ? await cli.runGuideBuild(argv.slice(1))
+        : await cli.runGuideCheck(argv.slice(1));
   for (const l of lines) console.log(l);
   process.exit(code);
 }
@@ -109,7 +111,7 @@ if (cmd === "owner-statement") {
   if (code) process.exit(code);
 } else {
   console.log(
-    "Usage: web-kit <doctor|audit|brand-pack|inquiry|guide-leaks|guide-check|owner-statement> [--tier required|extended|v3] [siteDir]",
+    "Usage: web-kit <doctor|audit|brand-pack|inquiry|guide-leaks|guide-check|guide-build|owner-statement> [--tier required|extended|v3] [siteDir]",
   );
   process.exit(cmd ? 1 : 0);
 }

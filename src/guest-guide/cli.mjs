@@ -4,6 +4,7 @@
  *   GUEST_GUIDE_CODES=a,b web-kit guide-leaks --dir <built dir> [--slugs yale,lark] [--forbid "x|y"]
  *   GUEST_GUIDE_CODES=a,b web-kit guide-leaks --url <origin> --paths /guides/yale,/guides/lark
  *   web-kit guide-check <url-or-html-file> [--geometries all|portrait]
+ *   web-kit guide-build --model <file.ts|json> --template sms|peak|euclid --out <dir> [--brand <id>]
  *
  * guide-leaks keeps the Sun Mountain script's contract: exit 0 every page
  * scanned and clean, 1 a code leaked, 2 no codes supplied, a page unreadable,
@@ -186,4 +187,34 @@ export async function runGuideCheck(args) {
       : `guide-check: PASS at ${GUIDE_GEOMETRIES.length} of ${GUIDE_GEOMETRIES.length} geometries`,
   );
   return { lines, code: failed ? 1 : 0 };
+}
+
+/** The template names guide-build takes; checked here so a typo fails before tsx loads. */
+export const GUIDE_TEMPLATES = ["sms", "peak", "euclid"];
+
+/**
+ * One model file to one static page in the named look. The renderer and the
+ * model files are TypeScript, so this registers tsx first; without it the
+ * command says how to add it. @returns {Promise<{ lines: string[], code: 0 | 1 | 2 }>}
+ */
+export async function runGuideBuild(args) {
+  const t = flag(args, "--template");
+  if (t !== undefined && !GUIDE_TEMPLATES.includes(t))
+    return {
+      lines: [`unknown template "${t}": use ${GUIDE_TEMPLATES.join(", ")}`],
+      code: 2,
+    };
+  let register;
+  try {
+    ({ register } = await import("tsx/esm/api"));
+  } catch {
+    return { lines: ["guide-build needs tsx: pnpm add -D tsx"], code: 2 };
+  }
+  const unregister = register();
+  try {
+    const { runGuideBuild: build } = await import("./build.ts");
+    return await build(args);
+  } finally {
+    await unregister();
+  }
 }
