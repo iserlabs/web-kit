@@ -331,7 +331,8 @@ function unknownText(slot: Slot, copy: Copy): string | undefined {
   return copy.unknownLine?.text ?? slot.liveLine;
 }
 
-function newestChecked(m: GuideModel): string {
+/** The newest checked day anywhere in the model (drafts aside). */
+export function newestChecked(m: GuideModel): string {
   const days: string[] = [];
   const visit = (v: unknown) => {
     if (Array.isArray(v)) v.forEach(visit);

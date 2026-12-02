@@ -77,6 +77,55 @@ export type ItemV2 = GuideItem & {
   validThrough?: string;
   /** A short how-to video for this row (Euclid's KeyCafe pickup). Loads nothing until tapped. */
   video?: VideoV2;
+  /** The house: the bed in this room ("King"), for a rooms table. */
+  bed?: string;
+  /** One link that belongs to this row (a parking lot's map), live label verbatim. */
+  link?: { label: string; href: string };
+  /** A pin on the map plate (`look.plate`) this row points back to, by its step number. */
+  pin?: number;
+};
+
+/** A numbered walk from the street to the door, each step with its own photo where one exists. */
+export type WalkStep = {
+  title: string;
+  /** One or more live paragraphs, verbatim. */
+  text: string[];
+  /** A photos[].src showing this step. */
+  photo?: string;
+  video?: VideoV2;
+  /** The line to use when this step goes wrong ("Still stuck? Call ..."). */
+  fix?: string;
+  /** A jump to a later step for another way in ("On foot? Skip to step 8."). */
+  branch?: { text: string; to: number };
+  /** One link that belongs to the step (directions to the house). */
+  link?: { label: string; href: string };
+};
+
+/** What a group of rows needs when it reads as its own topic (the hot tub, the altitude). */
+export type GroupInfo = {
+  /** The topic's anchor, for links that already point at it. Default: from the group name. */
+  id?: string;
+  /** The topic's heading, verbatim. Default: the group name. */
+  title?: string;
+  /** The opening paragraph, verbatim. */
+  intro?: string;
+  /** A photos[].src set beside the topic. */
+  photo?: string;
+  /** Large figures read with the topic ("14,115 ft", "Pikes Peak summit"). */
+  figures?: DisplayFact[];
+  /** The rows are plain sentences: their labels are handles and never print. */
+  lines?: boolean;
+  /** A short topic that sits beside other short topics (Wi-Fi, Trash). */
+  compact?: boolean;
+};
+
+/** A large figure with its label and the live line under it ("Keys / 3:45 PM / KeyCafe box in the alley"). */
+export type GlanceFact = {
+  label: string;
+  value: string;
+  line?: string;
+  source: string;
+  checked: string;
 };
 
 /**
@@ -114,6 +163,12 @@ export type SectionV2 = {
   unknowns?: UnknownItem[];
   /** Rows that are a link and nothing else (a snow report, the webcams, a lost-item form). */
   links?: LinkItem[];
+  /** Per group name: the heading, opening line and photo a group needs to read as its own topic. The key "" holds the rows with no group. */
+  groups?: Record<string, GroupInfo>;
+  /** Lines read after the rows (what to do when the key box refuses the keys). */
+  after?: Sourced<string[]>;
+  /** One quiet line after everything else in the section (where an old parking pass stays). */
+  note?: Sourced;
 };
 
 /** A row that is one link: printed as a plain 44 px row, an external link marked as one. */
@@ -137,6 +192,8 @@ export type PhotoV2 = GuidePhoto & {
   shows?: ("door" | "garage-door" | "code" | "neighbor-number" | "defect")[];
   /** The attribution the photo's license requires, verbatim ("Photo: Jane Doe"). Printed in the colophon when the photo is placed. */
   credit?: string;
+  /** Where a cropped frame centers, as a CSS position ("50% 40%"). Default: the middle. */
+  focus?: string;
 };
 
 export type WifiV2 =
@@ -153,6 +210,14 @@ export type ContactV2 = {
   /** Printed only when the brand's phone policy allows it. */
   phone?: string;
   sms?: boolean;
+  /** The host's first name, for "Text Tiffany". Omitted for a team. */
+  name?: string;
+  /** The 911 line, verbatim ("For anything life-threatening, call 911 first and me second."). */
+  emergencyLine?: string;
+  /** A shorter help line for the first screen, verbatim, when the page words it differently there. */
+  firstLine?: string;
+  /** The text a Text button starts with, verbatim ("Hi, I'm in apartment 243."). */
+  textBody?: string;
   source: string;
   checked: string;
 };
@@ -166,7 +231,59 @@ export type PriceTable = {
   checked: string;
 };
 
-export type PickV2 = LocalPick & { validThrough?: string; mapUrl?: string };
+export type PickV2 = LocalPick & {
+  validThrough?: string;
+  mapUrl?: string;
+  /** A photos[].src of the place. */
+  photo?: string;
+  /** The live label for this pick when it is not the kind's ("Sunday brunch", "Pharmacy"). */
+  label?: string;
+};
+
+/** A map plate: one photograph with numbered pins and drawn routes (Euclid's alley). */
+export type MapPlate = {
+  /** A photos[].src. */
+  src: string;
+  /** Pins in the photo's own pixels, each keyed to a walk step, and the later steps that light it. */
+  pins: { step: number; x: number; y: number; covers?: number[] }[];
+  /** SVG path data in the photo's own pixels. "foot" draws dashed. */
+  routes?: { kind: "drive" | "foot" | "stop"; d: string }[];
+};
+
+/** A full-width photograph between two topics, with its live caption. */
+export type Interlude = {
+  /** The chapter id or group name it follows. */
+  after: string;
+  src: string;
+  title: string;
+  line?: string;
+  /** CSS object-position. */
+  focus?: string;
+};
+
+/** The area around the house: the heading, the opening line, distances and the area guide links. */
+export type AreaV2 = {
+  title?: string;
+  intro?: string;
+  distances?: { value: string; label: string }[];
+  link?: { label: string; href: string };
+  links?: { label: string; href: string }[];
+  /** One line under the host's picks, e.g. where their photos came from. */
+  picksNote?: string;
+  source: string;
+  checked: string;
+};
+
+/** The closing lines, verbatim. */
+export type ClosingV2 = {
+  thanks: string;
+  text?: string;
+  link?: { label: string; href: string };
+  /** The photo credits as one written line; without it, each photo's credit prints in turn. */
+  credits?: string;
+  source: string;
+  checked: string;
+};
 
 export type DisplayFact = { label: string; value: string };
 
@@ -235,6 +352,14 @@ export type LookV2 = {
   /** The Day rail body: which answer the Arrival photo sits under, and The house sheet (photo srcs). */
   day?: { plateUnder?: string; sheet?: string[] };
   levels?: string[];
+  /** A map plate keyed to the walk (`entry.walk`). */
+  plate?: MapPlate;
+  /** One large figure on the cover ("6,035 ft / Above sea level"). */
+  heroFact?: DisplayFact;
+  /** Photos of the house read together as a gallery (photos[].src). */
+  gallery?: string[];
+  /** Full-width photographs between topics. */
+  interludes?: Interlude[];
 };
 
 export type GuideModel = {
@@ -251,7 +376,17 @@ export type GuideModel = {
     mapUrl: string;
     appleMapUrl?: string;
     pin?: Sourced<{ lat: number; lng: number }>;
+    /** One live line about where the house sits ("About a mile from Woodmen Road and I-25."). */
+    note?: string;
   };
+  /** One line under the name, verbatim ("Four suites, a private hot tub and Pikes Peak views..."). */
+  summary?: Sourced;
+  /** Where to arrive, when it is not the street address (an alley behind the building). */
+  arrive?: Sourced & { mapUrl?: string };
+  /** Large figures read at a glance (keys, check-in, checkout, parking space). */
+  glance?: GlanceFact[];
+  /** The line under the check-in and checkout times (early and late fees), verbatim. */
+  timesNote?: Sourced;
   checkIn: Slot;
   checkOut: Slot;
   entry: {
@@ -269,6 +404,10 @@ export type GuideModel = {
     landmark?: Slot;
     /** Live steps if the house already has them; drafts otherwise. */
     ifCodeFails?: Sourced<string[]>;
+    /** The door, as labeled rows ("To unlock", "To lock", "Backup"), each verbatim. */
+    doorRows?: Sourced<{ label: string; text: string }[]>;
+    /** The walk from the street to the door, step by step, with its heading and opening line. */
+    walk?: { title?: string; intro?: string; steps: WalkStep[]; source: string; checked: string };
   };
   parking: Slot;
   wifi: WifiV2;
@@ -284,6 +423,10 @@ export type GuideModel = {
   notice?: Sourced & { validThrough: string };
   /** Held lines for this house. */
   drafts?: HeldLine[];
+  /** The area around the house. */
+  area?: AreaV2;
+  /** The closing lines. */
+  closing?: ClosingV2;
 };
 
 /** Lowercase, hyphenated, for keys and anchors. */
