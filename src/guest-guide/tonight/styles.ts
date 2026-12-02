@@ -52,7 +52,7 @@ p{text-wrap:pretty}
 .clock{padding:14px 0 6px}
 .clock .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .clock .lbl{font:700 var(--s1)/1.2 var(--text);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.clock output{font:800 var(--s3)/1.2 var(--display);text-align:right}
+.clock output{font:700 var(--s3)/1.2 var(--display);text-align:right}
 
 .now{background:var(--raised);border-radius:var(--r);padding:18px var(--pad) var(--pad);margin:10px 0 18px}
 html.ready .now{transition:background-color .3s}
@@ -68,7 +68,7 @@ html.ready .now{transition:background-color .3s}
 .peek{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;margin-top:14px}
 .peek.bare{grid-template-columns:1fr}
 .peek img{width:84px;height:84px;object-fit:cover;border-radius:var(--r-in)}
-.peek b{display:block;font:800 var(--s3)/1.2 var(--display)}
+.peek b{display:block;font:700 var(--s3)/1.2 var(--display)}
 .peek span{font-size:var(--s1);color:var(--muted)}
 .quick{list-style:none;margin:14px 0 0;padding:0}
 .quick li{padding:12px 0;border-top:1px solid var(--hairline)}
@@ -80,7 +80,7 @@ html.ready .now{transition:background-color .3s}
 .check b{display:block}
 .check span{font-size:var(--s1);color:var(--muted)}
 .check input:checked + div b{text-decoration:line-through;text-decoration-thickness:2px}
-.count{font:800 var(--s3)/1.2 var(--display);margin-top:12px}
+.count{font:700 var(--s3)/1.2 var(--display);margin-top:12px}
 
 /* the column: one long guide, reordered to follow the stay */
 main{display:block}
@@ -102,11 +102,11 @@ ol.steps img,.rows img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radiu
 .room h3{font-size:var(--s4);line-height:1.15}
 .room .intro{color:var(--muted);margin:8px 0 0}
 .room dl{margin:8px 0 0}
-.room dt{font:800 var(--s2)/1.3 var(--display);margin-top:12px}
+.room dt{font:700 var(--s2)/1.3 var(--display);margin-top:12px}
 .room dd{margin:2px 0 12px}
 .room p.line{margin:12px 0}
 .tiers{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0 12px}
-.tiers dt{font:800 var(--s2)/1.3 var(--display);margin:0}
+.tiers dt{font:700 var(--s2)/1.3 var(--display);margin:0}
 .tiers dd{margin:0}
 .rows{margin:14px 0 0}
 .rows > div{padding:12px 0;border-top:1px solid var(--hairline)}
@@ -121,7 +121,7 @@ footer p{margin:0 0 6px}
 /* the bar */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--ink);color:var(--ground);display:grid;grid-template-columns:repeat(var(--n,4),1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 html.ready .bar{transition:background-color .3s}
-.bar a,.bar button{min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;color:inherit;font:800 var(--s2)/1.1 var(--display);text-decoration:none;cursor:pointer;border-radius:10px}
+.bar a,.bar button{min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;color:inherit;font:700 var(--s2)/1.1 var(--text);text-decoration:none;cursor:pointer;border-radius:10px}
 .bar small{font:400 var(--s1)/1.1 var(--text);opacity:.85}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--raised);color:var(--ink);border-radius:var(--r) var(--r) 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgb(0 0 0 / .18);transform:translateY(110%);transition:transform .25s}
 .sheet.open{transform:none}

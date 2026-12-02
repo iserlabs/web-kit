@@ -55,6 +55,7 @@ export const TONIGHT_WORDS = {
   checkoutMorning: "Checkout morning",
   checkoutDay: "Checkout day",
   at: "at",
+  ready: "ready",
   fromNow: "from now.",
   hr: "hr",
   min: "min",
@@ -313,9 +314,14 @@ export function renderTonightHtml(o: LookInput): string {
   );
   const inHour = Math.min(hourOf(firstFact?.value) ?? 24, hourOf(inLine) ?? 24);
   const openFact = firstFact
-    ? { k: firstFact.label, v: firstFact.value }
+    ? {
+        k: firstFact.label,
+        v: firstFact.value,
+        // "ready" only when the house's own line says it ("ready at 3:45 PM").
+        ready: (firstFact.line ?? "").includes(`ready at ${firstFact.value}`),
+      }
     : inLine && !isUnknown(m.checkIn)
-      ? { k: copy.labels.coverIn?.text ?? W.checkIn, v: inLine }
+      ? { k: copy.labels.coverIn?.text ?? W.checkIn, v: inLine, ready: false }
       : undefined;
   const outBy =
     m.glance?.find((g) => /check-?\s?out/i.test(g.label))?.value ??
@@ -333,7 +339,7 @@ export function renderTonightHtml(o: LookInput): string {
     `<a class="btn${fill ? " fill" : ""}" href="${esc(mapUrl)}">${fill ? `${W.directionsTo} ${esc(arriveShort)}` : esc(copy.labels.directions?.text ?? W.directions)}</a>`;
   const beforeSub = m.timesNote?.value ?? (early ? `${early.item.label}: ${early.body}` : "");
   const beforeCard = (countdown: boolean) =>
-    `<h2>${openFact ? `${esc(openFact.k)} ${W.at} ${esc(openFact.v)}` : esc(m.name)}</h2>${
+    `<h2>${openFact ? `${esc(openFact.k)} ${openFact.ready ? `${W.ready} ` : ""}${W.at} ${esc(openFact.v)}` : esc(m.name)}</h2>${
       countdown || beforeSub
         ? `<p class="sub">${countdown ? "<span data-until></span>" : ""}${beforeSub ? tl(beforeSub) : ""}</p>`
         : ""
@@ -350,7 +356,9 @@ export function renderTonightHtml(o: LookInput): string {
   const doorLabel = copy.labels.coverDoor?.text ?? "Getting in";
   const delivery = copy.codeDelivery.text;
   const arriveCard = `<h2>${W.wayIn} ${esc(arriveShort)}</h2><p class="sub">${
-    /[.?]$/.test(delivery) ? tl(delivery) : `${esc(doorLabel)}: ${tl(delivery)}.`
+    /[.?]$/.test(delivery)
+      ? tl(delivery)
+      : `${esc(doorLabel)}: ${tl(delivery.charAt(0).toLowerCase() + delivery.slice(1))}.`
   }</p><div class="peek${peekPhoto ? "" : " bare"}">${peekPhoto ? `<img src="${esc(peekPhoto.src)}" alt="" width="84" height="84" loading="lazy" decoding="async">` : ""}<div><b>${W.step} 1: ${esc(firstTitle)}</b><span>${stepCount} ${W.steps}${withPhotos ? `, ${W.withPhotos}` : ""}</span></div></div><div class="acts"><a class="btn fill" href="#arrival">${W.startSteps}</a>${directionsBtn(false)}</div>`;
 
   type Pick = { b: string; text: string; noun: string; head: boolean };
