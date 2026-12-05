@@ -195,7 +195,9 @@ export const C41 = {
     if (!ctx.facts) return { unproven: "UNPROVEN: no fact sheet (docs/design/FACTS.md)" };
     const heads = await page.evaluate(() =>
       [...document.querySelectorAll("h1,h2")]
-        .filter((h) => window.__v3.vis(h) && !window.__v3.exempt(h))
+        // A legal document's section titles ("Information we collect") label clauses; they make no
+        // claim, so they are not held to the fact sheet. Only a block that says so is skipped.
+        .filter((h) => window.__v3.vis(h) && !window.__v3.exempt(h) && !h.closest("[data-legal]"))
         .map((h) => h.innerText.replace(/\s+/g, " ").trim())
         .filter(Boolean),
     );

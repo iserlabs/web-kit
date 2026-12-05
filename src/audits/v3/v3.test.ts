@@ -353,6 +353,26 @@ describe("each bad page fails its check", () => {
     expect(claim.status).toBe("FAIL");
   }, 120000);
 
+  it("C41 skips the section titles of a block marked as a legal document, and nothing else", async () => {
+    const siteDir = makeSite({ "docs/design/FACTS.md": FACTS });
+    const legal = await runOne(
+      server,
+      browser,
+      "C41",
+      doc('<article data-legal><h1>Privacy Policy</h1><h2>Information we collect</h2></article>'),
+      { siteDir, today: "2027-01-01" },
+    );
+    expect(legal.status, legal.reason).toBe("PASS");
+    const beside = await runOne(
+      server,
+      browser,
+      "C41",
+      doc('<h1>Welcome to a place of calm</h1><article data-legal><h2>Information we collect</h2></article>'),
+      { siteDir, today: "2027-01-01" },
+    );
+    expect(beside.status).toBe("FAIL");
+  }, 120000);
+
   it("C29 does not count a link prefetch as a fetching area", async () => {
     const r = await runOne(
       server,

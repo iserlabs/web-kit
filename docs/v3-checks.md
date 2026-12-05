@@ -45,6 +45,9 @@ failed). A new site has no file, so every failure is new. Commit the file; it sh
 Missing file means `UNPROVEN: no fact sheet` or `UNPROVEN: no brand scale on file`, except where the check
 can still fail without it (the 6-size cap in C17, the 96 and 64 px section gaps in C18).
 
+C41 skips the h1 and h2 inside an element marked `data-legal` (a privacy policy or terms page): those
+titles label legal clauses and make no claim. A marketing headline beside that block is still checked.
+
 ## Options
 
 | Flag | Effect |
