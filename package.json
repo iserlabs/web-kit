@@ -25,6 +25,7 @@
     "./guest-guide/alpenglow": "./src/guest-guide/alpenglow/index.ts",
     "./guest-guide/static": "./src/guest-guide/static.tsx",
     "./guest-guide/robots": "./src/guest-guide/robots.ts",
+    "./guest-guide/picks": "./src/guest-guide/picks.ts",
     "./guest-guide/sw": "./src/guest-guide/sw.ts",
     "./guest-guide/manifest": "./src/guest-guide/manifest.ts",
     "./forms": "./src/forms/index.ts",

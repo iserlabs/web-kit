@@ -5,6 +5,7 @@
  *   GUEST_GUIDE_CODES=a,b web-kit guide-leaks --url <origin> --paths /guides/yale,/guides/lark
  *   web-kit guide-check <url-or-html-file> [--geometries all|portrait]
  *   web-kit guide-build --model <file.ts|json> --template sms|peak|euclid|tonight --out <dir> [--brand <id>]
+ *   web-kit guide-picks --picks <picks.json> --out <dir>   one board per home: keep, strike or swap each drafted pick
  *
  * guide-leaks keeps the Sun Mountain script's contract: exit 0 every page
  * scanned and clean, 1 a code leaked, 2 no codes supplied, a page unreadable,
@@ -217,4 +218,23 @@ export async function runGuideBuild(args) {
   } finally {
     await unregister();
   }
+}
+
+/** @returns {Promise<{ lines: string[], code: 0 | 1 }>} */
+export async function runGuidePicks(args) {
+  const { mkdirSync, writeFileSync } = await import("node:fs");
+  const { checkPicks, picksBoardHtml } = await import("./picks-core.mjs");
+  const src = flag(args, "--picks");
+  const out = flag(args, "--out");
+  if (!src || !out)
+    return { lines: ["usage: web-kit guide-picks --picks <picks.json> --out <dir>"], code: 1 };
+  const file = JSON.parse(readFileSync(src, "utf8"));
+  const errs = checkPicks(file);
+  if (errs.length) return { lines: errs.map((e) => `FAIL ${e}`), code: 1 };
+  mkdirSync(out, { recursive: true });
+  writeFileSync(path.join(out, "index.html"), picksBoardHtml(file));
+  return {
+    lines: [`board ${file.picks.length} picks for ${file.home} -> ${path.join(out, "index.html")}`],
+    code: 0,
+  };
 }
