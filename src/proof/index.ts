@@ -45,7 +45,7 @@ export const OPERATING_RECORD: OperatingRecord = {
   eyebrow: "The operating record behind the work",
   stamp: "Attested · as of 2026",
   stats: [
-    { value: "297+", label: "short-term rentals operated" },
+    { value: "320+", label: "short-term rentals operated" },
     { value: "120+", label: "listings launched" },
     { value: "17,000+", label: "reservations handled" },
     { value: "$97.5M+", label: "in property value managed" },
