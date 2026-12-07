@@ -359,6 +359,21 @@ describe("a hero film done right passes the film checks", () => {
   }, 180000);
 });
 
+describe("C02 reads a street address as a name, not numbering", () => {
+  it("passes a heading that is a street address", async () => {
+    const r = await runOne(server, browser, "C02", doc("<h1>81 Third Avenue</h1><h2>52 Cottage St</h2>"), {
+      today: "2027-01-01",
+    });
+    expect(r.status, r.reason).toBe("PASS");
+  }, 180000);
+  it("still fails a heading that only starts with a number", async () => {
+    const r = await runOne(server, browser, "C02", doc("<h2>3 Reasons to book</h2>"), {
+      today: "2027-01-01",
+    });
+    expect(r.status, r.reason).toBe("FAIL");
+  }, 180000);
+});
+
 describe("each bad page fails its check", () => {
   it.each(BAD.map((b) => [b.id, b] as const))(
     "%s fails on its bad fixture",
