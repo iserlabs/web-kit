@@ -21,7 +21,11 @@ export async function startFixtureServer() {
     const body = typeof hit === "string" ? { type: "text/html", body: hit } : hit;
     setTimeout(() => {
       res.writeHead(body.status ?? 200, { "content-type": body.type ?? "text/html" });
-      res.end(body.body);
+      // `stallAfter` bytes, then `stallMs` of nothing, then the rest: a file that stops part way
+      if (body.stallAfter != null) {
+        res.write(body.body.subarray(0, body.stallAfter));
+        setTimeout(() => res.end(body.body.subarray(body.stallAfter)), body.stallMs ?? 5000);
+      } else res.end(body.body);
     }, body.delay ?? 0);
   });
   await new Promise((r) => server.listen(0, "127.0.0.1", r));

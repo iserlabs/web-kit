@@ -1,6 +1,6 @@
 # v3 design checks
 
-`web-kit audit --tier v3` runs 47 machine checks (C01 to C47) against a live or preview URL in a real
+`web-kit audit --tier v3` runs 50 machine checks (C01 to C50) against a live or preview URL in a real
 browser (Playwright, Chromium). One plain line per check: `PASS`, `FAIL`, `WARN` or `UNPROVEN`, then the
 check ID, its tier, a short reason and the count.
 
@@ -82,3 +82,25 @@ was given.
 C19 resizes the page through the 17 geometries. C27 presses Tab up to 320 times. C29 loads the page on slow
 3G, then again with its data requests failing. C43 loads on a 4x slower phone CPU with a slow 4G network.
 Those are the slow ones (about a minute together); the rest finish in seconds.
+
+## Hero film: C48, C49, C50
+
+These hold the muted film that fills the first screen of the home page, measured at 1440x900 and 390x844.
+A page with no such film passes all three with the note "no hero film".
+
+| Check | Tier | Fails when | Measured how |
+|---|---|---|---|
+| C48 | T2 | the still a visitor sees while the film loads is not the film's first frame, so the open is a jump cut | the first screen with every film file refused, against the film's frame 0; mean luminance difference over 64x36 samples above 12 of 255 |
+| C49 | T3 | the first shot holds under 5 s before the first cut or dissolve | the film stepped every 0.25 s; a cut is a step that differs by more than 9 of 255 over 32x18 samples |
+| C50 | T2 | the film starts before the whole loop is loaded, stops to load while playing, or has not started 20 s after load | the buffered seconds ahead of the playhead at the first `playing` event, and every `waiting` event with under 1 s buffered, over 12 s of play |
+
+The limits come from one real case, measured on 2026-12-06: a loop that opened on a still of its last
+shot (difference 32.9), cut away at 2.25 s and streamed from its first bytes (14.1 s of 31.9 s loaded at the
+start, stopped to load at 8.7 s and 9.6 s), against its fix, which opens on its own frame 0 (difference 0.4 at
+desktop, 1 at phone), holds the first shot 6.75 s and plays from the whole file in memory (31.9 s loaded at
+the start). A stop with the film already in hand is the test machine's decoder, not the visitor's network,
+so C50 does not count it.
+
+The fix the checks point to: make the poster the encoded film's frame 0, open on a shot that holds at least
+5 s, and fetch the whole loop (`fetch` then `URL.createObjectURL`) before calling `play()`, with a fallback to
+streaming after a few seconds; the site's Content-Security-Policy then needs `media-src 'self' blob:`.
