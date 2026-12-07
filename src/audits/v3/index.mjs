@@ -1,5 +1,6 @@
 import { applyBaseline, loadBaseline, recordBaseline } from "./baseline.mjs";
 import { CONTENT } from "./checks/content.mjs";
+import { FILM } from "./checks/film.mjs";
 import { INTERACTION } from "./checks/interaction.mjs";
 import { TYPOGRAPHY } from "./checks/typography.mjs";
 import { VISUAL } from "./checks/visual.mjs";
@@ -19,8 +20,8 @@ import {
 
 export { formatLine, loadBaseline, recordBaseline };
 
-export const ALL_CHECKS = [...TYPOGRAPHY, ...VISUAL, ...INTERACTION, ...CONTENT].sort((a, b) =>
-  a.id.localeCompare(b.id),
+export const ALL_CHECKS = [...TYPOGRAPHY, ...VISUAL, ...INTERACTION, ...CONTENT, ...FILM].sort(
+  (a, b) => a.id.localeCompare(b.id),
 );
 
 /** These change the page they run on (focus, clicks, resized window), so they run last. */

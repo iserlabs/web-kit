@@ -65,6 +65,19 @@ beforeAll(async () => {
     type: "text/plain",
     body: "User-agent: GPTBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: *\nAllow: /\nSitemap: /sitemap.xml\n",
   });
+  const film = (f: string) => readFileSync(join(import.meta.dirname, "__fixtures__", "film", f));
+  server.set("/film/long-open.webm", { type: "video/webm", body: film("long-open.webm") });
+  server.set("/film/short-open.webm", { type: "video/webm", body: film("short-open.webm") });
+  server.set("/film/frame0.png", { type: "image/png", body: film("frame0.png") });
+  server.set("/film/other-shot.png", { type: "image/png", body: film("other-shot.png") });
+  // a film with a keyframe every second, so a browser can start it from its first bytes
+  const slow = film("streamed.webm");
+  server.set("/film/slow.webm", {
+    type: "video/webm",
+    body: slow,
+    stallAfter: Math.floor(slow.length * 0.3),
+    stallMs: 6000,
+  });
   goodSite = makeSite({ "docs/design/FACTS.md": FACTS, "docs/design/scales.json": SCALES });
   emailsDir = join(goodSite, "emails");
   mkdirSync(emailsDir, { recursive: true });
@@ -85,9 +98,9 @@ afterAll(async () => {
 const IDS = Object.keys(TIERS) as string[];
 
 describe("the good page passes every check", () => {
-  it("covers all 47 checks", () => {
+  it("covers all 50 checks", () => {
     expect(ALL_CHECKS.map((c: any) => c.id).sort()).toEqual([...IDS].sort());
-    expect(IDS).toHaveLength(47);
+    expect(IDS).toHaveLength(50);
   });
   it.each(IDS)("%s passes", (id) => {
     const r = goodResults[id];
@@ -97,6 +110,17 @@ describe("the good page passes every check", () => {
 });
 
 type Bad = { id: string; html: string; site?: Record<string, unknown>; want?: string };
+
+/** A full-window muted film. `blob`: the whole file is fetched before it plays (the right way). */
+const filmPage = (src: string, poster: string, blob = true) =>
+  doc(
+    `<section class="hero"><video muted loop playsinline ${blob ? `data-src="${src}"` : `src="${src}" autoplay`} poster="${poster}"></video></section><p>After the film</p>`,
+    ".hero{position:relative;height:100vh}.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}",
+    blob
+      ? `<script>addEventListener("DOMContentLoaded",()=>{const v=document.querySelector("video");fetch(v.dataset.src).then(r=>r.blob()).then(b=>{v.src=URL.createObjectURL(b);v.play()})})</script>`
+      : "",
+  );
+const FILM_GOOD = filmPage("/film/long-open.webm", "/film/frame0.png");
 const font = faceName("retnI");
 const BAD: Bad[] = [
   { id: "C01", html: doc("<h2>Hot tub holds six.</h2>") },
@@ -313,6 +337,28 @@ const BAD: Bad[] = [
   },
 ];
 
+BAD.push(
+  // the still is another shot of the film, so the open is a jump cut
+  { id: "C48", html: filmPage("/film/long-open.webm", "/film/other-shot.png") },
+  // the first shot cuts away at 2 s
+  { id: "C49", html: filmPage("/film/short-open.webm", "/film/frame0.png") },
+  // streamed from the first bytes, and the file stops for 6 s part way
+  { id: "C50", html: filmPage("/film/slow.webm", "/film/frame0.png", false) },
+);
+
+describe("a hero film done right passes the film checks", () => {
+  it("C48, C49 and C50 pass on a film that opens on its poster, holds 7 s and is loaded whole", async () => {
+    const out = await runV3Audit(server.add(FILM_GOOD), {
+      browser,
+      routes: ["/"],
+      only: ["C48", "C49", "C50"],
+      today: "2027-01-01",
+    });
+    expect(out.results).toHaveLength(3);
+    for (const r of out.results) expect(`${r.id} ${r.status} ${r.reason}`).toMatch(/PASS/);
+  }, 180000);
+});
+
 describe("each bad page fails its check", () => {
   it.each(BAD.map((b) => [b.id, b] as const))(
     "%s fails on its bad fixture",
@@ -359,7 +405,7 @@ describe("each bad page fails its check", () => {
       server,
       browser,
       "C41",
-      doc('<article data-legal><h1>Privacy Policy</h1><h2>Information we collect</h2></article>'),
+      doc("<article data-legal><h1>Privacy Policy</h1><h2>Information we collect</h2></article>"),
       { siteDir, today: "2027-01-01" },
     );
     expect(legal.status, legal.reason).toBe("PASS");
@@ -367,7 +413,9 @@ describe("each bad page fails its check", () => {
       server,
       browser,
       "C41",
-      doc('<h1>Welcome to a place of calm</h1><article data-legal><h2>Information we collect</h2></article>'),
+      doc(
+        "<h1>Welcome to a place of calm</h1><article data-legal><h2>Information we collect</h2></article>",
+      ),
       { siteDir, today: "2027-01-01" },
     );
     expect(beside.status).toBe("FAIL");
@@ -469,7 +517,11 @@ describe("decisions, baseline and printing", () => {
   }, 60000);
 
   it("real-site regression: a sideways photo strip is not a keyboard trap", async () => {
-    const items = Array.from({ length: 6 }, (_, i) => `<li><button class="ints-open" aria-label="Photo ${i + 1}"><img alt="Room ${i + 1}" width="280" height="60" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></button></li>`).join("");
+    const items = Array.from(
+      { length: 6 },
+      (_, i) =>
+        `<li><button class="ints-open" aria-label="Photo ${i + 1}"><img alt="Room ${i + 1}" width="280" height="60" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></button></li>`,
+    ).join("");
     const strip = await runOne(
       server,
       browser,
@@ -492,7 +544,12 @@ describe("decisions, baseline and printing", () => {
       ),
     );
     expect(toggles.status).toBe("PASS");
-    const cta = await runOne(server, browser, "C23", doc("<button>Send us your lot details today</button>"));
+    const cta = await runOne(
+      server,
+      browser,
+      "C23",
+      doc("<button>Send us your lot details today</button>"),
+    );
     expect(cta.status).toBe("FAIL");
   }, 60000);
 
@@ -539,7 +596,10 @@ describe("decisions, baseline and printing", () => {
       server,
       browser,
       "C06",
-      doc(`<section class="hero"><div class="media">${img}</div><div class="panel"><div class="fade"></div><h1>Gather here</h1></div></section>`, css),
+      doc(
+        `<section class="hero"><div class="media">${img}</div><div class="panel"><div class="fade"></div><h1>Gather here</h1></div></section>`,
+        css,
+      ),
     );
     expect(layered.status).toBe("PASS");
     const unused = await runOne(server, browser, "C06", doc("<p>No hero on this page</p>", css));
@@ -548,7 +608,10 @@ describe("decisions, baseline and printing", () => {
       server,
       browser,
       "C06",
-      doc(`<section class="hero"><div class="panel"><div class="fade" style="height:200px"></div><h1>Gather here</h1></div></section><section>${img}</section>`, css),
+      doc(
+        `<section class="hero"><div class="panel"><div class="fade" style="height:200px"></div><h1>Gather here</h1></div></section><section>${img}</section>`,
+        css,
+      ),
     );
     expect(bare.status).toBe("FAIL");
   }, 60000);
