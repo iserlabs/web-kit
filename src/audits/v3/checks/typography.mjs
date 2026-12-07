@@ -38,7 +38,13 @@ export const C02 = {
           continue;
         const t = el.innerText.trim();
         if (/^0\d\s*([.)/:-]|$|\s)/.test(t) && t.length < 60) out.push(["padded", t]);
-        else if (/^H[1-6]$/.test(el.tagName) && /^\d{1,2}\s*[.)]?\s+\S/.test(t) && !seq(el))
+        // A street address ("81 Third Avenue") starts with a number but is not numbering.
+        else if (
+          /^H[1-6]$/.test(el.tagName) &&
+          /^\d{1,2}\s*[.)]?\s+\S/.test(t) &&
+          !seq(el) &&
+          !/^\d{1,2}\s+(?:[A-Z][\w'.-]*\s+){1,3}(?:Avenue|Ave|Street|St|Road|Rd|Lane|Ln|Drive|Dr|Boulevard|Blvd|Place|Pl|Court|Ct|Way|Terrace|Ter|Parkway|Pkwy|Highway|Hwy)\b\.?/.test(t)
+        )
           out.push(["ordinary", t]);
         else if (/^\d{1,2}$/.test(t) && /^(SPAN|DIV|P|H[1-6])$/.test(el.tagName) && !seq(el))
           out.push(["ordinary", t]);
