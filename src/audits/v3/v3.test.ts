@@ -98,9 +98,9 @@ afterAll(async () => {
 const IDS = Object.keys(TIERS) as string[];
 
 describe("the good page passes every check", () => {
-  it("covers all 50 checks", () => {
+  it("covers all 51 checks", () => {
     expect(ALL_CHECKS.map((c: any) => c.id).sort()).toEqual([...IDS].sort());
-    expect(IDS).toHaveLength(50);
+    expect(IDS).toHaveLength(51);
   });
   it.each(IDS)("%s passes", (id) => {
     const r = goodResults[id];
@@ -328,6 +328,13 @@ const BAD: Bad[] = [
     ),
   },
   {
+    // The book editor's foot bar, 2026-12-10: a saved time capped narrow beside its buttons
+    id: "C51",
+    html: doc(
+      '<footer style="display:flex;align-items:center;gap:8px"><p style="max-width:80px;margin:0">Saved at 7:48 AM</p><button>Make the PDF</button><button>Download</button><button>Copy link</button></footer>',
+    ),
+  },
+  {
     id: "C47",
     html: doc(
       "<h1>Cedar Loft</h1>",
@@ -361,15 +368,49 @@ describe("a hero film done right passes the film checks", () => {
 
 describe("C02 reads a street address as a name, not numbering", () => {
   it("passes a heading that is a street address", async () => {
-    const r = await runOne(server, browser, "C02", doc("<h1>81 Third Avenue</h1><h2>52 Cottage St</h2>"), {
-      today: "2027-01-01",
-    });
+    const r = await runOne(
+      server,
+      browser,
+      "C02",
+      doc("<h1>81 Third Avenue</h1><h2>52 Cottage St</h2>"),
+      {
+        today: "2027-01-01",
+      },
+    );
     expect(r.status, r.reason).toBe("PASS");
   }, 180000);
   it("still fails a heading that only starts with a number", async () => {
     const r = await runOne(server, browser, "C02", doc("<h2>3 Reasons to book</h2>"), {
       today: "2027-01-01",
     });
+    expect(r.status, r.reason).toBe("FAIL");
+  }, 180000);
+});
+
+describe("C51 holds a bar of controls together at every width", () => {
+  // The fixed book editor bar: pieces keep their words on one line and the bar wraps between them
+  const BAR =
+    '<footer style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px">' +
+    '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-width:0">' +
+    '<button style="white-space:nowrap;flex:none">Chapters</button>' +
+    '<p style="margin:0;flex:0 1 auto;min-width:0">Saved at 7:48 AM</p>' +
+    '<p style="margin:0;flex:0 1 auto;min-width:0">PDF made Dec 2 at 10:01 PM</p></div>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-left:auto;justify-content:flex-end">' +
+    ["Make the PDF", "Download", "Copy link", "Print files", "Back to editing", "Hide menus"]
+      .map((t) => `<button style="white-space:nowrap;flex:none">${t}</button>`)
+      .join("") +
+    "</div></footer>";
+  it("passes a bar that wraps between its pieces", async () => {
+    const r = await runOne(server, browser, "C51", doc(BAR));
+    expect(r.status, r.reason).toBe("PASS");
+  }, 180000);
+  it("fails the same bar once a button label may wrap", async () => {
+    const r = await runOne(
+      server,
+      browser,
+      "C51",
+      doc(BAR.replaceAll("white-space:nowrap;flex:none", "flex:1 1 0;min-width:0")),
+    );
     expect(r.status, r.reason).toBe("FAIL");
   }, 180000);
 });
