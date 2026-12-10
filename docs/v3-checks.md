@@ -1,6 +1,6 @@
 # v3 design checks
 
-`web-kit audit --tier v3` runs 50 machine checks (C01 to C50) against a live or preview URL in a real
+`web-kit audit --tier v3` runs 51 machine checks (C01 to C51) against a live or preview URL in a real
 browser (Playwright, Chromium). One plain line per check: `PASS`, `FAIL`, `WARN` or `UNPROVEN`, then the
 check ID, its tier, a short reason and the count.
 
@@ -104,3 +104,23 @@ so C50 does not count it.
 The fix the checks point to: make the poster the encoded film's frame 0, open on a shot that holds at least
 5 s, and fetch the whole loop (`fetch` then `URL.createObjectURL`) before calling `play()`, with a fallback to
 streaming after a few seconds; the site's Content-Security-Policy then needs `media-src 'self' blob:`.
+
+## Control bars: C51
+
+A bar is a flex or grid row holding two or more controls (buttons, links styled as buttons, segmented
+choices, selects): a desk's foot bar, a page's action row, a table row's buttons. C51 (T1, in every scope,
+apps and desks included) resizes the page through 15 widths, 1920 to 320, and fails when, at any of them:
+
+| Fails when | Measured how |
+|---|---|
+| a control's label breaks onto a second line | the distinct line tops of the label's text |
+| a short line of text beside a control is squeezed: under 18 characters a line, or four lines or more | the same, for text sharing a row with a control; a line with a row to itself may wrap |
+| a control pokes past the window edge | its box against the window, unless it sits in a strip that scrolls sideways |
+
+The case, 2026-12-10: the Bodhicitta book editor's foot bar capped its saved time at 80px to fit one row, so
+"Saved at 7:48 AM" broke a word per line and "PDF made Dec 2 at 10:01 PM" stood seven lines tall at 1024px.
+The same sweep found it on four more desk screens. The fix is always the same: every control and short line
+keeps its words on one line (`white-space: nowrap; flex: none` on controls), the bar wraps between pieces
+(`flex-wrap: wrap`, related controls grouped so a group moves as one), and a status line's width is never
+capped to make a row fit. On a phone, give the action group the full row and let its buttons share it
+(`flex: 1 1 auto`).

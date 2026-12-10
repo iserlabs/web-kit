@@ -25,7 +25,7 @@ export const ALL_CHECKS = [...TYPOGRAPHY, ...VISUAL, ...INTERACTION, ...CONTENT,
 );
 
 /** These change the page they run on (focus, clicks, resized window), so they run last. */
-const MUTATES = new Set(["C27", "C30", "C19", "C18"]);
+const MUTATES = new Set(["C27", "C30", "C19", "C18", "C51"]);
 
 async function loadPlaywright() {
   try {

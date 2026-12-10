@@ -1,5 +1,5 @@
 /**
- * Look-and-feel checks: C06 C07 C08 C12 C13 C14 C15 C16 C18 C22 C38 C39 C40 C42 C45.
+ * Look-and-feel checks: C06 C07 C08 C12 C13 C14 C15 C16 C18 C22 C38 C39 C40 C42 C45 C51.
  * Each `run` gets { page, ctx } and returns { fails, note?, unproven? }.
  */
 const fail = (item, detail) => ({ item, detail: detail ?? item });
@@ -699,4 +699,131 @@ export const C45 = {
   },
 };
 
-export const VISUAL = [C06, C07, C08, C12, C13, C14, C15, C16, C18, C22, C38, C39, C40, C42, C45];
+/** The widths C51 walks: the 17-size set's distinct widths, wide to narrow. */
+export const BAR_WIDTHS = [
+  1920, 1680, 1440, 1280, 1180, 1024, 900, 820, 768, 600, 430, 390, 375, 360, 320,
+];
+
+/**
+ * C51 (Jake 2026-12-10, the book editor's foot bar): a row of controls holds together at every
+ * width. A bar is a flex or grid row holding two or more controls (buttons, links styled as
+ * buttons, segmented choices, selects). Inside one, at every width:
+ *  1) no control's label breaks onto a second line;
+ *  2) no short line of text (a saved time, a status, a note) is squeezed beside a control that
+ *     shares its row: under 18 characters a line, or four lines or more;
+ *  3) no control pokes past the window edge, unless it sits in a strip that scrolls sideways.
+ * A line that has a row to itself may wrap. The fix is always the same: keep each piece's words
+ * on one line (white-space: nowrap, flex: none on controls), let the bar wrap between pieces
+ * (flex-wrap: wrap), and never cap a status line's width to make a row fit.
+ */
+export const C51 = {
+  id: "C51",
+  title: "control bars hold together at every width: no label or status breaks beside controls",
+  viewport: "desktop",
+  async run({ page }) {
+    const seen = new Map();
+    for (const w of BAR_WIDTHS) {
+      await page.setViewportSize({ width: w, height: 900 });
+      await page.waitForTimeout(120);
+      const found = await page.evaluate(() => {
+        const CONTROL =
+          'button,[role=button],input[type=submit],input[type=button],select,summary,a[class*="btn" i],a[class*="button" i]';
+        const isRow = (el) => {
+          const cs = getComputedStyle(el);
+          return (
+            (/flex/.test(cs.display) && !/column/.test(cs.flexDirection)) || /grid/.test(cs.display)
+          );
+        };
+        const lines = (el) => {
+          const tops = new Set();
+          for (const n of el.childNodes) {
+            if (n.nodeType !== 3 || !n.nodeValue.trim()) continue;
+            const r = document.createRange();
+            r.selectNodeContents(n);
+            for (const b of r.getClientRects()) if (b.width > 0.5) tops.add(Math.round(b.top));
+          }
+          return tops.size;
+        };
+        const textOf = (el) => (el.textContent || "").replace(/\s+/g, " ").trim();
+        const controls = [...document.querySelectorAll(CONTROL)].filter(
+          (c) => window.__v3.vis(c) && !c.closest("[aria-hidden=true],dialog:not([open])"),
+        );
+        // Each control's bar: the outermost flex or grid row within four levels above it.
+        const bars = new Map();
+        for (const c of controls) {
+          let bar = null;
+          let e = c.parentElement;
+          for (let i = 0; i < 4 && e && e !== document.body; i++, e = e.parentElement) {
+            if (isRow(e)) bar = e;
+          }
+          if (!bar) continue;
+          if (!bars.has(bar)) bars.set(bar, []);
+          bars.get(bar).push(c);
+        }
+        const out = [];
+        const W = window.innerWidth;
+        for (const [bar, cs] of bars) {
+          if (cs.length < 2) continue;
+          for (const c of cs) {
+            const b = c.getBoundingClientRect();
+            // A strip that scrolls sideways on purpose may hold controls past the edge.
+            let scroller = false;
+            for (let a = c.parentElement; a && a !== document.body; a = a.parentElement) {
+              if (/auto|scroll/.test(getComputedStyle(a).overflowX)) {
+                scroller = true;
+                break;
+              }
+            }
+            if (!scroller && (b.right > W + 1 || b.left < -1))
+              out.push(`past the window edge: ${window.__v3.label(c)}`);
+            // A label is the control's own text, or the text of one inline wrapper inside it.
+            const own = [c, ...c.querySelectorAll("span,strong,em,b")].find((x) => lines(x) > 0);
+            if (own && lines(own) > 1 && textOf(c).length <= 40)
+              out.push(`label breaks onto ${lines(own)} lines: ${window.__v3.label(c)}`);
+          }
+          const rows = cs.map((c) => c.getBoundingClientRect());
+          for (const t of bar.querySelectorAll("p,span,small,output,time,label,div,strong")) {
+            if (t.closest(CONTROL) || t.matches(CONTROL) || !window.__v3.vis(t)) continue;
+            const n = lines(t);
+            const txt = textOf(t);
+            // Squeezed: a word or two a line (under 18 characters a line), or four lines or more.
+            // A long description that runs two or three full lines beside a button is fine.
+            if (n < 2 || txt.length > 120 || (txt.length / n >= 18 && n < 4)) continue;
+            const r = t.getBoundingClientRect();
+            const besideControl = rows.some(
+              (k) =>
+                Math.min(k.bottom, r.bottom) - Math.max(k.top, r.top) > 4 &&
+                (k.right <= r.left + 1 || k.left >= r.right - 1),
+            );
+            if (besideControl)
+              out.push(`text squeezed onto ${n} lines beside a control: ${window.__v3.label(t)}`);
+          }
+        }
+        return [...new Set(out)];
+      });
+      for (const f of found) if (!seen.has(f)) seen.set(f, w);
+    }
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const fails = [...seen].map(([f, w]) => fail(f, `at ${w}px, ${f}`));
+    return { fails, note: `bars checked at ${BAR_WIDTHS.length} widths, 1920 to 320` };
+  },
+};
+
+export const VISUAL = [
+  C06,
+  C07,
+  C08,
+  C12,
+  C13,
+  C14,
+  C15,
+  C16,
+  C18,
+  C22,
+  C38,
+  C39,
+  C40,
+  C42,
+  C45,
+  C51,
+];

@@ -79,6 +79,7 @@ export const TIERS = {
   C48: "T2",
   C49: "T3",
   C50: "T2",
+  C51: "T1",
 };
 
 /** Which checks each kind of surface runs (boards 93, 94, 95). Marketing runs everything. */
