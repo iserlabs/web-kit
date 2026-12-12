@@ -16,7 +16,9 @@ The kit holds the logic. Each site draws its own screens in its own brand, the s
    at load, so a broken config never reaches a person.
 2) Pick a store: `createRedisStore({ redis, key })` with an Upstash client (or null when the env is
    not set, which makes every call report not-configured rather than pretend to save), or
-   `createMemoryStore()` for tests and previews.
+   `createMemoryStore()` for tests and previews. Make the client with
+   `new Redis({ ..., automaticDeserialization: false })`: by default Upstash reads a saved answer
+   like "42" back as a number, and the store drops any answer that is not text.
 3) Wire the server once, in the site's server actions:
 
 ```ts
