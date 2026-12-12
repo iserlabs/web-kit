@@ -94,7 +94,7 @@ function img(p: PhotoV2, extra = "", lazy = true): string {
 function bodyParas(text: string, cls = "pt"): string {
   return paragraphs(text)
     .map((p) => {
-      const m = /^([A-Z][^.:\n]{1,24}):\s(.*)$/s.exec(p);
+      const m = /^([A-Z][^.:\n]{1,24}):\s([\s\S]*)$/.exec(p);
       return m
         ? `<p class="${cls} keep"><b class="kc">${esc(m[1] ?? "")}:</b> ${linkPhones(m[2] ?? "")}</p>`
         : `<p class="${cls}">${linkPhones(p)}</p>`;
