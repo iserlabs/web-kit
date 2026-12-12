@@ -294,6 +294,16 @@ export const C27 = {
     let wrapped = false;
     await page.evaluate(() => {
       document.activeElement?.blur?.();
+      /* blur() leaves Tab's starting point on the blurred element, so on a page with an
+         autofocused field the walk began after everything above it (a skip link reported
+         unreachable on a sign-in door, 2026-11-30). Focusing the body once moves the starting
+         point to the top of the document, where a fresh visit starts. */
+      const b = document.body;
+      const had = b.getAttribute("tabindex");
+      b.setAttribute("tabindex", "-1");
+      b.focus({ preventScroll: true });
+      if (had == null) b.removeAttribute("tabindex");
+      else b.setAttribute("tabindex", had);
       window.scrollTo(0, 0);
     });
     for (let i = 0; i < 320; i++) {

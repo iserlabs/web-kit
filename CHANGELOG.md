@@ -1,6 +1,14 @@
 # Changelog
 
 ## Unreleased
+- landstar donor-parity (replacing its general scripts with the kit): still pending.
+
+## 0.20.0
+One version again: everything the `v0.16.1`, `v0.20.0-xenia-credit.*`, `v0.20.0-alpenglow.*`, `*-record*`, `*-brain1207` and `v0.20.0-questionnaire.1-brain1207` tags carried is in this one.
+- **questionnaire, new export** (`@iserlabs/web-kit/questionnaire`, `/questionnaire/autosave`): a private multi-section form for one person. Answers save as they type, come back any time, and Send emails every answer to one fixed inbox. The kit holds the logic; each site draws its own screens. See `docs/questionnaire.md`.
+- **xenia-credit: the hover underline is a real text underline,** not a background gradient, so it sits under the name on every line.
+- **tailwind: the half-strength focus ring is one named color, `--ring-muted`.** Same color as before; v3 C08 no longer reports the kit's own rule.
+- **v3 C27 starts at the top of the page.** An autofocused field no longer makes a skip link above it look unreachable.
 - **CI on every pull request and on `main`:** lint, typecheck, the build-skip script's tests, the statement fixture check and the full test suite in a real browser. The statement and letterhead layout tests now also find the Chromium that Playwright installs, so they run on any machine instead of skipping.
 - **owner-statement: test fixtures and examples use invented figures.** `build_fixtures.py` draws every stay, rate and dollar from a fixed seed, adds up every total, and reads nothing but the fixture files; `--check` fails when a fixture drifts from it. No change to any export.
 - **v3: C51, control bars hold together at every width (51 checks now).** T1, every scope (apps and desks too). At 15 widths from 1920 to 320 it fails a control label that breaks onto a second line, a short line of text squeezed beside a control (under 18 characters a line, or four lines or more), and a control past the window edge outside a sideways scroller. From the Bodhicitta book editor's foot bar, 2026-12-10; the first sweep found the fault on 5 of 39 desk screens, all fixed. See `docs/v3-checks.md`.
@@ -13,7 +21,6 @@
 - **motion: native scroll animation.** `.wk-rise` (photos fade and rise 24px as they enter, `animation-timeline: view()`) and `ReadingProgress` (a bar that fills as the page is read, `scroll()`), CSS only, inside `@supports` and a reduced-motion guard; photos only, never text (C31). A test fails any scroll-timeline rule outside those guards or aimed at text.
 - **motion demo builds again.** The demo app lacked `@types/three`, so every Vercel motion-demo build since #92 failed at the type check; it now carries three 0.187, its types, Spark, a synthetic scan and pages for SplatTour and the scroll pattern.
 - **v3 design checks: `web-kit audit --tier v3 --url <live url>`.** 47 machine checks (C01 to C47) run in a real browser against a live or preview page, tagged T1, T2, T3 or warn, one plain line each (PASS, FAIL, WARN, UNPROVEN). A T1 or T3 failure passes when `docs/design/DECISIONS.md` records a reason for that check ID; T2 never does. A check that needs site data (the fact sheet, the brand scales) reports UNPROVEN when the file is missing, never a pass. `--record-baseline` writes `.web-kit/v3-baseline.json`; later runs fail only on failures not in it. Eight judgment-heavy checks (C14, C15, C16, C18, C22, C32, C38, C40) warn instead of block until 2026-12-22. Every check has a bad and a good fixture in `src/audits/v3/v3.test.ts`. See `docs/v3-checks.md`.
-- landstar donor-parity (replacing its general scripts with the kit): still pending.
 
 ## 0.19.0
 - **owner-statement: the renderer owns the unknown pay date wording.** With `moves.date` null, the page prints `{moves.line}, {moves.dateUnknown}`, so the reason appears exactly once. `validate` now names (rule `date`) a `moves.line` that already carries `moves.dateUnknown`, and `renderStatement` refuses it, so a writer that adds the phrase itself can no longer print "due date not set yet, due date not set yet".
