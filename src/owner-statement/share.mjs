@@ -67,7 +67,7 @@ function ownerWords(model) {
 }
 
 /**
- * The street the property sits on, as its postal line writes it ("2612 Lark Dr"). A surname that
+ * The street the property sits on, as its postal line writes it ("100 Lark Dr"). A surname that
  * is also the street name is part of a legitimate address there, and only there.
  */
 function streetOf(model) {
@@ -81,7 +81,7 @@ function guard(model, what, value) {
     throw new Error(`owner-statement: the share ${what} would carry money: "${value}"`);
   }
   // Polish finding 6: the street's own words are set aside before the name check, so "Mark Lark"
-  // at 2612 Lark Dr passes, while "Lark family cabin" is still refused.
+  // at 100 Lark Dr passes, while "Lark family cabin" is still refused.
   const street = streetOf(model);
   let text = fold(value);
   if (street) {

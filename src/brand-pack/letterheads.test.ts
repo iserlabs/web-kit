@@ -276,8 +276,8 @@ describe("letterhead variants", () => {
           type: "figures",
           intro: "September:",
           rows: [
-            ["Booked revenue:", "$3,043.58"],
-            ["Paid to you:", "$2,302.94"],
+            ["Booked revenue:", "$3,120.40"],
+            ["Paid to you:", "$2,415.60"],
           ],
         },
       ],
@@ -285,10 +285,10 @@ describe("letterhead variants", () => {
     const html = renderLetterhead("paper", config, person, e);
     expect(parse(html).textContent).toContain("Booked revenue:");
     expect(html).toMatch(
-      /text-align:right;white-space:nowrap;padding-left:12px;width:1%;[^"]*">\$3,043\.58/,
+      /text-align:right;white-space:nowrap;padding-left:12px;width:1%;[^"]*">\$3,120\.40/,
     );
     expect(html).toMatch(/font-weight:700;[^>]*>Paid to you:/);
-    expect(letterheadPlainText(e, person)).toContain("Paid to you: $2,302.94");
+    expect(letterheadPlainText(e, person)).toContain("Paid to you: $2,415.60");
   });
 
   it("gives the bottom-line figure the most weight and runs the signature full width", () => {
@@ -299,13 +299,13 @@ describe("letterhead variants", () => {
           type: "figures",
           rows: [
             ["A:", "$1"],
-            ["Paid to you:", "$2,302.94"],
+            ["Paid to you:", "$2,415.60"],
           ],
         },
       ],
     };
     const html = renderLetterhead("paper", config, person, e);
-    expect(html).toMatch(/font-size:26px;text-align:right[^>]*>\$2,302\.94/);
+    expect(html).toMatch(/font-size:26px;text-align:right[^>]*>\$2,415\.60/);
     const sig =
       '<table style="border-collapse:collapse"><tr><td><a href="mailto:a@b.co">a@b.co</a><span style="padding:0 7px">·</span><a href="https://b.co">b.co</a></td></tr></table>';
     const out = letterheadSignature(sig);
@@ -555,9 +555,9 @@ describe("table row labels on a narrow phone", () => {
         type: "table",
         columns: ["", "October", "September"],
         rows: [
-          ["Management fee", "($3,812.42)", "-"],
-          ["Occupancy", "50.8%", "-"],
-          ["Host payout", "$46,196.31", "$45,311.12"],
+          ["Management fee", "($4,010.71)", "-"],
+          ["Occupancy", "45.0%", "-"],
+          ["Host payout", "$42,488.46", "$40,125.50"],
         ],
       },
     ],
@@ -573,7 +573,7 @@ describe("table row labels on a narrow phone", () => {
 
   it("leave the figures whole and the plain-text part without soft hyphens", () => {
     const html = renderLetterhead("paper", config, person, withTable);
-    expect(html).toMatch(/white-space:nowrap;">\(\$3,812\.42\)<\/td>/);
-    expect(letterheadPlainText(withTable, person)).toContain("Management fee | ($3,812.42) | -");
+    expect(html).toMatch(/white-space:nowrap;">\(\$4,010\.71\)<\/td>/);
+    expect(letterheadPlainText(withTable, person)).toContain("Management fee | ($4,010.71) | -");
   });
 });

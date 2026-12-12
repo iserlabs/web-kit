@@ -36,19 +36,19 @@ const email = {
       type: "table",
       columns: ["", "October", "September"],
       rows: [
-        ["Revenue", "$3,746.79", "$6,159.17"],
-        ["Sent to you", "$1,709.01", "$4,059.31"],
+        ["Revenue", "$3,764.27", "$5,012.40"],
+        ["Sent to you", "$1,854.55", "$2,731.15"],
       ],
       strongColumn: 1,
     },
     {
       type: "figures",
       rows: [
-        ["Revenue", "$3,746.79"],
-        ["Sent to you", "$1,709.01"],
+        ["Revenue", "$3,764.27"],
+        ["Sent to you", "$1,854.55"],
       ],
     },
-    { type: "ledger", rows: [{ label: "Hot tub", value: "($175.00)" }] },
+    { type: "ledger", rows: [{ label: "Hot tub", value: "($125.00)" }] },
   ],
 };
 /** A live Gmail signature's small capitals, as the brands' own signatures carry them. */

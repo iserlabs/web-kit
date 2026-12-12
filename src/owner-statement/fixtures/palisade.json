@@ -27,7 +27,7 @@
     "method": null,
     "date": null,
     "dateUnknown": null,
-    "sentence": "Nothing moves between us for October: our 15% fee, $558.60, came out of Airbnb's co-host payout."
+    "sentence": "Nothing moves between us for October: our 20% fee, $643.20, came out of Airbnb's co-host payout."
   },
   "summary": {
     "title": "Statement summary",
@@ -44,19 +44,19 @@
       {
         "label": "Money in: Airbnb co-host payout to us",
         "role": "in",
-        "month": 93465,
+        "month": 109320,
         "ytd": null
       },
       {
         "label": "Costs: cleaning payout, passed to the cleaner",
         "role": "cost",
-        "month": -37605,
+        "month": -45000,
         "ytd": null
       },
       {
-        "label": "Fees: our management fee, 15%",
+        "label": "Fees: our management fee, 20%",
         "role": "fee",
-        "month": -55860,
+        "month": -64320,
         "ytd": null
       },
       {
@@ -71,7 +71,7 @@
   "groups": [
     {
       "title": "Every stay, by property",
-      "property": "200 Oak Street: 5 stays, 21 nights",
+      "property": "200 Oak Street: 5 stays, 20 nights",
       "columns": [
         {
           "key": "dates",
@@ -98,140 +98,140 @@
         {
           "ref": "A-1",
           "cells": {
-            "dates": "Oct 6 to 8",
+            "dates": "Oct 1 to 3",
             "nights": 2,
-            "payout": 12074,
-            "fee": 4553
+            "payout": 16018,
+            "fee": 7018
           },
           "detail": [
             {
-              "label": "Paid to us by Airbnb, Oct 7",
-              "cents": 12074
+              "label": "Paid to us by Airbnb, Oct 2",
+              "cents": 16018
             },
             {
               "label": "Cleaning payout, passed to the cleaner",
-              "cents": -7521
+              "cents": -9000
             },
             {
-              "label": "Our fee, 15% of room revenue",
-              "cents": -4553,
+              "label": "Our fee, 20% of room revenue",
+              "cents": -7018,
               "strong": true
             },
             {
               "label": "Room revenue",
-              "cents": 30353
+              "cents": 35092
             }
           ]
         },
         {
           "ref": "A-2",
           "cells": {
-            "dates": "Oct 8 to 11",
+            "dates": "Oct 5 to 8",
             "nights": 3,
-            "payout": 16865,
-            "fee": 9344
+            "payout": 19282,
+            "fee": 10282
           },
           "detail": [
             {
-              "label": "Paid to us by Airbnb, Oct 9",
-              "cents": 16865
+              "label": "Paid to us by Airbnb, Oct 6",
+              "cents": 19282
             },
             {
               "label": "Cleaning payout, passed to the cleaner",
-              "cents": -7521
+              "cents": -9000
             },
             {
-              "label": "Our fee, 15% of room revenue",
-              "cents": -9344,
+              "label": "Our fee, 20% of room revenue",
+              "cents": -10282,
               "strong": true
             },
             {
               "label": "Room revenue",
-              "cents": 62293
+              "cents": 51408
             }
           ]
         },
         {
           "ref": "A-3",
           "cells": {
-            "dates": "Oct 11 to 13",
+            "dates": "Oct 12 to 14",
             "nights": 2,
-            "payout": 14612,
-            "fee": 7091
+            "payout": 16188,
+            "fee": 7188
           },
           "detail": [
             {
-              "label": "Paid to us by Airbnb, Oct 12",
-              "cents": 14612
+              "label": "Paid to us by Airbnb, Oct 13",
+              "cents": 16188
             },
             {
               "label": "Cleaning payout, passed to the cleaner",
-              "cents": -7521
+              "cents": -9000
             },
             {
-              "label": "Our fee, 15% of room revenue",
-              "cents": -7091,
+              "label": "Our fee, 20% of room revenue",
+              "cents": -7188,
               "strong": true
             },
             {
               "label": "Room revenue",
-              "cents": 47273
+              "cents": 35938
             }
           ]
         },
         {
           "ref": "A-4",
           "cells": {
-            "dates": "Oct 14 to 18",
+            "dates": "Oct 15 to 19",
             "nights": 4,
-            "payout": 17681,
-            "fee": 10160
+            "payout": 20981,
+            "fee": 11981
           },
           "detail": [
             {
-              "label": "Paid to us by Airbnb, Oct 15",
-              "cents": 17681
+              "label": "Paid to us by Airbnb, Oct 16",
+              "cents": 20981
             },
             {
               "label": "Cleaning payout, passed to the cleaner",
-              "cents": -7521
+              "cents": -9000
             },
             {
-              "label": "Our fee, 15% of room revenue",
-              "cents": -10160,
+              "label": "Our fee, 20% of room revenue",
+              "cents": -11981,
               "strong": true
             },
             {
               "label": "Room revenue",
-              "cents": 67733
+              "cents": 59904
             }
           ]
         },
         {
           "ref": "A-5",
           "cells": {
-            "dates": "Oct 18 to 28",
-            "nights": 10,
-            "payout": 32233,
-            "fee": 24712
+            "dates": "Oct 20 to 29",
+            "nights": 9,
+            "payout": 36851,
+            "fee": 27851
           },
           "detail": [
             {
-              "label": "Paid to us by Airbnb, Oct 19",
-              "cents": 32233
+              "label": "Paid to us by Airbnb, Oct 21",
+              "cents": 36851
             },
             {
               "label": "Cleaning payout, passed to the cleaner",
-              "cents": -7521
+              "cents": -9000
             },
             {
-              "label": "Our fee, 15% of room revenue",
-              "cents": -24712,
+              "label": "Our fee, 20% of room revenue",
+              "cents": -27851,
               "strong": true
             },
             {
               "label": "Room revenue",
-              "cents": 164747
+              "cents": 139257
             }
           ]
         }
@@ -239,12 +239,12 @@
       "subtotal": {
         "label": "Subtotal, 200 Oak Street",
         "cells": {
-          "nights": 21,
-          "payout": 93465,
-          "fee": 55860
+          "nights": 20,
+          "payout": 109320,
+          "fee": 64320
         }
       },
-      "note": "Cleaning payout on every stay, shown once: 5 at ($75.21), ($376.05) in all."
+      "note": "Cleaning payout on every stay, shown once: 5 at ($90.00), ($450.00) in all."
     }
   ],
   "costs": {
@@ -256,8 +256,8 @@
         "payee": "Cleaner",
         "number": "5",
         "date": "2026-11-01",
-        "note": "6 turnovers, paid November 1. $73.95 covered by us.",
-        "cents": 45000,
+        "note": "6 turnovers, paid November 1. $90.00 covered by us.",
+        "cents": 54000,
         "href": "https://example.com/invoices/cleaner-5"
       },
       {
@@ -267,7 +267,7 @@
         "number": "1",
         "date": "2026-10-05",
         "note": "Supply restock. Paid by Zelle on October 5",
-        "cents": 16949,
+        "cents": 12416,
         "href": "https://example.com/invoices/restock-1"
       },
       {
@@ -277,25 +277,25 @@
         "number": "0",
         "date": "2026-10-07",
         "note": "Furnishings and supplies. Paid by Zelle on October 7",
-        "cents": 45800,
+        "cents": 34834,
         "href": null
       }
     ]
   },
   "settlement": null,
   "attention": [
-    "The Vrbo stay, October 3 to 6 is not on this statement. Vrbo is holding payment, and a refund of up to $466.84 is still to be settled.",
-    "The cleaner's invoice 5, $450.00 for 6 turnovers, was paid on November 1. The $73.95 above the cleaning payouts is ours, not billed to you."
+    "The Vrbo stay, October 9 to 11 is not on this statement. Vrbo is holding payment, and a refund of up to $349.71 is still to be settled.",
+    "The cleaner's invoice 5, $540.00 for 6 turnovers, was paid on November 1. The $90.00 above the cleaning payouts is ours, not billed to you."
   ],
   "stats": {
     "stays": 5,
-    "nights": 21,
-    "occupancyPct": 67.7,
+    "nights": 20,
+    "occupancyPct": 64.5,
     "last": {
       "monthLabel": "September 2026",
-      "stays": 12,
-      "nights": 29,
-      "occupancyPct": 96.7
+      "stays": 9,
+      "nights": 24,
+      "occupancyPct": 80.0
     }
   },
   "sources": [
@@ -320,23 +320,23 @@
     "summary": [
       {
         "label": "Revenue",
-        "month": 372399,
-        "last": 549220
+        "month": 321599,
+        "last": 446548
       },
       {
         "label": "Our fee",
-        "month": 55860,
-        "last": 82383
+        "month": 64320,
+        "last": 89310
       },
       {
         "label": "Your net",
-        "month": 316539,
-        "last": 466837
+        "month": 257279,
+        "last": 357238
       },
       {
         "label": "Occupancy",
-        "pct": 67.7,
-        "lastPct": 96.7
+        "pct": 64.5,
+        "lastPct": 80.0
       }
     ],
     "button": "Open the October statement",

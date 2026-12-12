@@ -1,6 +1,6 @@
 /**
- * Integer cents to a dollar string. `formatCents(-34671, { parens: true })` is "($346.71)";
- * without `parens` a negative reads "-$346.71". A figure that is not whole cents throws:
+ * Integer cents to a dollar string. `formatCents(-51466, { parens: true })` is "($514.66)";
+ * without `parens` a negative reads "-$514.66". A figure that is not whole cents throws:
  * the statement never rounds on the owner's behalf.
  */
 export function formatCents(cents, { parens = false } = {}) {

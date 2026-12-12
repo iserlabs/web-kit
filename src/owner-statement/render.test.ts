@@ -58,7 +58,7 @@ describe("what the page carries", () => {
   it("the big number is the move, with one line under it", () => {
     const sms = render("sun-mountain").html;
     expect(sms).toContain('class="os__big"');
-    expect(sms).toContain(">$1,709.01<");
+    expect(sms).toContain(">$1,854.55<");
     expect(sms).toContain("By bank transfer, November 2, 2026");
     const ch = render("columbus").html;
     expect(ch).toContain(`>${formatCents(load("columbus").moves.cents)}<`);
@@ -107,7 +107,7 @@ describe("what the page carries", () => {
   });
 
   it("a negative figure reads in parentheses", () => {
-    expect(render("sun-mountain").html).toContain("($346.71)");
+    expect(render("sun-mountain").html).toContain("($514.66)");
   });
 
   it("year to date unknown: a dash and the reason, once", () => {
@@ -160,7 +160,7 @@ describe("what the page carries", () => {
     }
     const html = render("sun-mountain").html;
     expect(html).toMatch(/<summary[^>]*><span class="os__ref">A-1<\/span>/);
-    expect(html).toContain("Management fee, 15%");
+    expect(html).toContain("Management fee, 20%");
   });
 
   it("costs: dated, and the invoice is a link only when there is an address", () => {

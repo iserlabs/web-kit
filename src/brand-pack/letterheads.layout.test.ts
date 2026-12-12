@@ -46,24 +46,24 @@ const person = {
   phone: "555.010.0100",
 };
 
-/** The owner statement email at its widest: the longest labels and figures the real months carry. */
+/** The owner statement email at its widest: the longest labels and figures a month can carry. */
 const email = {
   subject: "100 Example St | October 2026 owner statement",
   blocks: [
-    { type: "p", text: "Hi Lonny and Jennifer," },
+    { type: "p", text: "Hi Alex and Jordan," },
     {
       type: "lead",
-      text: "Your October total is $35,094.30, and our management fee is $3,812.42 by check.",
+      text: "Your October total is $30,215.92, and our management fee is $4,010.71 by check.",
     },
     { type: "heading", text: "October at a glance" },
     {
       type: "table",
       columns: ["", "October", "September"],
       rows: [
-        ["Host payout", "$46,196.31", "$45,311.12"],
-        ["Management fee", "($3,812.42)", "($2,099.86)"],
-        ["Cleaning, fee, expenses", "($5,425.00)", "($2,099.86)"],
-        ["Occupancy", "50.8%", "96.7%"],
+        ["Host payout", "$42,488.46", "$40,125.50"],
+        ["Management fee", "($4,010.71)", "($2,250.40)"],
+        ["Cleaning, fee, expenses", "($5,310.00)", "($2,250.40)"],
+        ["Occupancy", "45.0%", "80.0%"],
       ],
       strongColumn: 1,
     },
@@ -72,7 +72,7 @@ const email = {
       type: "list",
       items: [
         "The stay of October 30 to November 2 was still running at close and is counted here.",
-        "A refund of up to $466.84 is still to be settled.",
+        "A refund of up to $349.71 is still to be settled.",
       ],
     },
     {
@@ -185,7 +185,7 @@ describe.skipIf(!HAVE_CHROME)("letterhead email on the narrowest phones", () => 
       await p.setContent(html, { waitUntil: "load" });
       const gutters = await p.evaluate(() => {
         const cell = Array.from(document.querySelectorAll("p")).find(
-          (el) => el.textContent === "Hi Lonny and Jennifer,",
+          (el) => el.textContent === "Hi Alex and Jordan,",
         );
         const sheet = cell?.parentElement?.parentElement?.getBoundingClientRect();
         const body = cell?.getBoundingClientRect();

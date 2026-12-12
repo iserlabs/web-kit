@@ -21,13 +21,13 @@
   },
   "moves": {
     "direction": "to_owner",
-    "cents": 170901,
+    "cents": 185455,
     "headline": "From Sun Mountain, October 2026",
     "line": "by bank transfer, November 2, 2026",
     "method": "bank transfer",
     "date": "2026-11-02",
     "dateUnknown": null,
-    "sentence": "We are sending you $1,709.01 for October by bank transfer on November 2, 2026."
+    "sentence": "We are sending you $1,854.55 for October by bank transfer on November 2, 2026."
   },
   "summary": {
     "title": "Statement summary",
@@ -44,25 +44,25 @@
       {
         "label": "Money in: booked revenue",
         "role": "in",
-        "month": 374679,
+        "month": 376427,
         "ytd": null
       },
       {
         "label": "Costs: cleaning and expenses paid for you",
         "role": "cost",
-        "month": -169107,
+        "month": -139506,
         "ytd": null
       },
       {
-        "label": "Fees: management, 15%",
+        "label": "Fees: management, 20%",
         "role": "fee",
-        "month": -34671,
+        "month": -51466,
         "ytd": null
       },
       {
         "label": "The money that moves: sent to you",
         "role": "moves",
-        "month": 170901,
+        "month": 185455,
         "ytd": null
       }
     ],
@@ -103,33 +103,33 @@
         {
           "ref": "A-1",
           "cells": {
-            "dates": "Oct 5 to 9",
+            "dates": "Oct 2 to 5",
             "channel": "Airbnb",
-            "nights": 4,
-            "revenue": 52872,
-            "share": 24614
+            "nights": 3,
+            "revenue": 69471,
+            "share": 39338
           },
           "detail": [
             {
               "label": "Booked revenue",
-              "cents": 52872
+              "cents": 69471
             },
             {
               "label": "Cleaning",
-              "cents": -23914
+              "cents": -20299
             },
             {
               "label": "Net",
-              "cents": 28958,
+              "cents": 49172,
               "strong": true
             },
             {
-              "label": "Management fee, 15%",
-              "cents": -4344
+              "label": "Management fee, 20%",
+              "cents": -9834
             },
             {
               "label": "Your share",
-              "cents": 24614,
+              "cents": 39338,
               "strong": true
             }
           ]
@@ -137,41 +137,41 @@
         {
           "ref": "A-2",
           "cells": {
-            "dates": "Oct 9 to 12",
+            "dates": "Oct 6 to 10",
             "channel": "Booking.com",
-            "nights": 3,
-            "revenue": 84734,
-            "share": 51649
+            "nights": 4,
+            "revenue": 84624,
+            "share": 52217
           },
           "detail": [
             {
               "label": "Guest paid, tax included",
-              "cents": 99189
+              "cents": 93923
             },
             {
               "label": "Booking.com collected tax, passed through",
-              "cents": -14455
+              "cents": -9299
             },
             {
               "label": "Booked revenue",
-              "cents": 84734
+              "cents": 84624
             },
             {
               "label": "Cleaning",
-              "cents": -23970
+              "cents": -19353
             },
             {
               "label": "Net",
-              "cents": 60764,
+              "cents": 65271,
               "strong": true
             },
             {
-              "label": "Management fee, 15%",
-              "cents": -9115
+              "label": "Management fee, 20%",
+              "cents": -13054
             },
             {
               "label": "Your share",
-              "cents": 51649,
+              "cents": 52217,
               "strong": true
             }
           ]
@@ -179,33 +179,33 @@
         {
           "ref": "A-3",
           "cells": {
-            "dates": "Oct 12 to 15",
+            "dates": "Oct 11 to 14",
             "channel": "Airbnb",
             "nights": 3,
-            "revenue": 47248,
-            "share": 19834
+            "revenue": 59757,
+            "share": 31212
           },
           "detail": [
             {
               "label": "Booked revenue",
-              "cents": 47248
+              "cents": 59757
             },
             {
               "label": "Cleaning",
-              "cents": -23914
+              "cents": -20742
             },
             {
               "label": "Net",
-              "cents": 23334,
+              "cents": 39015,
               "strong": true
             },
             {
-              "label": "Management fee, 15%",
-              "cents": -3500
+              "label": "Management fee, 20%",
+              "cents": -7803
             },
             {
               "label": "Your share",
-              "cents": 19834,
+              "cents": 31212,
               "strong": true
             }
           ]
@@ -213,33 +213,33 @@
         {
           "ref": "A-4",
           "cells": {
-            "dates": "Oct 15 to 18",
+            "dates": "Oct 16 to 18",
             "channel": "Airbnb",
-            "nights": 3,
-            "revenue": 79223,
-            "share": 47013
+            "nights": 2,
+            "revenue": 37092,
+            "share": 14574
           },
           "detail": [
             {
               "label": "Booked revenue",
-              "cents": 79223
+              "cents": 37092
             },
             {
               "label": "Cleaning",
-              "cents": -23914
+              "cents": -18874
             },
             {
               "label": "Net",
-              "cents": 55309,
+              "cents": 18218,
               "strong": true
             },
             {
-              "label": "Management fee, 15%",
-              "cents": -8296
+              "label": "Management fee, 20%",
+              "cents": -3644
             },
             {
               "label": "Your share",
-              "cents": 47013,
+              "cents": 14574,
               "strong": true
             }
           ]
@@ -247,33 +247,33 @@
         {
           "ref": "A-5",
           "cells": {
-            "dates": "Oct 19 to 22",
+            "dates": "Oct 20 to 24",
             "channel": "Airbnb",
-            "nights": 3,
-            "revenue": 51207,
-            "share": 23199
+            "nights": 4,
+            "revenue": 71192,
+            "share": 41258
           },
           "detail": [
             {
               "label": "Booked revenue",
-              "cents": 51207
+              "cents": 71192
             },
             {
               "label": "Cleaning",
-              "cents": -23914
+              "cents": -19619
             },
             {
               "label": "Net",
-              "cents": 27293,
+              "cents": 51573,
               "strong": true
             },
             {
-              "label": "Management fee, 15%",
-              "cents": -4094
+              "label": "Management fee, 20%",
+              "cents": -10315
             },
             {
               "label": "Your share",
-              "cents": 23199,
+              "cents": 41258,
               "strong": true
             }
           ]
@@ -284,30 +284,30 @@
             "dates": "Oct 30 to Nov 2",
             "channel": "Airbnb",
             "nights": 3,
-            "revenue": 59395,
-            "share": 30159
+            "revenue": 54291,
+            "share": 27264
           },
           "detail": [
             {
               "label": "Booked revenue",
-              "cents": 59395
+              "cents": 54291
             },
             {
               "label": "Cleaning",
-              "cents": -23914
+              "cents": -20211
             },
             {
               "label": "Net",
-              "cents": 35481,
+              "cents": 34080,
               "strong": true
             },
             {
-              "label": "Management fee, 15%",
-              "cents": -5322
+              "label": "Management fee, 20%",
+              "cents": -6816
             },
             {
               "label": "Your share",
-              "cents": 30159,
+              "cents": 27264,
               "strong": true
             }
           ],
@@ -318,11 +318,11 @@
         "label": "6 stays",
         "cells": {
           "nights": 19,
-          "revenue": 374679,
-          "share": 196468
+          "revenue": 376427,
+          "share": 205863
         }
       },
-      "note": "Cleaning is inside each line; our fee is 15% of net on every stay."
+      "note": "Cleaning is inside each line; our fee is 20% of net on every stay."
     }
   ],
   "costs": {
@@ -332,10 +332,10 @@
         "ref": "B-1",
         "label": "Hot tub service, two invoices",
         "payee": "Hot tub service",
-        "number": "003276-R-0019 and 003317-R-0015",
+        "number": "000001-R-0001 and 000002-R-0002",
         "date": "2026-10-01",
         "note": "Paid October 1",
-        "cents": -17500,
+        "cents": -12729,
         "href": "https://example.com/invoices/hot-tub"
       },
       {
@@ -345,7 +345,7 @@
         "number": "1",
         "date": "2026-10-15",
         "note": "October 15. Duvet covers were rented because the house's own were short",
-        "cents": -3400,
+        "cents": -2035,
         "href": "https://example.com/invoices/supplies-1"
       },
       {
@@ -355,20 +355,20 @@
         "number": "2",
         "date": "2026-10-31",
         "note": "October 31",
-        "cents": -4667,
+        "cents": -5644,
         "href": "https://example.com/invoices/supplies-2"
       }
     ],
     "subtotal": {
       "label": "3 invoices",
-      "cents": -25567
+      "cents": -20408
     }
   },
   "settlement": null,
   "attention": [
     "The stay of October 30 to November 2 was still running at close and is counted here.",
-    "Your own stay, October 22 to 28, is held on the calendar with no revenue and no fee.",
-    "Rented duvet covers were billed because the house's own were short: ($34.00) and ($46.67)."
+    "Your own stay, October 25 to 29, is held on the calendar with no revenue and no fee.",
+    "Rented duvet covers were billed because the house's own were short: ($20.35) and ($56.44)."
   ],
   "stats": {
     "stays": 6,
@@ -376,9 +376,9 @@
     "occupancyPct": 61.3,
     "last": {
       "monthLabel": "September 2026",
-      "stays": 6,
-      "nights": 23,
-      "occupancyPct": 76.7
+      "stays": 7,
+      "nights": 21,
+      "occupancyPct": 70.0
     }
   },
   "sources": [
@@ -408,23 +408,23 @@
     "summary": [
       {
         "label": "Revenue",
-        "month": 374679,
-        "last": 615917
+        "month": 376427,
+        "last": 515779
       },
       {
         "label": "Cleaning, fee, expenses",
-        "month": -203778,
-        "last": -209986
+        "month": -190972,
+        "last": -237336
       },
       {
         "label": "Sent to you",
-        "month": 170901,
-        "last": 405931
+        "month": 185455,
+        "last": 278443
       },
       {
         "label": "Occupancy",
         "pct": 61.3,
-        "lastPct": 76.7
+        "lastPct": 70.0
       }
     ],
     "button": "Open the October statement",

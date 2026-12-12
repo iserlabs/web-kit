@@ -21,13 +21,13 @@
   },
   "moves": {
     "direction": "from_owner",
-    "cents": 381242,
+    "cents": 401071,
     "headline": "Your management fee, October 2026",
     "line": "from you, by check",
     "method": "check",
     "date": null,
     "dateUnknown": "due date not set yet",
-    "sentence": "Your October total is $35,094.30, and our management fee is $3,812.42 by check, due date not set yet."
+    "sentence": "Your October total is $30,215.92, and our management fee is $4,010.71 by check, due date not set yet."
   },
   "summary": {
     "title": "Statement summary",
@@ -44,49 +44,49 @@
       {
         "label": "Money in: host payout, all channels",
         "role": "in",
-        "month": 4619631,
+        "month": 4248846,
         "ytd": null
       },
       {
         "label": "Set aside for you: hotel tax",
         "role": "set_aside",
-        "month": -78250,
+        "month": -80407,
         "ytd": null
       },
       {
         "label": "Set aside: stayed, not collected",
         "role": "set_aside",
-        "month": -59959,
+        "month": -65183,
         "ytd": null
       },
       {
         "label": "Costs: turnovers",
         "role": "cost",
-        "month": -669000,
+        "month": -761000,
         "ytd": null
       },
       {
-        "label": "Fees: management, 10%",
+        "label": "Fees: management, 12%",
         "role": "fee",
-        "month": -381242,
+        "month": -401071,
         "ytd": null
       },
       {
         "label": "Hotel tax returned to you",
         "role": "in",
-        "month": 78250,
+        "month": 80407,
         "ytd": null
       },
       {
         "label": "Your October total, tax returned",
         "role": "subtotal",
-        "month": 3509430,
+        "month": 3021592,
         "ytd": null
       },
       {
         "label": "The money that moves: your fee check to us",
         "role": "moves",
-        "month": -381242,
+        "month": -401071,
         "ytd": null
       }
     ],
@@ -123,93 +123,93 @@
           "ref": "A-1",
           "cells": {
             "suite": "52-201 The Balcony Suite",
-            "stays": 6,
+            "stays": 3,
             "nights": 10,
-            "net": 156853
+            "net": 167160
           }
         },
         {
           "ref": "A-2",
           "cells": {
             "suite": "52-202 The Market Suite",
-            "stays": 7,
-            "nights": 11,
-            "net": 199324
+            "stays": 11,
+            "nights": 14,
+            "net": 198576
           }
         },
         {
           "ref": "A-3",
           "cells": {
             "suite": "52-203 Four-Poster Suite",
-            "stays": 9,
-            "nights": 17,
-            "net": 285424
+            "stays": 6,
+            "nights": 10,
+            "net": 164830
           }
         },
         {
           "ref": "A-4",
           "cells": {
             "suite": "52-204 The Weekender Suite",
-            "stays": 6,
+            "stays": 4,
             "nights": 8,
-            "net": 170717
+            "net": 127288
           }
         },
         {
           "ref": "A-5",
           "cells": {
             "suite": "52-301 The Canopy Studio",
-            "stays": 5,
-            "nights": 9,
-            "net": 190362
+            "stays": 7,
+            "nights": 13,
+            "net": 179894
           }
         },
         {
           "ref": "A-6",
           "cells": {
             "suite": "52-302 The Sunny Studio",
-            "stays": 7,
+            "stays": 4,
             "nights": 12,
-            "net": 204878
+            "net": 199380
           }
         },
         {
           "ref": "A-7",
           "cells": {
             "suite": "52-304 The Reimagined Suite",
-            "stays": 10,
-            "nights": 17,
-            "net": 258642
+            "stays": 11,
+            "nights": 19,
+            "net": 247570
           }
         },
         {
           "ref": "A-8",
           "cells": {
             "suite": "52-402 The Upper Studio",
-            "stays": 10,
-            "nights": 18,
-            "net": 256537
+            "stays": 8,
+            "nights": 17,
+            "net": 266560
           }
         },
         {
           "ref": "A-9",
           "cells": {
             "suite": "52-406 The Wayfarer Suite",
-            "stays": 12,
-            "nights": 24,
-            "net": 283946
+            "stays": 7,
+            "nights": 11,
+            "net": 150942
           }
         }
       ],
       "subtotal": {
         "label": "Subtotal, 52 Cottage Street",
         "cells": {
-          "stays": 72,
-          "nights": 126,
-          "net": 2006683
+          "stays": 61,
+          "nights": 114,
+          "net": 1702200
         }
       },
-      "note": "Turnovers are $45 a stay, and $25 in 52-406, set out once on the summary."
+      "note": "Turnovers are $50 a stay, and $30 in 52-406, set out once on the summary."
     },
     {
       "title": "Every suite, by building",
@@ -242,80 +242,80 @@
           "cells": {
             "suite": "89-201 The City Suite",
             "stays": 9,
-            "nights": 18,
-            "net": 244235
+            "nights": 15,
+            "net": 257595
           }
         },
         {
           "ref": "A-11",
           "cells": {
             "suite": "89-202 The Downtown Studio",
-            "stays": 6,
-            "nights": 9,
-            "net": 176703
+            "stays": 9,
+            "nights": 17,
+            "net": 215934
           }
         },
         {
           "ref": "A-12",
           "cells": {
             "suite": "89-203 The Galley Studio",
-            "stays": 6,
-            "nights": 16,
-            "net": 210007
+            "stays": 4,
+            "nights": 11,
+            "net": 155023
           }
         },
         {
           "ref": "A-13",
           "cells": {
             "suite": "89-204 The District Studio",
-            "stays": 6,
-            "nights": 14,
-            "net": 208870
+            "stays": 11,
+            "nights": 17,
+            "net": 250138
           }
         },
         {
           "ref": "A-14",
           "cells": {
             "suite": "89-205 The Upper Suite",
-            "stays": 7,
-            "nights": 16,
-            "net": 191949
+            "stays": 4,
+            "nights": 10,
+            "net": 155770
           }
         },
         {
           "ref": "A-15",
           "cells": {
             "suite": "89-206 The Residence Studio",
-            "stays": 9,
-            "nights": 18,
-            "net": 254137
+            "stays": 6,
+            "nights": 15,
+            "net": 246270
           }
         },
         {
           "ref": "A-16",
           "cells": {
             "suite": "89-207 The Gold Suite",
-            "stays": 5,
-            "nights": 7,
-            "net": 131974
+            "stays": 4,
+            "nights": 6,
+            "net": 90192
           }
         },
         {
           "ref": "A-17",
           "cells": {
             "suite": "89-302 The Tailored Studio",
-            "stays": 3,
-            "nights": 4,
-            "net": 97341
+            "stays": 8,
+            "nights": 17,
+            "net": 217838
           }
         },
         {
           "ref": "A-18",
           "cells": {
             "suite": "89-303 The Courtyard Suite",
-            "stays": 6,
-            "nights": 8,
-            "net": 133071
+            "stays": 9,
+            "nights": 18,
+            "net": 248508
           }
         },
         {
@@ -323,44 +323,44 @@
           "cells": {
             "suite": "89-304 The Revival Suite",
             "stays": 8,
-            "nights": 13,
-            "net": 205947
+            "nights": 12,
+            "net": 185868
           }
         },
         {
           "ref": "A-20",
           "cells": {
             "suite": "89-305 Golden Hour Studio",
-            "stays": 7,
-            "nights": 13,
-            "net": 204853
+            "stays": 3,
+            "nights": 11,
+            "net": 153802
           }
         },
         {
           "ref": "A-21",
           "cells": {
             "suite": "89-306 The Sunrise Suite",
-            "stays": 4,
-            "nights": 29,
-            "net": 320220
+            "stays": 9,
+            "nights": 12,
+            "net": 172584
           }
         },
         {
           "ref": "A-22",
           "cells": {
             "suite": "89-307 The Scholar Suite",
-            "stays": 6,
-            "nights": 10,
-            "net": 233641
+            "stays": 10,
+            "nights": 12,
+            "net": 197124
           }
         }
       ],
       "subtotal": {
         "label": "Subtotal, 89 Cottage Street",
         "cells": {
-          "stays": 82,
-          "nights": 175,
-          "net": 2612948
+          "stays": 94,
+          "nights": 173,
+          "net": 2546646
         }
       }
     }
@@ -368,17 +368,17 @@
   "costs": null,
   "settlement": null,
   "attention": [
-    "89-204, Oct 3 to 7: $568.00 was paid to us directly. We send it to you on its own, apart from your fee check.",
-    "52-301: a $302.05 Expedia charge is held, pending a refund decision."
+    "89-201, Oct 10 to 13: $474.79 was paid to us directly. We send it to you on its own, apart from your fee check.",
+    "52-202: a $216.75 Expedia charge is held, pending a refund decision."
   ],
   "stats": {
-    "stays": 154,
-    "nights": 301,
-    "occupancyPct": 50.8,
+    "stays": 155,
+    "nights": 287,
+    "occupancyPct": 42.1,
     "last": {
       "monthLabel": "September 2026",
-      "stays": 124,
-      "nights": 334,
+      "stays": 130,
+      "nights": 270,
       "occupancyPct": null
     }
   },
@@ -414,22 +414,22 @@
     "summary": [
       {
         "label": "Host payout",
-        "month": 4619631,
-        "last": 4531112
+        "month": 4248846,
+        "last": 4195744
       },
       {
         "label": "Management fee",
-        "month": 381242,
+        "month": 401071,
         "last": null
       },
       {
         "label": "Your total",
-        "month": 3509430,
+        "month": 3021592,
         "last": null
       },
       {
         "label": "Occupancy",
-        "pct": 50.8,
+        "pct": 42.1,
         "lastPct": null
       }
     ],
