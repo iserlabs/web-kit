@@ -168,7 +168,7 @@ describe("stores", () => {
   it("redis store keeps answers under prefixed hash fields", async () => {
     const hash: Record<string, string> = {};
     const redis = {
-      hgetall: async <T>() => ({ ...hash }) as T,
+      hgetall: async () => ({ ...hash }),
       hset: async (_k: string, f: Record<string, string>) => {
         Object.assign(hash, f);
         return 1;
