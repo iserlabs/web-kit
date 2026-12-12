@@ -52,6 +52,12 @@ The full export list is `exports` in `package.json`. Notes:
   `.ts` with no brand names; the visible UI is scaffolded into each site by
   `web-kit inquiry init` and art-directed there. See `docs/inquiry.md`.
 
+- `questionnaire` (plus `questionnaire/autosave`, React) is the private multi-section form engine
+  (`defineQuestionnaire`, `progress`, `cleanChanges`, `buildDigest`, `createRedisStore`,
+  `createQuestionnaireServer`, `useQuestionnaireAutosave`): signed link, autosave, check answers,
+  Send emails every answer to one fixed inbox. Logic in the kit; each site draws its own screens.
+  See `docs/questionnaire.md`.
+
 - `guest-guide` (plus `guest-guide/alpenglow`, `/static`, `/sw`, `/manifest`, `/robots`) is the
   one guest guide template, brand-switched by tokens. Model, checks and planner are framework-free
   `.ts`; the components are React server components with no client code; `static` renders them
