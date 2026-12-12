@@ -4,9 +4,12 @@ const ANSWER_PREFIX = "a:";
 const UPDATED_AT = "meta:updatedAt";
 const SENT_AT = "meta:sentAt";
 
-/** The two Redis hash calls the store needs. An Upstash `Redis` client fits as is. */
+/**
+ * The two Redis hash calls the store needs. An Upstash `Redis` client fits as
+ * is (its generic `hgetall` narrows to this signature).
+ */
 export interface HashClient {
-  hgetall<T = Record<string, unknown>>(key: string): Promise<T | null>;
+  hgetall(key: string): Promise<Record<string, unknown> | null>;
   hset(key: string, fields: Record<string, string>): Promise<unknown>;
 }
 
@@ -40,7 +43,7 @@ export function createRedisStore({
     async read(): Promise<ReadResult> {
       if (!redis) return { ok: false, reason: "not-configured" };
       try {
-        return { ok: true, record: parseRecord(await redis.hgetall<Record<string, unknown>>(key)) };
+        return { ok: true, record: parseRecord(await redis.hgetall(key)) };
       } catch {
         return { ok: false, reason: "read-failed" };
       }
