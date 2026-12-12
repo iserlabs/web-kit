@@ -28,6 +28,8 @@
     "./guest-guide/sw": "./src/guest-guide/sw.ts",
     "./guest-guide/manifest": "./src/guest-guide/manifest.ts",
     "./forms": "./src/forms/index.ts",
+    "./questionnaire": "./src/questionnaire/index.ts",
+    "./questionnaire/autosave": "./src/questionnaire/use-autosave.ts",
     "./inquiry": "./src/inquiry/index.ts",
     "./owner-portal": "./src/owner-portal/index.ts",
     "./env": "./src/env/index.ts",
