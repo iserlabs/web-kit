@@ -39,7 +39,9 @@ describe("what the page carries", () => {
       expect(html).toContain(m.monthLabel);
       expect(html).toContain(m.owner.name);
       // polish findings 8 and 9: the label drops the repeated month; the line reads as a sentence
-      expect(html).toContain(m.moves.headline.replace(/[,\s]+(?:at the close of )?October 2026$/, ""));
+      expect(html).toContain(
+        m.moves.headline.replace(/[,\s]+(?:at the close of )?October 2026$/, ""),
+      );
       expect(html).toContain(sentence(m.moves.line));
       expect(title).toContain(m.monthLabel);
       for (const g of m.groups) {
@@ -321,7 +323,12 @@ function unscoped(css: string): string[] {
         j++;
       }
       const body = src.slice(open + 1, j - 1);
-      if (head.startsWith("@media") || head.startsWith("@supports") || head.startsWith("@container")) walk(body);
+      if (
+        head.startsWith("@media") ||
+        head.startsWith("@supports") ||
+        head.startsWith("@container")
+      )
+        walk(body);
       else if (head.startsWith("@page") || head.startsWith("@font-face")) {
         // page rules cannot be scoped; they are the print sheet itself
       } else {

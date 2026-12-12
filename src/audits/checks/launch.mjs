@@ -42,7 +42,10 @@ export function checkLaunchHtml(html, opts = {}) {
     err("launch-privacy-link", "No link to the Privacy Policy on this page (put it in the footer)");
   }
   if (!links(/(^|\/)terms(-and-conditions|-of-use)?\/?($|[?#])/)) {
-    err("launch-terms-link", "No link to the Terms and Conditions on this page (put it in the footer)");
+    err(
+      "launch-terms-link",
+      "No link to the Terms and Conditions on this page (put it in the footer)",
+    );
   }
 
   if (!root.querySelector("link[rel~='icon']")) err("launch-favicon", "No favicon link");
@@ -55,7 +58,10 @@ export function checkLaunchHtml(html, opts = {}) {
     const type = s.getAttribute("type") ?? "";
     if (type === "text/plain") continue; // parked until consent
     if (TRACKERS.some((re) => re.test(src))) {
-      err("launch-tracker-before-consent", `${src} loads before consent; load it only after Accept`);
+      err(
+        "launch-tracker-before-consent",
+        `${src} loads before consent; load it only after Accept`,
+      );
     }
   }
   for (const s of root.querySelectorAll("script:not([src])")) {
@@ -94,21 +100,46 @@ export async function checkLaunch(baseUrl, opts = {}) {
 
   const privacy = (await get("/privacy")).ok || (await get("/privacy-policy")).ok;
   if (!privacy) {
-    findings.push({ severity: "error", code: "launch-privacy-page", message: "No page at /privacy", route: "/privacy" });
+    findings.push({
+      severity: "error",
+      code: "launch-privacy-page",
+      message: "No page at /privacy",
+      route: "/privacy",
+    });
   }
   const terms = (await get("/terms")).ok || (await get("/terms-and-conditions")).ok;
   if (!terms) {
-    findings.push({ severity: "error", code: "launch-terms-page", message: "No page at /terms", route: "/terms" });
+    findings.push({
+      severity: "error",
+      code: "launch-terms-page",
+      message: "No page at /terms",
+      route: "/terms",
+    });
   }
 
   const robots = await get("/robots.txt");
   if (!robots.ok) {
-    findings.push({ severity: "error", code: "launch-robots", message: "No robots.txt", route: "/robots.txt" });
+    findings.push({
+      severity: "error",
+      code: "launch-robots",
+      message: "No robots.txt",
+      route: "/robots.txt",
+    });
   } else if (!/sitemap:/i.test(robots.text)) {
-    findings.push({ severity: "error", code: "launch-robots-sitemap", message: "robots.txt does not point to the sitemap", route: "/robots.txt" });
+    findings.push({
+      severity: "error",
+      code: "launch-robots-sitemap",
+      message: "robots.txt does not point to the sitemap",
+      route: "/robots.txt",
+    });
   }
   if (!(await get("/sitemap.xml")).ok) {
-    findings.push({ severity: "error", code: "launch-sitemap", message: "No sitemap.xml", route: "/sitemap.xml" });
+    findings.push({
+      severity: "error",
+      code: "launch-sitemap",
+      message: "No sitemap.xml",
+      route: "/sitemap.xml",
+    });
   }
 
   return findings;

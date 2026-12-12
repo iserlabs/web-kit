@@ -43,7 +43,9 @@ export const C02 = {
           /^H[1-6]$/.test(el.tagName) &&
           /^\d{1,2}\s*[.)]?\s+\S/.test(t) &&
           !seq(el) &&
-          !/^\d{1,2}\s+(?:[A-Z][\w'.-]*\s+){1,3}(?:Avenue|Ave|Street|St|Road|Rd|Lane|Ln|Drive|Dr|Boulevard|Blvd|Place|Pl|Court|Ct|Way|Terrace|Ter|Parkway|Pkwy|Highway|Hwy)\b\.?/.test(t)
+          !/^\d{1,2}\s+(?:[A-Z][\w'.-]*\s+){1,3}(?:Avenue|Ave|Street|St|Road|Rd|Lane|Ln|Drive|Dr|Boulevard|Blvd|Place|Pl|Court|Ct|Way|Terrace|Ter|Parkway|Pkwy|Highway|Hwy)\b\.?/.test(
+            t,
+          )
         )
           out.push(["ordinary", t]);
         else if (/^\d{1,2}$/.test(t) && /^(SPAN|DIV|P|H[1-6])$/.test(el.tagName) && !seq(el))

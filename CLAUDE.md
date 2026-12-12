@@ -121,5 +121,7 @@ The `web-kit` bin (used by consumers as `pnpm wk:doctor` / `wk:audit`):
 
 ## Repo / workflow
 
-Public repo (`github.com/iserlabs/web-kit`). Branch → PR → merge. Each real-world
+Public repo (`github.com/iserlabs/web-kit`). Branch → PR → green CI → merge. CI
+(`.github/workflows/ci.yml`) runs lint, typecheck, the fixture check and every test, browser ones included
+(locally: `pnpm exec playwright install chromium`). Each real-world
 audit bug fix should land with a regression test.

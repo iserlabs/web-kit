@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
+import type { GuideBrand } from "./brand";
 import { type Approval, resolveCopy } from "./copy";
 import { DAY_CHAPTERS, planDay } from "./day";
 import { ALL_APPROVED, FIXTURES, yaleFixture } from "./fixtures";
-import type { GuideBrand } from "./brand";
 import type { GuideModel } from "./model";
 import { planGuide } from "./plan";
 import { renderGuideHtml } from "./static";

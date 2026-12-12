@@ -20,14 +20,30 @@ const config = {
   accent: "#b0492b",
   shareCard: "mark-rule",
   people: [],
-  letterhead: { headerUrl: "https://example.com/header.png", photoUrl: "https://example.com/photo.jpg", footer: "Example Stays" },
+  letterhead: {
+    headerUrl: "https://example.com/header.png",
+    photoUrl: "https://example.com/photo.jpg",
+    footer: "Example Stays",
+  },
 };
 const person = { name: "Jake Lee", title: "Founder", email: "hello@example.com" };
 const url = "https://www.amazon.com/dp/B0CC6QZZNF";
 const email = {
   subject: "Devices",
   greeting: "Hi Phil,",
-  blocks: [{ type: "links", numbered: true, rows: [{ label: "Smart lock: Schlage Encode Plus.", href: url, text: "Schlage Encode Plus on Amazon" }] }],
+  blocks: [
+    {
+      type: "links",
+      numbered: true,
+      rows: [
+        {
+          label: "Smart lock: Schlage Encode Plus.",
+          href: url,
+          text: "Schlage Encode Plus on Amazon",
+        },
+      ],
+    },
+  ],
 };
 
 describe("links block", () => {
@@ -44,7 +60,13 @@ describe("links block", () => {
     expect(txt).toContain(`1) Smart lock: Schlage Encode Plus.\n${url}`);
   });
   it("a row without text still shows its address (old emails unchanged)", () => {
-    const html = renderLetterhead(LETTERHEAD_IDS[0], config, person, { ...email, blocks: [{ type: "links", rows: [{ label: "x", href: url }] }] }, "");
+    const html = renderLetterhead(
+      LETTERHEAD_IDS[0],
+      config,
+      person,
+      { ...email, blocks: [{ type: "links", rows: [{ label: "x", href: url }] }] },
+      "",
+    );
     expect(html).toContain(`>${url}</a>`);
     expect(html).not.toContain(">1)</td>");
   });

@@ -57,7 +57,10 @@ describe("finding 3: the summary is checked against the stay tables", () => {
     });
     resum(m);
     const errors = validate(m);
-    expect(errors.some((e) => e.startsWith("cross-check:")), errors.join("\n")).toBe(true);
+    expect(
+      errors.some((e) => e.startsWith("cross-check:")),
+      errors.join("\n"),
+    ).toBe(true);
   });
 
   it("a refund row inside a group, summary left as it was, is named", () => {
@@ -104,7 +107,12 @@ describe("finding 4: a missing text cell", () => {
 
 describe("finding 5: dates are checked and printed safely", () => {
   it("a timestamp or a written-out prepared date is refused by name", () => {
-    for (const bad of ["2026-11-05T23:30:00-07:00", "November 5, 2026", "2026-13-01", "2026-02-30"]) {
+    for (const bad of [
+      "2026-11-05T23:30:00-07:00",
+      "November 5, 2026",
+      "2026-13-01",
+      "2026-02-30",
+    ]) {
       const m = loose("sun-mountain");
       m.prepared.date = bad;
       expect(validate(m).join("\n"), bad).toMatch(/date: prepared\.date must read YYYY-MM-DD/);
@@ -141,9 +149,12 @@ describe("finding 7: the year to date note says its reason once, plainly", () =>
 
   it("a reason that starts with the column label is not prefixed with it again", () => {
     const m = loose("sun-mountain");
-    m.summary.ytd.reason = "Year to date is not shown because the close record starts with October 2026.";
+    m.summary.ytd.reason =
+      "Year to date is not shown because the close record starts with October 2026.";
     const note = html(m).match(/<p class="os__ytd-none">([^<]*)<\/p>/)?.[1];
-    expect(note).toBe("Year to date is not shown because the close record starts with October 2026.");
+    expect(note).toBe(
+      "Year to date is not shown because the close record starts with October 2026.",
+    );
   });
 });
 
@@ -220,15 +231,21 @@ describe("finding 1 and 2: the printed stay tables", () => {
     expect(count(out, '<table class="os__ptbl"')).toBe(m.groups.length);
     for (const g of m.groups) {
       const esc = g.property.replace(/'/g, "&#39;");
-      expect(out).toContain(`<th class="os__pprop" colspan="${g.columns.length + 1}" scope="colgroup">${esc}</th>`);
+      expect(out).toContain(
+        `<th class="os__pprop" colspan="${g.columns.length + 1}" scope="colgroup">${esc}</th>`,
+      );
     }
-    expect(out).toMatch(/<thead><tr><th class="os__pprop"[^>]*>[^<]*<\/th><\/tr><tr><th scope="col">Ref<\/th>/);
+    expect(out).toMatch(
+      /<thead><tr><th class="os__pprop"[^>]*>[^<]*<\/th><\/tr><tr><th scope="col">Ref<\/th>/,
+    );
   });
 
   it("the stylesheet shows the print table only in print, and repeats its head there", () => {
     const css = renderStatement(load("columbus"), { logo: LOGO }).css;
     expect(css).toMatch(/\.os__ptbl\{display:none\}/);
-    expect(css).toMatch(/@media print\{[\s\S]*\.os__tbl,\.os__prop-h\{display:none\}[\s\S]*\.os__ptbl\{display:table/);
+    expect(css).toMatch(
+      /@media print\{[\s\S]*\.os__tbl,\.os__prop-h\{display:none\}[\s\S]*\.os__ptbl\{display:table/,
+    );
     expect(css).toMatch(/\.os__ptbl thead\{display:table-header-group\}/);
   });
 
@@ -271,7 +288,10 @@ describe("finding 6: the share tags guard the owner's name", () => {
     m.property = { label: "100 Lark Dr", line: "100 Lark Dr, Springfield, CO 80000" };
     const meta = statementShareMeta(m, { place: "Colorado Springs, CO" });
     expect(meta.title).toContain("100 Lark Dr");
-    const card = renderStatementShareCard(m, { photoUrl: "https://x.test/p.jpg", markUrl: "https://x.test/m.png" });
+    const card = renderStatementShareCard(m, {
+      photoUrl: "https://x.test/p.jpg",
+      markUrl: "https://x.test/m.png",
+    });
     expect(texts(card).join(" ")).toContain("100 Lark Dr");
   });
 
@@ -289,4 +309,3 @@ describe("finding 6: the share tags guard the owner's name", () => {
     expect(() => statementShareMeta(m, { place: "Colorado Springs, CO" })).not.toThrow();
   });
 });
-

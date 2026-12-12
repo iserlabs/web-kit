@@ -18,7 +18,9 @@ const hasWindow = (): boolean => typeof window !== "undefined";
 
 export function gpcEnabled(): boolean {
   if (!hasWindow()) return false;
-  return (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+  return (
+    (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true
+  );
 }
 
 /** The stored choice, "denied" under GPC, or null when the visitor has not chosen yet. */
@@ -78,7 +80,8 @@ export function openConsentSettings(): void {
 /** Notice wording, identical on every site. */
 export const CONSENT_COPY = {
   message: "We use cookies to see how visitors use this site. Nothing loads unless you accept.",
-  messageAds: "We use cookies to see how visitors use this site and to measure our ads. Nothing loads unless you accept.",
+  messageAds:
+    "We use cookies to see how visitors use this site and to measure our ads. Nothing loads unless you accept.",
   accept: "Accept",
   decline: "Decline",
   policy: "Privacy Policy",

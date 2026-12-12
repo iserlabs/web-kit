@@ -421,7 +421,9 @@ function checkCosts(m, errors) {
     if (checkCents(r.cents, `${r.ref} cents`, errors)) sum += r.cents;
     // Polish finding 5: a cost date prints as "Oct 1", so it must be a real YYYY-MM-DD.
     if (r.date !== null && r.date !== undefined && !isIsoDate(r.date)) {
-      errors.push(`date: ${r.ref} date must read YYYY-MM-DD and be a real date, got ${JSON.stringify(r.date)}`);
+      errors.push(
+        `date: ${r.ref} date must read YYYY-MM-DD and be a real date, got ${JSON.stringify(r.date)}`,
+      );
     }
     if (r.href !== null && r.href !== undefined && !/^https?:\/\//.test(r.href)) {
       errors.push(`shape: ${r.ref} href must be a web address or null`);

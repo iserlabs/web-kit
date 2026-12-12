@@ -48,10 +48,14 @@ function checkModel(model) {
 }
 
 /** Accents off, so "José Peña" and "Jose Pena" are one name (polish finding 6). */
-const fold = (text) => String(text).normalize("NFD").replace(/\p{M}+/gu, "");
+const fold = (text) =>
+  String(text)
+    .normalize("NFD")
+    .replace(/\p{M}+/gu, "");
 
 /** Words in a name that are joiners or particles, never a name on their own. */
-const NOT_A_NAME = /^(and|the|of|de|del|della|der|den|di|da|du|la|le|van|von|y|mr|mrs|ms|dr|jr|sr|llc|inc|trust|family)$/i;
+const NOT_A_NAME =
+  /^(and|the|of|de|del|della|der|den|di|da|du|la|le|van|von|y|mr|mrs|ms|dr|jr|sr|llc|inc|trust|family)$/i;
 
 /**
  * The owner's name and greeting as whole words, accents folded. Polish finding 6: two-letter names
@@ -71,7 +75,10 @@ function ownerWords(model) {
  * is also the street name is part of a legitimate address there, and only there.
  */
 function streetOf(model) {
-  const street = String(model.property?.line ?? "").split(",")[0]?.trim() ?? "";
+  const street =
+    String(model.property?.line ?? "")
+      .split(",")[0]
+      ?.trim() ?? "";
   return /\d/.test(street) ? street : "";
 }
 
@@ -85,7 +92,10 @@ function guard(model, what, value) {
   const street = streetOf(model);
   let text = fold(value);
   if (street) {
-    text = text.replace(new RegExp(fold(street).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "giu"), " ");
+    text = text.replace(
+      new RegExp(fold(street).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "giu"),
+      " ",
+    );
   }
   for (const word of ownerWords(model)) {
     const re = new RegExp(
