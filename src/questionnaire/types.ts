@@ -28,15 +28,15 @@ export interface QuestionnaireSection {
 export interface QuestionnaireConfig {
   /** Store key and analytics name; letters, digits and dashes. */
   id: string;
-  /** The subject of the form, usually a place ("81 Third Avenue"). */
+  /** The subject of the form, usually a place ("12 Sample Street"). */
   title: string;
-  /** A second line under the title ("Nyack, New York"). */
+  /** A second line under the title ("Sampletown, New York"). */
   place?: string;
   /** First name of the one person filling it in. */
   preparedFor: string;
-  /** Who reads the answers ("Jake, Palisade Stays"). */
+  /** Who reads the answers ("Sam, Sample Stays"). */
   preparedBy: string;
-  /** The send button's words ("Send to Jake"). */
+  /** The send button's words ("Send to Sam"). */
   sendLabel: string;
   /** Lines under "How this works". */
   howItWorks?: readonly string[];
