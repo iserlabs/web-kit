@@ -232,7 +232,7 @@ describe("one planted break per rule gives a named error", () => {
 
   it("money must be whole cents", () => {
     const errs = planted("sun-mountain", (m) => {
-      m.summary.rows[0].month = 3746.79;
+      m.summary.rows[0].month = 3764.27;
     });
     expect(errs.some((e) => e.startsWith("cents:"))).toBe(true);
   });
@@ -258,16 +258,16 @@ describe("one planted break per rule gives a named error", () => {
 
 describe("formatCents", () => {
   it("formats dollars with grouping", () => {
-    expect(formatCents(170901)).toBe("$1,709.01");
+    expect(formatCents(185455)).toBe("$1,854.55");
     expect(formatCents(0)).toBe("$0.00");
     expect(formatCents(1)).toBe("$0.01");
-    expect(formatCents(4619631)).toBe("$46,196.31");
+    expect(formatCents(4248846)).toBe("$42,488.46");
   });
   it("puts a negative in parentheses", () => {
-    expect(formatCents(-34671, { parens: true })).toBe("($346.71)");
+    expect(formatCents(-51466, { parens: true })).toBe("($514.66)");
   });
   it("without parens, a negative uses a minus sign", () => {
-    expect(formatCents(-34671)).toBe("-$346.71");
+    expect(formatCents(-51466)).toBe("-$514.66");
   });
   it("refuses a figure that is not whole cents", () => {
     expect(() => formatCents(1.5)).toThrow();

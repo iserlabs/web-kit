@@ -77,7 +77,7 @@ describe("finding 3: the summary is checked against the stay tables", () => {
     const cost = m.summary.rows.find((r: Loose) => r.role === "cost");
     inn.month += 1;
     cost.month -= 1;
-    expect(validate(m).join("\n")).toMatch(/cross-check: .*\$3,746\.79.*\$3,746\.80/);
+    expect(validate(m).join("\n")).toMatch(/cross-check: .*\$3,764\.27.*\$3,764\.28/);
   });
 
   it("a month with no stays, or a group with no money column, is not cross-checked", () => {
@@ -268,17 +268,17 @@ describe("finding 6: the share tags guard the owner's name", () => {
   it("a surname that is also the street does not throw, and the address is printed whole", () => {
     const m = nov("sun-mountain");
     m.owner = { ...m.owner, name: "Mark Lark", greeting: "Mark" };
-    m.property = { label: "2612 Lark Dr", line: "2612 Lark Dr, Colorado Springs, CO 80909" };
+    m.property = { label: "100 Lark Dr", line: "100 Lark Dr, Springfield, CO 80000" };
     const meta = statementShareMeta(m, { place: "Colorado Springs, CO" });
-    expect(meta.title).toContain("2612 Lark Dr");
+    expect(meta.title).toContain("100 Lark Dr");
     const card = renderStatementShareCard(m, { photoUrl: "https://x.test/p.jpg", markUrl: "https://x.test/m.png" });
-    expect(texts(card).join(" ")).toContain("2612 Lark Dr");
+    expect(texts(card).join(" ")).toContain("100 Lark Dr");
   });
 
   it("the same surname outside the street is still caught", () => {
     const m = nov("sun-mountain");
     m.owner = { ...m.owner, name: "Mark Lark", greeting: "Mark" };
-    m.property = { label: "2612 Lark Dr", line: "2612 Lark Dr, Colorado Springs, CO 80909" };
+    m.property = { label: "100 Lark Dr", line: "100 Lark Dr, Springfield, CO 80000" };
     expect(() => statementShareMeta(m, { place: "Lark family cabin, CO" })).toThrow(/owner's name/);
   });
 

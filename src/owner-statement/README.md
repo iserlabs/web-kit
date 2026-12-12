@@ -8,7 +8,7 @@ print PDF, and its link preview (tags plus a 1200x630 card). Framework free `.mj
 |---|---|
 | `renderStatement(model, { logo, pdfHref?, fonts? })` | The page: `{ html, css, title, fontsHref }` |
 | `validate(model)` | Plain-English errors, one named rule each; every renderer throws on a model that fails |
-| `formatCents(cents, { parens? })` | `($346.71)` |
+| `formatCents(cents, { parens? })` | `($514.66)` |
 | `BRANDS` | The four token sets, including `card` (the link preview tokens) |
 | `statementShareMeta(model, { place, street?, imageUrl? })` | The link preview tags |
 | `renderStatementShareCard(model, { photoUrl, markUrl, place?, photoCrop?, fonts? })` | The card, as a Satori-safe tree |

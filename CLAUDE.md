@@ -67,8 +67,8 @@ The full export list is `exports` in `package.json`. Notes:
 - `owner-statement` renders one engine-written `owner-statement/1` model as the owner's monthly
   statement page and print PDF (`renderStatement`, `validate`, `formatCents`, `BRANDS`), plus its link
   preview (`statementShareMeta`, `renderStatementShareCard`; see `src/owner-statement/README.md`). `.mjs` plus
-  `index.d.ts`, framework free; every rule scoped under `.os`. Fixtures carry real figures but
-  stand-in names (public repo). The sites keep their own model files and logos.
+  `index.d.ts`, framework free; every rule scoped under `.os`. Fixtures hold invented
+  figures and stand-in names, written by `fixtures/build_fixtures.py` (public repo: never paste a real one). The sites keep their own model files and logos.
 
 - `email` is the one framework for a site's automatic emails: `composeConfirmation` (paper letterhead from
   `brand-pack/letterheads.mjs`, plain-text part, reference number), `emailSubject`

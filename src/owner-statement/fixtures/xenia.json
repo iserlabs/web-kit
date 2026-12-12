@@ -22,13 +22,13 @@
   },
   "moves": {
     "direction": "to_partner",
-    "cents": 996618,
+    "cents": 808427,
     "headline": "Owed to Riley at the close of October 2026",
     "line": "from you to Riley, for October",
     "method": null,
     "date": null,
     "dateUnknown": "due date not set yet",
-    "sentence": "You owe Riley $5,444.26 for October, half of your $10,888.51 net, due on a date not set yet."
+    "sentence": "You owe Riley $5,064.73 for October, 40% of your $12,661.82 net, due on a date not set yet."
   },
   "summary": {
     "title": "Statement summary",
@@ -45,38 +45,38 @@
       {
         "label": "Opening position, owed to Riley on October 1",
         "role": "balance",
-        "month": -452192,
+        "month": -301954,
         "ytd": 0
       },
       {
         "label": "Money in: payouts, Airbnb and Vrbo",
         "role": "in",
-        "month": 1361351,
-        "ytd": 2428735
+        "month": 1593182,
+        "ytd": 2493039
       },
       {
         "label": "Costs: cleaning, flat rate per stay",
         "role": "cost",
-        "month": -272500,
-        "ytd": -435500
+        "month": -327000,
+        "ytd": -471973
       },
       {
         "label": "Net after costs",
         "role": "subtotal",
-        "month": 1088851,
-        "ytd": 1993235
+        "month": 1266182,
+        "ytd": 2021066
       },
       {
-        "label": "Riley's share, 50% of net",
+        "label": "Riley's share, 40% of net",
         "role": "share",
-        "month": -544426,
-        "ytd": -996618
+        "month": -506473,
+        "ytd": -808427
       },
       {
         "label": "Closing position, owed to Riley",
         "role": "moves",
-        "month": -996618,
-        "ytd": -996618
+        "month": -808427,
+        "ytd": -808427
       }
     ],
     "foot": [[["in", "cost"], "subtotal"], [["balance", "share"], "moves"]]
@@ -84,7 +84,7 @@
   "groups": [
     {
       "title": "Every stay, by property",
-      "property": "The Euclid Grand: 6 apartments, 41 stays",
+      "property": "The Euclid Grand: 6 apartments, 43 stays",
       "columns": [
         {
           "key": "unit",
@@ -116,24 +116,24 @@
         {
           "ref": "A-1",
           "cells": {
-            "unit": "M02, 2 BR",
-            "stays": 9,
-            "nights": 26,
-            "payout": 279837,
-            "net": 207837
+            "unit": "101, 2 BR",
+            "stays": 4,
+            "nights": 14,
+            "payout": 203980,
+            "net": 167980
           },
           "detail": [
             {
               "label": "Payouts, Airbnb and Vrbo",
-              "cents": 279837
+              "cents": 203980
             },
             {
               "label": "Cleaning, flat rate per stay",
-              "cents": -72000
+              "cents": -36000
             },
             {
               "label": "Net after costs",
-              "cents": 207837,
+              "cents": 167980,
               "strong": true
             }
           ]
@@ -141,24 +141,24 @@
         {
           "ref": "A-2",
           "cells": {
-            "unit": "M09, 1 BR",
-            "stays": 8,
-            "nights": 24,
-            "payout": 258791,
-            "net": 213291
+            "unit": "102, 1 BR",
+            "stays": 9,
+            "nights": 25,
+            "payout": 277650,
+            "net": 214650
           },
           "detail": [
             {
               "label": "Payouts, Airbnb and Vrbo",
-              "cents": 258791
+              "cents": 277650
             },
             {
               "label": "Cleaning, flat rate per stay",
-              "cents": -45500
+              "cents": -63000
             },
             {
               "label": "Net after costs",
-              "cents": 213291,
+              "cents": 214650,
               "strong": true
             }
           ]
@@ -166,24 +166,24 @@
         {
           "ref": "A-3",
           "cells": {
-            "unit": "M11, 2 BR",
-            "stays": 8,
-            "nights": 20,
-            "payout": 271049,
-            "net": 207049
+            "unit": "103, 2 BR",
+            "stays": 9,
+            "nights": 22,
+            "payout": 268884,
+            "net": 187884
           },
           "detail": [
             {
               "label": "Payouts, Airbnb and Vrbo",
-              "cents": 271049
+              "cents": 268884
             },
             {
               "label": "Cleaning, flat rate per stay",
-              "cents": -64000
+              "cents": -81000
             },
             {
               "label": "Net after costs",
-              "cents": 207049,
+              "cents": 187884,
               "strong": true
             }
           ]
@@ -191,24 +191,24 @@
         {
           "ref": "A-4",
           "cells": {
-            "unit": "212, 1 BR",
-            "stays": 2,
-            "nights": 15,
-            "payout": 148804,
-            "net": 142304
+            "unit": "201, 1 BR",
+            "stays": 7,
+            "nights": 21,
+            "payout": 231924,
+            "net": 182924
           },
           "detail": [
             {
               "label": "Payouts, Airbnb and Vrbo",
-              "cents": 148804
+              "cents": 231924
             },
             {
               "label": "Cleaning, flat rate per stay",
-              "cents": -6500
+              "cents": -49000
             },
             {
               "label": "Net after costs",
-              "cents": 142304,
+              "cents": 182924,
               "strong": true
             }
           ]
@@ -216,24 +216,24 @@
         {
           "ref": "A-5",
           "cells": {
-            "unit": "234, 1 BR",
-            "stays": 9,
-            "nights": 30,
-            "payout": 307420,
-            "net": 248920
+            "unit": "202, 1 BR",
+            "stays": 5,
+            "nights": 19,
+            "payout": 284069,
+            "net": 249069
           },
           "detail": [
             {
               "label": "Payouts, Airbnb and Vrbo",
-              "cents": 307420
+              "cents": 284069
             },
             {
               "label": "Cleaning, flat rate per stay",
-              "cents": -58500
+              "cents": -35000
             },
             {
               "label": "Net after costs",
-              "cents": 248920,
+              "cents": 249069,
               "strong": true
             }
           ]
@@ -241,24 +241,24 @@
         {
           "ref": "A-6",
           "cells": {
-            "unit": "239, 1 BR",
-            "stays": 5,
-            "nights": 10,
-            "payout": 95450,
-            "net": 69450
+            "unit": "203, 1 BR",
+            "stays": 9,
+            "nights": 25,
+            "payout": 326675,
+            "net": 263675
           },
           "detail": [
             {
               "label": "Payouts, Airbnb and Vrbo",
-              "cents": 95450
+              "cents": 326675
             },
             {
               "label": "Cleaning, flat rate per stay",
-              "cents": -26000
+              "cents": -63000
             },
             {
               "label": "Net after costs",
-              "cents": 69450,
+              "cents": 263675,
               "strong": true
             }
           ]
@@ -267,13 +267,13 @@
       "subtotal": {
         "label": "6 apartments",
         "cells": {
-          "stays": 41,
-          "nights": 125,
-          "payout": 1361351,
-          "net": 1088851
+          "stays": 43,
+          "nights": 126,
+          "payout": 1593182,
+          "net": 1266182
         }
       },
-      "note": "Cleaning on every stay at one flat rate, shown once: $80 for a 2-bedroom and $65 for a 1-bedroom."
+      "note": "Cleaning on every stay at one flat rate, shown once: $90 for a 2-bedroom and $70 for a 1-bedroom."
     }
   ],
   "costs": null,
@@ -283,13 +283,13 @@
       {
         "ref": "C-1",
         "label": "Owed at the close of September",
-        "cents": 452192,
+        "cents": 301954,
         "role": null
       },
       {
         "ref": "C-2",
-        "label": "Riley's share of October, 50% of net",
-        "cents": 544426,
+        "label": "Riley's share of October, 40% of net",
+        "cents": 506473,
         "role": null
       },
       {
@@ -301,23 +301,23 @@
       {
         "ref": "C-4",
         "label": "Owed at the close of October",
-        "cents": 996618,
+        "cents": 808427,
         "role": "balance"
       }
     ]
   },
   "attention": [
-    "Open to Riley: $9,966.18, with $0.00 paid so far.",
-    "Your 5 Vrbo stays ($2,394.68) come from your own Vrbo payout report."
+    "Open to Riley: $8,084.27, with $0.00 paid so far.",
+    "Your 4 Vrbo stays ($1,801.37) come from your own Vrbo payout report."
   ],
   "stats": {
-    "stays": 41,
-    "nights": 125,
-    "occupancyPct": 62.4,
+    "stays": 43,
+    "nights": 126,
+    "occupancyPct": 67.7,
     "last": {
       "monthLabel": "September 2026",
-      "stays": 21,
-      "nights": 61,
+      "stays": 18,
+      "nights": 55,
       "occupancyPct": null
     }
   },
@@ -343,22 +343,22 @@
     "summary": [
       {
         "label": "Payouts",
-        "month": 1361351,
-        "last": 1067384
+        "month": 1593182,
+        "last": 899857
       },
       {
         "label": "Cleaning",
-        "month": -272500,
-        "last": -163000
+        "month": -327000,
+        "last": -144973
       },
       {
         "label": "Net",
-        "month": 1088851,
-        "last": 904384
+        "month": 1266182,
+        "last": 754884
       },
       {
         "label": "Occupancy",
-        "pct": 62.4,
+        "pct": 67.7,
         "lastPct": null
       }
     ],
