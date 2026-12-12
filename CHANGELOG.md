@@ -3,6 +3,9 @@
 ## Unreleased
 - landstar donor-parity (replacing its general scripts with the kit): still pending.
 
+## 0.20.1
+- **Typechecks on sites that compile to ES2017.** The `peak` guide used a regular expression flag newer than that, which stopped the site's own typecheck. Same output. `pnpm typecheck` now checks the kit at the sites' ES2017 setting too.
+
 ## 0.20.0
 One version again: everything the `v0.16.1`, `v0.20.0-xenia-credit.*`, `v0.20.0-alpenglow.*`, `*-record*`, `*-brain1207` and `v0.20.0-questionnaire.1-brain1207` tags carried is in this one.
 - **questionnaire, new export** (`@iserlabs/web-kit/questionnaire`, `/questionnaire/autosave`): a private multi-section form for one person. Answers save as they type, come back any time, and Send emails every answer to one fixed inbox. The kit holds the logic; each site draws its own screens. See `docs/questionnaire.md`.

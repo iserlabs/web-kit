@@ -1,6 +1,6 @@
 {
   "name": "@iserlabs/web-kit",
-  "version": "0.20.0",
+  "version": "0.20.1",
   "private": false,
   "type": "module",
   "license": "MIT",
@@ -88,7 +88,7 @@
     "test:watch": "vitest",
     "test:ignore-script": "bash scripts/ci/vercel-ignore.test.sh",
     "test:sync-harness": "bash src/sync-harness/test/run-tests.sh",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit --target ES2017 --lib dom,dom.iterable,esnext",
     "lint": "biome check src bin",
     "format": "biome format --write src bin"
   },
