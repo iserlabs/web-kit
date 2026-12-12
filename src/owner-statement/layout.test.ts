@@ -12,8 +12,10 @@ import { BRANDS, renderStatement } from "./index.mjs";
  * that matter, for every brand. Skipped when no headless Chrome is installed on the machine.
  */
 const BRAND_FILES: StatementBrand[] = ["sun-mountain", "palisade", "columbus", "xenia"];
-const CHROME = join(homedir(), ".claude/bin/chrome-headless");
-const HAVE_CHROME = existsSync(CHROME);
+/** A headless Chrome set up by hand wins; otherwise the one `playwright install chromium` put here. */
+const OWN_CHROME = join(homedir(), ".claude/bin/chrome-headless");
+const CHROME = [OWN_CHROME, chromium.executablePath()].find((p) => existsSync(p));
+const HAVE_CHROME = CHROME !== undefined;
 const PHONES = [320, 360, 390];
 const LOGO = { src: "/logo.png", alt: "The sender", width: 994, height: 192 };
 

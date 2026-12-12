@@ -334,7 +334,15 @@ export const C27 = {
            trap on a live site's six-photo strip, 2026-11-22). */
         if (!e.__v3id) e.__v3id = window.__v3nextId = (window.__v3nextId || 0) + 1;
         return {
-          key: "#" + e.__v3id + " " + window.__v3.label(e) + "@" + Math.round(r.left) + "," + Math.round(r.top + scrollY),
+          key:
+            "#" +
+            e.__v3id +
+            " " +
+            window.__v3.label(e) +
+            "@" +
+            Math.round(r.left) +
+            "," +
+            Math.round(r.top + scrollY),
           visible: outline || withFocus !== without || c.boxShadow !== "none",
           label: window.__v3.label(e),
         };
@@ -370,7 +378,10 @@ export const C27 = {
               !e.closest("[aria-hidden=true],[inert]") &&
               /* Inside a closed <details> (other than its own summary) a control is not shown
                  and is skipped by Tab, even when a style still gives it a layout box. */
-              !(e.closest("details:not([open])") && e.closest("details:not([open])").querySelector(":scope > summary") !== e) &&
+              !(
+                e.closest("details:not([open])") &&
+                e.closest("details:not([open])").querySelector(":scope > summary") !== e
+              ) &&
               e.tabIndex >= 0,
           )
           .map((e) => window.__v3.label(e)),

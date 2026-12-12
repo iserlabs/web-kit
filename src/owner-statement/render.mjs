@@ -278,7 +278,9 @@ function printTable(g) {
       return `<tbody><tr><td class="os__pref">${esc(r.ref)}</td>${cells}</tr>${note}${det}</tbody>`;
     })
     .join("");
-  const gnote = g.note ? `<tr class="os__pnote"><td colspan="${span}">${esc(g.note)}</td></tr>` : "";
+  const gnote = g.note
+    ? `<tr class="os__pnote"><td colspan="${span}">${esc(g.note)}</td></tr>`
+    : "";
   const sub = g.columns
     .map((c, i) => (i === 0 ? `<td>${esc(g.subtotal.label)}</td>` : td(c, g.subtotal.cells[c.key])))
     .join("");

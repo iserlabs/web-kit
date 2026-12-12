@@ -124,7 +124,9 @@ export function privacyPolicy(c: LegalConfig): LegalDocument {
 
   const collect: string[] = [];
   if (c.formFields) {
-    collect.push(`Information you give us. When you use a form on this site, we receive what you enter: ${c.formFields}.`);
+    collect.push(
+      `Information you give us. When you use a form on this site, we receive what you enter: ${c.formFields}.`,
+    );
   }
   if (c.bookingEngine) {
     collect.push(
@@ -132,16 +134,22 @@ export function privacyPolicy(c: LegalConfig): LegalDocument {
     );
   }
   if (c.payments) {
-    collect.push(`Payments. Payments on this site are processed by ${c.payments}. We never see or store your full card number.`);
+    collect.push(
+      `Payments. Payments on this site are processed by ${c.payments}. We never see or store your full card number.`,
+    );
   }
   if (c.newsletter) {
-    collect.push("Email updates. If you sign up for updates, we keep your email address to send them. Every email has a link to stop them.");
+    collect.push(
+      "Email updates. If you sign up for updates, we keep your email address to send them. Every email has a link to stop them.",
+    );
   }
   const auto = [
     "Information collected automatically. When you visit, our hosting provider receives the technical data every website receives: IP address, browser and device type, the pages requested and the time of each request.",
   ];
   if (c.analytics?.cookieless?.length) {
-    auto.push(`We count visits with ${listOf(c.analytics.cookieless)}, which measures page views without cookies and without identifying you.`);
+    auto.push(
+      `We count visits with ${listOf(c.analytics.cookieless)}, which measures page views without cookies and without identifying you.`,
+    );
   }
   if (consent) {
     auto.push(
@@ -155,21 +163,53 @@ export function privacyPolicy(c: LegalConfig): LegalDocument {
       : "We do not ask for government ID numbers, precise location, health information or other sensitive data through this site.",
   );
   const host = processors[0]?.name ?? "Vercel";
-  const helpers = processors.map((p) => p.name).filter((n) => n !== c.bookingEngine && n !== c.payments);
+  const helpers = processors
+    .map((p) => p.name)
+    .filter((n) => n !== c.bookingEngine && n !== c.payments);
   const rows: string[][] = [];
   if (c.formFields) {
-    rows.push(["What you send us", c.formFields, "You, through a form or by email", "To answer you and follow up", listOf(helpers)]);
+    rows.push([
+      "What you send us",
+      c.formFields,
+      "You, through a form or by email",
+      "To answer you and follow up",
+      listOf(helpers),
+    ]);
   } else {
-    rows.push(["What you send us", "Whatever you choose to write to us", "You, by email", "To answer you and follow up", "Our email provider"]);
+    rows.push([
+      "What you send us",
+      "Whatever you choose to write to us",
+      "You, by email",
+      "To answer you and follow up",
+      "Our email provider",
+    ]);
   }
   if (c.bookingEngine) {
-    rows.push(["Booking details", "Name, contact details, stay dates, guest count", "You, when you book", "To take and look after your booking", c.bookingEngine]);
+    rows.push([
+      "Booking details",
+      "Name, contact details, stay dates, guest count",
+      "You, when you book",
+      "To take and look after your booking",
+      c.bookingEngine,
+    ]);
   }
   if (c.bookingEngine || c.payments) {
-    rows.push(["Payment card", "Card number and billing details", "You, at checkout", "To take payment", `${c.payments ?? c.bookingEngine} only; we never see the full number`]);
+    rows.push([
+      "Payment card",
+      "Card number and billing details",
+      "You, at checkout",
+      "To take payment",
+      `${c.payments ?? c.bookingEngine} only; we never see the full number`,
+    ]);
   }
   if (c.newsletter) {
-    rows.push(["Email address for updates", "Your email address", "You, when you sign up", "To send the updates you asked for", listOf(helpers)]);
+    rows.push([
+      "Email address for updates",
+      "Your email address",
+      "You, when you sign up",
+      "To send the updates you asked for",
+      listOf(helpers),
+    ]);
   }
   rows.push([
     "Visit data",
@@ -242,12 +282,17 @@ export function privacyPolicy(c: LegalConfig): LegalDocument {
   });
 
   const keep = ["We keep an inquiry as long as we need it to answer you and follow up"];
-  if (c.bookingEngine || c.payments) keep.push("booking and payment records as long as tax and accounting law requires, generally seven years");
+  if (c.bookingEngine || c.payments)
+    keep.push(
+      "booking and payment records as long as tax and accounting law requires, generally seven years",
+    );
   keep.push("technical logs for the short period our hosting provider sets");
   sections.push({
     id: "retention",
     heading: "How long we keep it",
-    paragraphs: [`${listOfSemi(keep)}. After that we delete it or strip it of anything that identifies you.`],
+    paragraphs: [
+      `${listOfSemi(keep)}. After that we delete it or strip it of anything that identifies you.`,
+    ],
   });
 
   sections.push({
@@ -309,7 +354,9 @@ export function privacyPolicy(c: LegalConfig): LegalDocument {
       : "No tracking or advertising cookies.",
   ];
   if (c.bookingEngine || c.payments) {
-    summary.push(`Payments run through ${c.payments ?? c.bookingEngine}. We never see your full card number.`);
+    summary.push(
+      `Payments run through ${c.payments ?? c.bookingEngine}. We never see your full card number.`,
+    );
   }
   if (c.textMessages) summary.push("Your mobile number is never shared for marketing.");
   summary.push(`You can see, correct or delete your information at any time: email ${c.email}.`);
@@ -445,13 +492,19 @@ export function termsAndConditions(c: LegalConfig): LegalDocument {
 /** Plain text of a document, for a site that renders static HTML or Markdown. */
 export function legalText(doc: LegalDocument): string {
   const table = (t: LegalTable | undefined): string[] =>
-    t ? [t.caption, ...t.rows.map((r) => r.map((cell, i) => `${t.columns[i]}: ${cell}`).join(". "))] : [];
+    t
+      ? [t.caption, ...t.rows.map((r) => r.map((cell, i) => `${t.columns[i]}: ${cell}`).join(". "))]
+      : [];
   return [
     doc.title,
     `Effective ${doc.effective}`,
     "At a glance",
     ...doc.summary,
     doc.intro,
-    ...doc.sections.flatMap((s, i) => [`${i + 1}. ${s.heading}`, ...table(s.table), ...s.paragraphs]),
+    ...doc.sections.flatMap((s, i) => [
+      `${i + 1}. ${s.heading}`,
+      ...table(s.table),
+      ...s.paragraphs,
+    ]),
   ].join("\n\n");
 }

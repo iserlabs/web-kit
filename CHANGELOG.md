@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **CI on every pull request and on `main`:** lint, typecheck, the build-skip script's tests, the statement fixture check and the full test suite in a real browser. The statement and letterhead layout tests now also find the Chromium that Playwright installs, so they run on any machine instead of skipping.
 - **owner-statement: test fixtures and examples use invented figures.** `build_fixtures.py` draws every stay, rate and dollar from a fixed seed, adds up every total, and reads nothing but the fixture files; `--check` fails when a fixture drifts from it. No change to any export.
 - **v3: C51, control bars hold together at every width (51 checks now).** T1, every scope (apps and desks too). At 15 widths from 1920 to 320 it fails a control label that breaks onto a second line, a short line of text squeezed beside a control (under 18 characters a line, or four lines or more), and a control past the window edge outside a sideways scroller. From the Bodhicitta book editor's foot bar, 2026-12-10; the first sweep found the fault on 5 of 39 desk screens, all fixed. See `docs/v3-checks.md`.
 - **Operating Record, 2026-12-07 (Jake, synced to xenia-brain/operating-record).** `OPERATING_RECORD` now reads 320+ short-term rentals operated (was 297+), 130+ listings launched (was 120+), $100M+ in property value managed (was $97.5M+), 84 owners served (was 83), 34 markets across 10 states (was 31+) and 700+ claims filed (was 680+). Reservations (17,000+) and companies (9) are unchanged.

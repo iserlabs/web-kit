@@ -13,8 +13,10 @@ import { LETTERHEAD_IDS, letterheadDocument, renderLetterhead } from "./letterhe
  * long address, not a pasted Gmail signature with a fixed-width rule or a line that refuses to
  * wrap. Every layout, with and without a pasted signature. Skipped with no headless Chrome.
  */
-const CHROME = join(homedir(), ".claude/bin/chrome-headless");
-const HAVE_CHROME = existsSync(CHROME);
+/** A headless Chrome set up by hand wins; otherwise the one `playwright install chromium` put here. */
+const OWN_CHROME = join(homedir(), ".claude/bin/chrome-headless");
+const CHROME = [OWN_CHROME, chromium.executablePath()].find((p) => existsSync(p));
+const HAVE_CHROME = CHROME !== undefined;
 const PHONES = [320, 360, 390];
 
 const config = {
