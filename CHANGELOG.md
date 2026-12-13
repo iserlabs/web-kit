@@ -3,6 +3,9 @@
 ## Unreleased
 - landstar donor-parity (replacing its general scripts with the kit): still pending.
 
+## 0.20.3
+- **`baseSentryOptions` keeps private data out on Sentry 11.** Sentry 11 ignores `sendDefaultPii: false` and collects user IPs, cookies, request bodies and more by default. The options now also set `dataCollection`, which turns those off (also exported as `privateDataCollection()`). Query strings are off too, on Sentry 10.57 and later as well. A site that sets its own `dataCollection` after the spread keeps its own.
+
 ## 0.20.2
 - **The Xenia Network points at xenia.host.** `network.xenia.host` was retired, so `XENIA_NETWORK.url`, `XENIA_NETWORK_HOME`, `NETWORK_ID`, `xeniaNetworkMemberOf` and the `MEMBERSHIP_COPY` links now use `https://xenia.host`. The network's name and member list are unchanged.
 
