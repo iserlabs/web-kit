@@ -40,9 +40,9 @@ export interface NetworkMember {
 
 export const XENIA_NETWORK = {
   name: "The Xenia Network",
-  // The Network now lives on its own subdomain; the apex xenia.host is the
-  // Xenia Hospitality Operations marketing site (member id "xenia-ops").
-  url: "https://network.xenia.host",
+  // The Network has no site of its own (network.xenia.host was retired 2026-12-12),
+  // so it points at the parent company's site.
+  url: "https://xenia.host",
   tagline: "Founder-led hospitality companies sharing one operating standard.",
 } as const;
 
@@ -163,8 +163,8 @@ type JsonLd = Record<string, unknown>;
 /** @id for the network Organization node. */
 export const NETWORK_ID = `${XENIA_NETWORK.url}#network`;
 
-/** The Network's home, the human-facing link target for member badges. */
-export const XENIA_NETWORK_HOME = "https://network.xenia.host";
+/** Where member badges link: the parent company's site, since the Network has none. */
+export const XENIA_NETWORK_HOME = XENIA_NETWORK.url;
 
 /**
  * Canonical `memberOf` reference every member site emits in its own Organization
@@ -187,10 +187,9 @@ export const MEMBERSHIP_COPY = {
   kicker: "Part of The Xenia Network",
   standard: "Held to one standard.",
   tagline: XENIA_NETWORK.tagline,
-  /** the Network itself (footer badge). NOT the apex xenia.host, which is the
-   *  Xenia Operations marketing site. */
+  /** footer badge target */
   homeHref: XENIA_NETWORK_HOME,
-  /** roster page ("Explore the network →") */
+  /** the same page: there is no roster page any more */
   exploreHref: XENIA_NETWORK.url,
   /**
    * The parent-company credit under the footer badge, identical on every member

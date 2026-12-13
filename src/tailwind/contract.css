@@ -130,7 +130,11 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+    /* The half-strength focus ring as one named muted tone, not a one-off transparency (v3 C08).
+       Same color the old outline-ring/50 utility drew. */
+    --ring-muted: color-mix(in oklab, var(--ring) 50%, transparent);
+    outline-color: var(--ring-muted);
   }
   body {
     @apply bg-background text-foreground;

@@ -2,6 +2,7 @@
 // Sentry.init for any framework SDK. Takes env VALUES as params — it never
 // reads process.env / import.meta.env, since client env access differs
 // between Next (process.env.NEXT_PUBLIC_*) and Astro (import.meta.env.PUBLIC_*).
+import { privateDataCollection, type SentryDataCollection } from "./data-collection";
 import { IGNORE_ERRORS } from "./ignore";
 import { scrubEvent } from "./scrub";
 
@@ -19,7 +20,9 @@ export interface BaseSentryOptions {
   release: string | undefined;
   enabled: boolean;
   tracesSampleRate: number;
+  /** Sentry 10 and older. Sentry 11 ignores it and reads `dataCollection`. */
   sendDefaultPii: boolean;
+  dataCollection: SentryDataCollection;
   ignoreErrors: string[];
   beforeSend: typeof scrubEvent;
 }
@@ -32,6 +35,7 @@ export function baseSentryOptions(params: BaseSentryOptionsParams): BaseSentryOp
     enabled: params.enabled,
     tracesSampleRate: 0,
     sendDefaultPii: false,
+    dataCollection: privateDataCollection(),
     ignoreErrors: IGNORE_ERRORS,
     beforeSend: scrubEvent,
   };

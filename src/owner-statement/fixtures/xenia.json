@@ -1,0 +1,373 @@
+{
+  "schema": "owner-statement/1",
+  "brand": "xenia",
+  "business": "Xenia Hospitality Operations",
+  "businessShort": "Xenia",
+  "month": "2026-10",
+  "monthLabel": "October 2026",
+  "monthShort": "October",
+  "status": "final",
+  "owner": {
+    "key": "sample-owner",
+    "name": "Morgan Example",
+    "greeting": "Morgan"
+  },
+  "property": {
+    "label": "The Euclid Grand",
+    "line": "Roam North Stays, The Euclid Grand"
+  },
+  "prepared": {
+    "by": "Jake Lee",
+    "date": "2026-11-11"
+  },
+  "moves": {
+    "direction": "to_partner",
+    "cents": 808427,
+    "headline": "Owed to Riley at the close of October 2026",
+    "line": "from you to Riley, for October",
+    "method": null,
+    "date": null,
+    "dateUnknown": "due date not set yet",
+    "sentence": "You owe Riley $5,064.73 for October, 40% of your $12,661.82 net, due on a date not set yet."
+  },
+  "summary": {
+    "title": "Statement summary",
+    "columns": {
+      "month": "October",
+      "ytd": "Since Sept 28"
+    },
+    "ytd": {
+      "known": true,
+      "reason": null,
+      "from": "2026-09-28"
+    },
+    "rows": [
+      {
+        "label": "Opening position, owed to Riley on October 1",
+        "role": "balance",
+        "month": -301954,
+        "ytd": 0
+      },
+      {
+        "label": "Money in: payouts, Airbnb and Vrbo",
+        "role": "in",
+        "month": 1593182,
+        "ytd": 2493039
+      },
+      {
+        "label": "Costs: cleaning, flat rate per stay",
+        "role": "cost",
+        "month": -327000,
+        "ytd": -471973
+      },
+      {
+        "label": "Net after costs",
+        "role": "subtotal",
+        "month": 1266182,
+        "ytd": 2021066
+      },
+      {
+        "label": "Riley's share, 40% of net",
+        "role": "share",
+        "month": -506473,
+        "ytd": -808427
+      },
+      {
+        "label": "Closing position, owed to Riley",
+        "role": "moves",
+        "month": -808427,
+        "ytd": -808427
+      }
+    ],
+    "foot": [[["in", "cost"], "subtotal"], [["balance", "share"], "moves"]]
+  },
+  "groups": [
+    {
+      "title": "Every stay, by property",
+      "property": "The Euclid Grand: 6 apartments, 43 stays",
+      "columns": [
+        {
+          "key": "unit",
+          "label": "Apartment",
+          "kind": "text"
+        },
+        {
+          "key": "stays",
+          "label": "Stays",
+          "kind": "int"
+        },
+        {
+          "key": "nights",
+          "label": "Nights",
+          "kind": "int"
+        },
+        {
+          "key": "payout",
+          "label": "Payouts",
+          "kind": "money"
+        },
+        {
+          "key": "net",
+          "label": "Net",
+          "kind": "money"
+        }
+      ],
+      "rows": [
+        {
+          "ref": "A-1",
+          "cells": {
+            "unit": "101, 2 BR",
+            "stays": 4,
+            "nights": 14,
+            "payout": 203980,
+            "net": 167980
+          },
+          "detail": [
+            {
+              "label": "Payouts, Airbnb and Vrbo",
+              "cents": 203980
+            },
+            {
+              "label": "Cleaning, flat rate per stay",
+              "cents": -36000
+            },
+            {
+              "label": "Net after costs",
+              "cents": 167980,
+              "strong": true
+            }
+          ]
+        },
+        {
+          "ref": "A-2",
+          "cells": {
+            "unit": "102, 1 BR",
+            "stays": 9,
+            "nights": 25,
+            "payout": 277650,
+            "net": 214650
+          },
+          "detail": [
+            {
+              "label": "Payouts, Airbnb and Vrbo",
+              "cents": 277650
+            },
+            {
+              "label": "Cleaning, flat rate per stay",
+              "cents": -63000
+            },
+            {
+              "label": "Net after costs",
+              "cents": 214650,
+              "strong": true
+            }
+          ]
+        },
+        {
+          "ref": "A-3",
+          "cells": {
+            "unit": "103, 2 BR",
+            "stays": 9,
+            "nights": 22,
+            "payout": 268884,
+            "net": 187884
+          },
+          "detail": [
+            {
+              "label": "Payouts, Airbnb and Vrbo",
+              "cents": 268884
+            },
+            {
+              "label": "Cleaning, flat rate per stay",
+              "cents": -81000
+            },
+            {
+              "label": "Net after costs",
+              "cents": 187884,
+              "strong": true
+            }
+          ]
+        },
+        {
+          "ref": "A-4",
+          "cells": {
+            "unit": "201, 1 BR",
+            "stays": 7,
+            "nights": 21,
+            "payout": 231924,
+            "net": 182924
+          },
+          "detail": [
+            {
+              "label": "Payouts, Airbnb and Vrbo",
+              "cents": 231924
+            },
+            {
+              "label": "Cleaning, flat rate per stay",
+              "cents": -49000
+            },
+            {
+              "label": "Net after costs",
+              "cents": 182924,
+              "strong": true
+            }
+          ]
+        },
+        {
+          "ref": "A-5",
+          "cells": {
+            "unit": "202, 1 BR",
+            "stays": 5,
+            "nights": 19,
+            "payout": 284069,
+            "net": 249069
+          },
+          "detail": [
+            {
+              "label": "Payouts, Airbnb and Vrbo",
+              "cents": 284069
+            },
+            {
+              "label": "Cleaning, flat rate per stay",
+              "cents": -35000
+            },
+            {
+              "label": "Net after costs",
+              "cents": 249069,
+              "strong": true
+            }
+          ]
+        },
+        {
+          "ref": "A-6",
+          "cells": {
+            "unit": "203, 1 BR",
+            "stays": 9,
+            "nights": 25,
+            "payout": 326675,
+            "net": 263675
+          },
+          "detail": [
+            {
+              "label": "Payouts, Airbnb and Vrbo",
+              "cents": 326675
+            },
+            {
+              "label": "Cleaning, flat rate per stay",
+              "cents": -63000
+            },
+            {
+              "label": "Net after costs",
+              "cents": 263675,
+              "strong": true
+            }
+          ]
+        }
+      ],
+      "subtotal": {
+        "label": "6 apartments",
+        "cells": {
+          "stays": 43,
+          "nights": 126,
+          "payout": 1593182,
+          "net": 1266182
+        }
+      },
+      "note": "Cleaning on every stay at one flat rate, shown once: $90 for a 2-bedroom and $70 for a 1-bedroom."
+    }
+  ],
+  "costs": null,
+  "settlement": {
+    "title": "Settlement with Riley",
+    "rows": [
+      {
+        "ref": "C-1",
+        "label": "Owed at the close of September",
+        "cents": 301954,
+        "role": null
+      },
+      {
+        "ref": "C-2",
+        "label": "Riley's share of October, 40% of net",
+        "cents": 506473,
+        "role": null
+      },
+      {
+        "ref": "C-3",
+        "label": "Paid so far",
+        "cents": 0,
+        "role": null
+      },
+      {
+        "ref": "C-4",
+        "label": "Owed at the close of October",
+        "cents": 808427,
+        "role": "balance"
+      }
+    ]
+  },
+  "attention": [
+    "Open to Riley: $8,084.27, with $0.00 paid so far.",
+    "Your 4 Vrbo stays ($1,801.37) come from your own Vrbo payout report."
+  ],
+  "stats": {
+    "stays": 43,
+    "nights": 126,
+    "occupancyPct": 67.7,
+    "last": {
+      "monthLabel": "September 2026",
+      "stays": 18,
+      "nights": 55,
+      "occupancyPct": null
+    }
+  },
+  "sources": [
+    {
+      "label": "Reservations export, pulled November 11",
+      "file": null,
+      "href": null
+    },
+    {
+      "label": "Vrbo payout report, exported November 11",
+      "file": null,
+      "href": null
+    },
+    {
+      "label": "Cleaning record, flat rate per stay",
+      "file": null,
+      "href": null
+    }
+  ],
+  "email": {
+    "subject": "The Euclid Grand | October 2026 owner statement",
+    "summary": [
+      {
+        "label": "Payouts",
+        "month": 1593182,
+        "last": 899857
+      },
+      {
+        "label": "Cleaning",
+        "month": -327000,
+        "last": -144973
+      },
+      {
+        "label": "Net",
+        "month": 1266182,
+        "last": 754884
+      },
+      {
+        "label": "Occupancy",
+        "pct": 67.7,
+        "lastPct": null
+      }
+    ],
+    "button": "Open the October statement",
+    "password": "sample"
+  },
+  "links": {
+    "page": "https://example.com/clients/sample/october-2026",
+    "pdf": "https://example.com/clients/sample/october-2026/pdf"
+  },
+  "calls": "https://jakejjlee.com/meet"
+}
