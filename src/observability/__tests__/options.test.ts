@@ -17,6 +17,33 @@ describe("baseSentryOptions", () => {
     expect(opts.dsn).toBe("https://x@sentry.io/1");
     expect(opts.enabled).toBe(true);
   });
+  it("turns off every private category that Sentry 11 collects by default", () => {
+    const params = {
+      runtime: "node",
+      dsn: undefined,
+      environment: "production",
+      release: undefined,
+      enabled: true,
+    } as const;
+    const { dataCollection } = baseSentryOptions(params);
+    expect(dataCollection).toEqual({
+      userInfo: false,
+      cookies: false,
+      httpHeaders: {
+        request: { deny: ["forwarded", "-ip", "remote-", "via", "-user"] },
+        response: { deny: ["forwarded", "-ip", "remote-", "via", "-user"] },
+      },
+      httpBodies: [],
+      urlQueryParams: false,
+      queryParams: false,
+      genAI: { inputs: false, outputs: false },
+      mcp: { inputs: false, outputs: false },
+      databaseQueryData: false,
+      queues: false,
+      graphQL: { document: false, variables: false },
+    });
+    expect(baseSentryOptions(params).dataCollection).not.toBe(dataCollection);
+  });
   it("beforeSend scrubs PII", () => {
     const opts = baseSentryOptions({
       runtime: "browser",
