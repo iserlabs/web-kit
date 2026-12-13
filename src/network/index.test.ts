@@ -10,6 +10,8 @@ import {
   NETWORK_ID,
   networkGraph,
   networkMembers,
+  XENIA_NETWORK_HOME,
+  xeniaNetworkMemberOf,
 } from "./index";
 
 describe("network registry", () => {
@@ -69,7 +71,7 @@ describe("network registry", () => {
     expect(MEMBERSHIP_COPY.ops.prefix).toBe("Powered by");
     expect(MEMBERSHIP_COPY.ops.label).toBe("Xenia Hospitality Operations");
     expect(new URL(MEMBERSHIP_COPY.ops.href).origin).toBe("https://xenia.host");
-    expect(new URL(MEMBERSHIP_COPY.homeHref).origin).toBe("https://network.xenia.host");
+    expect(new URL(MEMBERSHIP_COPY.homeHref).origin).toBe("https://xenia.host");
     for (const href of [
       MEMBERSHIP_COPY.ops.href,
       MEMBERSHIP_COPY.homeHref,
@@ -88,6 +90,20 @@ describe("network registry", () => {
       "xenia-ops": false,
       streamlined: false,
     });
+  });
+});
+
+describe("the retired network site", () => {
+  it("is not linked or named anywhere in the module", () => {
+    const all = JSON.stringify([
+      MEMBERSHIP_COPY,
+      XENIA_NETWORK_HOME,
+      xeniaNetworkMemberOf,
+      networkGraph(),
+    ]);
+    expect(all).not.toContain("network.xenia.host");
+    expect(xeniaNetworkMemberOf.url).toBe("https://xenia.host");
+    expect(NETWORK_ID).toBe("https://xenia.host#network");
   });
 });
 
