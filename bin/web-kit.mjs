@@ -83,7 +83,25 @@ if (cmd === "inquiry") {
   process.exit(0);
 }
 
-console.log(
-  "Usage: web-kit <doctor|audit|brand-pack|inquiry> [--tier required|extended] [siteDir]",
-);
-process.exit(cmd ? 1 : 0);
+if (cmd === "guide-leaks" || cmd === "guide-check") {
+  const cli = await import("../src/guest-guide/cli.mjs");
+  const { lines, code } =
+    cmd === "guide-leaks"
+      ? await cli.runGuideLeaks(argv.slice(1))
+      : await cli.runGuideCheck(argv.slice(1));
+  for (const l of lines) console.log(l);
+  process.exit(code);
+}
+
+if (cmd === "owner-statement") {
+  const { runOwnerStatement } = await import("../src/owner-statement/cli.mjs");
+  const code = await runOwnerStatement(argv.slice(1));
+  // Not process.exit: let Chrome's pipe and the logo download finish flushing first.
+  process.exitCode = code;
+  if (code) process.exit(code);
+} else {
+  console.log(
+    "Usage: web-kit <doctor|audit|brand-pack|inquiry|guide-leaks|guide-check|owner-statement> [--tier required|extended] [siteDir]",
+  );
+  process.exit(cmd ? 1 : 0);
+}

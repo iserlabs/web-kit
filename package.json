@@ -1,6 +1,6 @@
 {
   "name": "@iserlabs/web-kit",
-  "version": "0.16.0",
+  "version": "0.19.0",
   "private": false,
   "type": "module",
   "license": "MIT",
@@ -14,10 +14,17 @@
     "./tsconfig-next": "./src/tsconfig/tsconfig-next.json",
     "./tailwind": "./src/tailwind/contract.css",
     "./seo": "./src/seo/index.ts",
+    "./legal": "./src/legal/index.ts",
+    "./legal/consent": "./src/legal/consent.ts",
     "./schema": "./src/schema/index.ts",
     "./network": "./src/network/index.ts",
     "./proof": "./src/proof/index.ts",
     "./guest-guide": "./src/guest-guide/index.ts",
+    "./guest-guide/alpenglow": "./src/guest-guide/alpenglow/index.ts",
+    "./guest-guide/static": "./src/guest-guide/static.tsx",
+    "./guest-guide/robots": "./src/guest-guide/robots.ts",
+    "./guest-guide/sw": "./src/guest-guide/sw.ts",
+    "./guest-guide/manifest": "./src/guest-guide/manifest.ts",
     "./forms": "./src/forms/index.ts",
     "./inquiry": "./src/inquiry/index.ts",
     "./owner-portal": "./src/owner-portal/index.ts",
@@ -29,6 +36,11 @@
       "types": "./src/brand-pack/types.d.ts",
       "default": "./src/brand-pack/index.mjs"
     },
+    "./owner-statement": {
+      "types": "./src/owner-statement/index.d.ts",
+      "default": "./src/owner-statement/index.mjs"
+    },
+    "./owner-statement/schema.json": "./src/owner-statement/schema.json",
     "./desk/fold-groups": "./src/desk/fold-groups.ts",
     "./desk/ics": "./src/desk/ics.ts",
     "./desk/intake-guard": "./src/desk/intake-guard.ts",
@@ -42,7 +54,15 @@
     "./desk/visits": "./src/desk/visits.ts",
     "./observability": "./src/observability/index.ts",
     "./observability/env": "./src/observability/env.ts",
-    "./observability/server": "./src/observability/server.ts"
+    "./observability/server": "./src/observability/server.ts",
+    "./email": {
+      "types": "./src/email/index.d.mts",
+      "default": "./src/email/index.mjs"
+    },
+    "./email/preview": {
+      "types": "./src/email/preview.d.mts",
+      "default": "./src/email/preview.mjs"
+    }
   },
   "bin": {
     "web-kit": "./bin/web-kit.mjs"
@@ -67,13 +87,15 @@
     "culori": "^4.0.2",
     "fast-xml-parser": "^5.9.3",
     "node-html-parser": "^9.0.0",
+    "qrcode-generator": "^2.0.4",
     "tailwind-merge": "^3.0.0"
   },
   "peerDependencies": {
     "@discordjs/rest": ">=2.4.0",
     "discord-api-types": ">=0.37.100",
     "react": ">=19.0.0",
-    "zod": ">=3.23.0"
+    "zod": ">=3.23.0",
+    "react-dom": ">=19.0.0"
   },
   "peerDependenciesMeta": {
     "@discordjs/rest": {
@@ -86,6 +108,9 @@
       "optional": true
     },
     "react": {
+      "optional": true
+    },
+    "react-dom": {
       "optional": true
     }
   },
