@@ -7,7 +7,7 @@ settings:
 overrides:
   esbuild@>=0.27.3 <0.28.1: 0.28.2
   vite@>=7.0.0 <7.3.6: 7.3.8
-  '@sentry/bundler-plugins>glob': ^14.0.3
+  '@sentry/bundler-plugins>glob': ^15.0.0
 
 importers:
 
@@ -1999,6 +1999,7 @@ packages:
 
   tldts-core@7.4.20:
     resolution: {integrity: sha512-C630TWXZCZmLq0F2bW4QqwnaaxCQ/svpAqvJwnC4JvgEM5ohhBnGsEzTLSOXcN+xjz+kEaHS5uoWIw2klnqd0A==}
+    deprecated: Partial release, see https://github.com/remusao/tldts/issues/2735. Use >=7.4.22.
 
   tldts-core@7.6.7:
     resolution: {integrity: sha512-XKwBJNIoQbr1fSjG8c5XMlmRX4MEuSRSqKfwf/F7sfhRVAWR/azbpUdPJCnKo2c3T9bemDgCKPqAAH30Lr9k2A==}
