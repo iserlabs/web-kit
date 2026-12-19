@@ -490,6 +490,17 @@ describe("each bad page fails its check", () => {
     expect(r.status, r.reason).toBe("PASS");
   }, 120000);
 
+  it("C29 does not count a film file fetched whole as a fetching area", async () => {
+    const r = await runOne(
+      server,
+      browser,
+      "C29",
+      doc('<p>Plain page</p><script>fetch("/media/home/phone/sizzle-864.mp4")</script>'),
+      { today: "2027-01-01" },
+    );
+    expect(r.status, r.reason).toBe("PASS");
+  }, 120000);
+
   it("C46 fails on an email wider than the phone", async () => {
     const dir = makeSite({
       "emails/wide.html":
