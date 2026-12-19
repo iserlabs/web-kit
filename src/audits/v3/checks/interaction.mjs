@@ -532,11 +532,16 @@ export const C29 = {
           /prefetch/i.test(h.purpose ?? "")
         );
       };
+      /* A film or sound file fetched whole before it plays (so it never stops to load, C50)
+         is media, not data: the page keeps its still when it fails, and there is no area to
+         fill or error to word. Named by the file's own type in the address. */
+      const isMedia = (rq) => /\.(?:mp4|webm|mov|m4v|ogv|mp3|m4a|aac|ogg|wav)(?:[?#]|$)/i.test(rq.url());
       page.on("request", (rq) => {
         if (
           ["fetch", "xhr"].includes(rq.resourceType()) &&
           !noise.test(rq.url()) &&
-          !isPrefetch(rq)
+          !isPrefetch(rq) &&
+          !isMedia(rq)
         ) {
           pending.set(rq, Date.now());
           if (!seen.includes(rq.url())) seen.push(rq.url());
