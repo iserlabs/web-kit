@@ -11,12 +11,7 @@ export type Sourced<T = string> = { value: T; source: string; checked: string };
 export type GuideItem = { label: string; body: string; source: string; checked: string };
 
 export type GuideSectionId =
-  | "first-hour"
-  | "house"
-  | "good-to-know"
-  | "rules"
-  | "checkout"
-  | "help";
+  "first-hour" | "house" | "good-to-know" | "rules" | "checkout" | "help";
 
 export type GuideSection = { id: GuideSectionId; title: string; items: GuideItem[] };
 

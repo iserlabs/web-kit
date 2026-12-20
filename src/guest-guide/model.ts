@@ -38,14 +38,7 @@ export const isUnknown = (s: unknown): s is Unknown =>
 
 /** The chapters a guide can have, in page order. */
 export type ChapterId =
-  | "arrival"
-  | "first-hour"
-  | "house"
-  | "good-to-know"
-  | "rules"
-  | "checkout"
-  | "nearby"
-  | "help";
+  "arrival" | "first-hour" | "house" | "good-to-know" | "rules" | "checkout" | "nearby" | "help";
 
 export const CHAPTER_ORDER: readonly ChapterId[] = [
   "arrival",

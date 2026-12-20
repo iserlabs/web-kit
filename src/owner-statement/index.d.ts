@@ -3,14 +3,7 @@
 export type StatementBrand = "sun-mountain" | "palisade" | "columbus" | "xenia";
 export type MoveDirection = "to_owner" | "from_owner" | "to_partner" | "none";
 export type SummaryRole =
-  | "in"
-  | "cost"
-  | "fee"
-  | "set_aside"
-  | "subtotal"
-  | "moves"
-  | "balance"
-  | "share";
+  "in" | "cost" | "fee" | "set_aside" | "subtotal" | "moves" | "balance" | "share";
 export type ColumnKind = "text" | "money" | "int";
 
 export interface StatementMoves {

@@ -15,8 +15,7 @@ export interface QuestionnaireField {
 }
 
 export type QuestionnaireNode =
-  | { t: "field"; field: QuestionnaireField }
-  | { t: "sub"; text: string };
+  { t: "field"; field: QuestionnaireField } | { t: "sub"; text: string };
 
 export interface QuestionnaireSection {
   id: string;
@@ -58,8 +57,7 @@ export type ReadResult =
   | { ok: false; reason: "not-configured" | "read-failed" };
 
 export type WriteResult =
-  | { ok: true; savedAt: string }
-  | { ok: false; reason: "not-configured" | "write-failed" };
+  { ok: true; savedAt: string } | { ok: false; reason: "not-configured" | "write-failed" };
 
 export interface QuestionnaireStore {
   read(): Promise<ReadResult>;
@@ -79,13 +77,7 @@ export interface QuestionnaireSender {
 }
 
 export type ActionCode =
-  | "expired"
-  | "invalid"
-  | "store-down"
-  | "not-saved"
-  | "mail-not-configured"
-  | "mail-failed";
+  "expired" | "invalid" | "store-down" | "not-saved" | "mail-not-configured" | "mail-failed";
 
 export type ActionResult =
-  | { ok: true; savedAt: string }
-  | { ok: false; code: ActionCode; error: string };
+  { ok: true; savedAt: string } | { ok: false; code: ActionCode; error: string };

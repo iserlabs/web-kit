@@ -53,10 +53,7 @@ export type DayRow = {
 };
 
 export type DayItem =
-  | DayAnswer
-  | DayRow
-  | { kind: "more"; block: Block }
-  | { kind: "sheet"; photos: PlacedPhoto[] };
+  DayAnswer | DayRow | { kind: "more"; block: Block } | { kind: "sheet"; photos: PlacedPhoto[] };
 
 export type DayChapter = {
   id: ChapterId;
