@@ -39,6 +39,15 @@ if (cmd === "audit") {
     for (const l of lines) console.log(l);
     process.exit(code);
   }
+  // NO SILENT NO-OP (teardown 2026-09-25). CLAUDE.md named a "browser" tier that has never
+  // existed here. It did not error: it ran the required set and printed "audit (browser): OK",
+  // so a browser-level check read as passing on a live client site when none had run.
+  if (tier !== "required" && tier !== "extended") {
+    console.error(
+      `web-kit audit: there is no "${tier}" tier. The tiers are v3, required and extended.`,
+    );
+    process.exit(2);
+  }
   const dir = positionalDir(args);
   const findings =
     tier === "extended"
