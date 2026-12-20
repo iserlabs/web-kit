@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **`web-kit audit --tier <name>` refuses a tier that does not exist.** It used to run the required set and print `audit (<name>): OK`, so a call for a "browser" tier read as a passing browser check when none had run. It now exits 2 and names the real tiers: v3, required and extended.
+- **v3 audits pages behind a sign-in.** `GATE_COOKIE="name=value"` sets that one cookie on the audited origin before the checks run; it is never printed, and unset or malformed sets nothing.
 - landstar donor-parity (replacing its general scripts with the kit): still pending.
 
 ## 0.20.3

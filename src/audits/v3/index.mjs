@@ -4,6 +4,7 @@ import { FILM } from "./checks/film.mjs";
 import { INTERACTION } from "./checks/interaction.mjs";
 import { TYPOGRAPHY } from "./checks/typography.mjs";
 import { VISUAL } from "./checks/visual.mjs";
+import { gateCookies } from "./gate-cookie.mjs";
 import { INPAGE } from "./inpage.mjs";
 import {
   formatLine,
@@ -104,6 +105,8 @@ export async function runV3Audit(url, opts = {}) {
       colorScheme,
       ignoreHTTPSErrors: true,
     });
+    const cookies = gateCookies(process.env.GATE_COOKIE, origin);
+    if (cookies.length) await context.addCookies(cookies);
     await context.addInitScript({ content: INPAGE });
     const page = await context.newPage();
     const handle = {

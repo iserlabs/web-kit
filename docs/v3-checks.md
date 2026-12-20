@@ -60,6 +60,7 @@ titles label legal clauses and make no claim. A marketing headline beside that b
 | `--json <file>` | also write the full result |
 | `--record-baseline` | record the baseline and exit 0 |
 | `--strict` | UNPROVEN also blocks |
+| `GATE_COOKIE="name=value"` (environment) | sets that cookie on the audited origin, for a page behind a signed link or sign-in; never printed |
 
 ## Deploy-time hook
 
