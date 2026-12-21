@@ -720,94 +720,106 @@ export const C51 = {
   id: "C51",
   title: "control bars hold together at every width: no label or status breaks beside controls",
   viewport: "desktop",
-  async run({ page }) {
-    const seen = new Map();
-    for (const w of BAR_WIDTHS) {
-      await page.setViewportSize({ width: w, height: 900 });
-      await page.waitForTimeout(120);
-      const found = await page.evaluate(() => {
-        const CONTROL =
-          'button,[role=button],input[type=submit],input[type=button],select,summary,a[class*="btn" i],a[class*="button" i]';
-        const isRow = (el) => {
-          const cs = getComputedStyle(el);
-          return (
-            (/flex/.test(cs.display) && !/column/.test(cs.flexDirection)) || /grid/.test(cs.display)
-          );
-        };
-        const lines = (el) => {
-          const tops = new Set();
-          for (const n of el.childNodes) {
-            if (n.nodeType !== 3 || !n.nodeValue.trim()) continue;
-            const r = document.createRange();
-            r.selectNodeContents(n);
-            for (const b of r.getClientRects()) if (b.width > 0.5) tops.add(Math.round(b.top));
-          }
-          return tops.size;
-        };
-        const textOf = (el) => (el.textContent || "").replace(/\s+/g, " ").trim();
-        const controls = [...document.querySelectorAll(CONTROL)].filter(
-          (c) => window.__v3.vis(c) && !c.closest("[aria-hidden=true],dialog:not([open])"),
-        );
-        // Each control's bar: the outermost flex or grid row within four levels above it.
-        const bars = new Map();
-        for (const c of controls) {
-          let bar = null;
-          let e = c.parentElement;
-          for (let i = 0; i < 4 && e && e !== document.body; i++, e = e.parentElement) {
-            if (isRow(e)) bar = e;
-          }
-          if (!bar) continue;
-          if (!bars.has(bar)) bars.set(bar, []);
-          bars.get(bar).push(c);
-        }
-        const out = [];
-        const W = window.innerWidth;
-        for (const [bar, cs] of bars) {
-          if (cs.length < 2) continue;
-          for (const c of cs) {
-            const b = c.getBoundingClientRect();
-            // A strip that scrolls sideways on purpose may hold controls past the edge.
-            let scroller = false;
-            for (let a = c.parentElement; a && a !== document.body; a = a.parentElement) {
-              if (/auto|scroll/.test(getComputedStyle(a).overflowX)) {
-                scroller = true;
-                break;
-              }
-            }
-            if (!scroller && (b.right > W + 1 || b.left < -1))
-              out.push(`past the window edge: ${window.__v3.label(c)}`);
-            // A label is the control's own text, or the text of one inline wrapper inside it.
-            const own = [c, ...c.querySelectorAll("span,strong,em,b")].find((x) => lines(x) > 0);
-            if (own && lines(own) > 1 && textOf(c).length <= 40)
-              out.push(`label breaks onto ${lines(own)} lines: ${window.__v3.label(c)}`);
-          }
-          const rows = cs.map((c) => c.getBoundingClientRect());
-          for (const t of bar.querySelectorAll("p,span,small,output,time,label,div,strong")) {
-            if (t.closest(CONTROL) || t.matches(CONTROL) || !window.__v3.vis(t)) continue;
-            const n = lines(t);
-            const txt = textOf(t);
-            // Squeezed: a word or two a line (under 18 characters a line), or four lines or more.
-            // A long description that runs two or three full lines beside a button is fine.
-            if (n < 2 || txt.length > 120 || (txt.length / n >= 18 && n < 4)) continue;
-            const r = t.getBoundingClientRect();
-            const besideControl = rows.some(
-              (k) =>
-                Math.min(k.bottom, r.bottom) - Math.max(k.top, r.top) > 4 &&
-                (k.right <= r.left + 1 || k.left >= r.right - 1),
-            );
-            if (besideControl)
-              out.push(`text squeezed onto ${n} lines beside a control: ${window.__v3.label(t)}`);
-          }
-        }
-        return [...new Set(out)];
-      });
-      for (const f of found) if (!seen.has(f)) seen.set(f, w);
+  /* Its own page: the shared one may hold a panel an earlier check opened at desktop width (the
+     feedback check clicks expanding buttons), and shrinking that open panel to 320px is a state no
+     phone reaches (a header date picker read as poking past the edge, 2026-12-21). */
+  async run({ fresh }) {
+    const s = await fresh({ viewport: { width: 1440, height: 900 }, navigate: true });
+    try {
+      return await barsAtEveryWidth(s.page);
+    } finally {
+      await s.close();
     }
-    await page.setViewportSize({ width: 1440, height: 900 });
-    const fails = [...seen].map(([f, w]) => fail(f, `at ${w}px, ${f}`));
-    return { fails, note: `bars checked at ${BAR_WIDTHS.length} widths, 1920 to 320` };
   },
 };
+
+async function barsAtEveryWidth(page) {
+  const seen = new Map();
+  for (const w of BAR_WIDTHS) {
+    await page.setViewportSize({ width: w, height: 900 });
+    await page.waitForTimeout(120);
+    const found = await page.evaluate(() => {
+      const CONTROL =
+        'button,[role=button],input[type=submit],input[type=button],select,summary,a[class*="btn" i],a[class*="button" i]';
+      const isRow = (el) => {
+        const cs = getComputedStyle(el);
+        return (
+          (/flex/.test(cs.display) && !/column/.test(cs.flexDirection)) || /grid/.test(cs.display)
+        );
+      };
+      const lines = (el) => {
+        const tops = new Set();
+        for (const n of el.childNodes) {
+          if (n.nodeType !== 3 || !n.nodeValue.trim()) continue;
+          const r = document.createRange();
+          r.selectNodeContents(n);
+          for (const b of r.getClientRects()) if (b.width > 0.5) tops.add(Math.round(b.top));
+        }
+        return tops.size;
+      };
+      const textOf = (el) => (el.textContent || "").replace(/\s+/g, " ").trim();
+      const controls = [...document.querySelectorAll(CONTROL)].filter(
+        (c) => window.__v3.vis(c) && !c.closest("[aria-hidden=true],dialog:not([open])"),
+      );
+      // Each control's bar: the outermost flex or grid row within four levels above it.
+      const bars = new Map();
+      for (const c of controls) {
+        let bar = null;
+        let e = c.parentElement;
+        for (let i = 0; i < 4 && e && e !== document.body; i++, e = e.parentElement) {
+          if (isRow(e)) bar = e;
+        }
+        if (!bar) continue;
+        if (!bars.has(bar)) bars.set(bar, []);
+        bars.get(bar).push(c);
+      }
+      const out = [];
+      const W = window.innerWidth;
+      for (const [bar, cs] of bars) {
+        if (cs.length < 2) continue;
+        for (const c of cs) {
+          const b = c.getBoundingClientRect();
+          // A strip that scrolls sideways on purpose may hold controls past the edge.
+          let scroller = false;
+          for (let a = c.parentElement; a && a !== document.body; a = a.parentElement) {
+            if (/auto|scroll/.test(getComputedStyle(a).overflowX)) {
+              scroller = true;
+              break;
+            }
+          }
+          if (!scroller && (b.right > W + 1 || b.left < -1))
+            out.push(`past the window edge: ${window.__v3.label(c)}`);
+          // A label is the control's own text, or the text of one inline wrapper inside it.
+          const own = [c, ...c.querySelectorAll("span,strong,em,b")].find((x) => lines(x) > 0);
+          if (own && lines(own) > 1 && textOf(c).length <= 40)
+            out.push(`label breaks onto ${lines(own)} lines: ${window.__v3.label(c)}`);
+        }
+        const rows = cs.map((c) => c.getBoundingClientRect());
+        for (const t of bar.querySelectorAll("p,span,small,output,time,label,div,strong")) {
+          if (t.closest(CONTROL) || t.matches(CONTROL) || !window.__v3.vis(t)) continue;
+          const n = lines(t);
+          const txt = textOf(t);
+          // Squeezed: a word or two a line (under 18 characters a line), or four lines or more.
+          // A long description that runs two or three full lines beside a button is fine.
+          if (n < 2 || txt.length > 120 || (txt.length / n >= 18 && n < 4)) continue;
+          const r = t.getBoundingClientRect();
+          const besideControl = rows.some(
+            (k) =>
+              Math.min(k.bottom, r.bottom) - Math.max(k.top, r.top) > 4 &&
+              (k.right <= r.left + 1 || k.left >= r.right - 1),
+          );
+          if (besideControl)
+            out.push(`text squeezed onto ${n} lines beside a control: ${window.__v3.label(t)}`);
+        }
+      }
+      return [...new Set(out)];
+    });
+    for (const f of found) if (!seen.has(f)) seen.set(f, w);
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const fails = [...seen].map(([f, w]) => fail(f, `at ${w}px, ${f}`));
+  return { fails, note: `bars checked at ${BAR_WIDTHS.length} widths, 1920 to 320` };
+}
 
 export const VISUAL = [
   C06,
