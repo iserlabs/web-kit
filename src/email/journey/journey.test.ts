@@ -133,3 +133,19 @@ describe("guest journey emails", () => {
     ).toBe("Your code is waiting on your check-in form");
   });
 });
+
+describe("a registration the site cannot see", () => {
+  it("claims neither done nor not done before arrival", () => {
+    const stay = {
+      ...F.columbus52406,
+      registration: { ...F.columbus52406.registration, done: null },
+    };
+    const e = renderGuestEmail("before", F.columbus, stay);
+    expect(e.text).toContain(
+      "Guest registration. Your codes arrive Tuesday at 12:00 PM, once it's done.",
+    );
+    expect(e.text).not.toMatch(/registration (not )?done\./i);
+    expect(e.html).toContain("Open my guest registration");
+    expect(e.html).toContain(stay.registration.url);
+  });
+});

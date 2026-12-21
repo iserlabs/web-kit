@@ -215,24 +215,34 @@ export function compose(kind, brand, stay) {
       lead: `Check-in from ${c.time(stay.checkIn)} on ${inDay}, ${c.monthDay(stay.checkIn)}, at ${where}. Here is the way in.`,
       arrivalHeading: "The way in",
       arrival: stay.arrival,
-      regStatus: done
-        ? {
-            tone: "positive",
-            label: `${cap(reg.name)} done`,
-            text: `Your ${codeWord} arrive ${inDay} at ${c.time(codesAt)}.`,
-          }
-        : {
-            tone: "warn",
-            label: `${cap(reg.name)} not done`,
-            text: `Your ${codeWord} can't go out until it is.`,
-          },
-      tracker: tracker(c, stay, done, codesAt),
+      // done === null: the site cannot tell whether the guest finished it, so say neither.
+      regStatus:
+        done === null
+          ? {
+              tone: "neutral",
+              label: cap(reg.name),
+              text: `Your ${codeWord} arrive ${inDay} at ${c.time(codesAt)}, once it's done.`,
+            }
+          : done
+            ? {
+                tone: "positive",
+                label: `${cap(reg.name)} done`,
+                text: `Your ${codeWord} arrive ${inDay} at ${c.time(codesAt)}.`,
+              }
+            : {
+                tone: "warn",
+                label: `${cap(reg.name)} not done`,
+                text: `Your ${codeWord} can't go out until it is.`,
+              },
+      tracker: tracker(c, stay, done === true, codesAt),
       notes: [
         hold &&
           `On ${c.weekday(hold.at)} at ${c.time(hold.at)}, a ${hold.amount} refundable hold goes on your card.`,
       ].filter(Boolean),
       aside: stay.perk,
-      action: done ? guide : { label: regAction, href: reg.url },
+      action: done
+        ? guide
+        : { label: done === null ? `Open my ${reg.name}` : regAction, href: reg.url },
       // With the form still open the button is the form, so the guide rides as a link under it.
       guideLink: done ? null : guide,
     };
