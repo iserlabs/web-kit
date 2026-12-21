@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import { classifyChargeError } from "./errors";
 import { finishBankCheck } from "./verify-payment";
 
-const RES = "6a92dc3a424ad23263109999";
-const PAY = "6a92dc3a424ad23263108888";
+const RES = "6a0000000000000000d09999";
+const PAY = "6a0000000000000000d08888";
 
 function fakeFetch(status: number, body: unknown) {
   const fetch = vi.fn(

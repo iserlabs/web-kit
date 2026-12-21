@@ -2,9 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { classifyChargeError, GuestyApiError, GuestyNotSentError } from "./errors";
 import { buildInstantChargeBody, chargeAndReserve } from "./reservation";
 
-const QUOTE = "6a92dc399177537dcc74c001";
-const METHOD = "6a92dc3a424ad23263107777";
-const RES = "6a92dc3a424ad23263109999";
+const QUOTE = "6a0000000000000000c0c001";
+const METHOD = "6a0000000000000000d07777";
+const RES = "6a0000000000000000d09999";
 const GUEST = { firstName: "Ana", lastName: "Lee", email: "ana@example.com" };
 const INPUT = { quoteId: QUOTE, ratePlanId: "rp1", paymentMethodId: METHOD, guest: GUEST };
 

@@ -32,7 +32,7 @@ describe("the payload Guesty's submit() actually accepts", () => {
    */
   const ok = {
     listingId: "6a0000000000000000000001",
-    quoteId: "6a92d5229177537dcc747e8c",
+    quoteId: "aaaaaaaaaaaaaaaaaaaaaaaa",
     amount: 442.4,
     currency: "USD",
     guest: {
@@ -131,8 +131,8 @@ describe("hosted tokenization", () => {
   });
 
   it("accepts the payment method id the SDK resolves with", () => {
-    expect(readPaymentMethodId({ _id: "6a6b2f2efd434c71c9762748" })).toBe(
-      "6a6b2f2efd434c71c9762748",
+    expect(readPaymentMethodId({ _id: "bbbbbbbbbbbbbbbbbbbbbbbb" })).toBe(
+      "bbbbbbbbbbbbbbbbbbbbbbbb",
     );
   });
 
@@ -140,18 +140,18 @@ describe("hosted tokenization", () => {
     // Their loader resolves with the raw tokenize body and no success body has
     // ever been seen here, because no card has ever completed. A key we do not
     // read tells a guest their card failed after Guesty accepted it.
-    expect(readPaymentMethodId({ id: "6a6b2f2efd434c71c9762748" })).toBe(
-      "6a6b2f2efd434c71c9762748",
+    expect(readPaymentMethodId({ id: "bbbbbbbbbbbbbbbbbbbbbbbb" })).toBe(
+      "bbbbbbbbbbbbbbbbbbbbbbbb",
     );
-    expect(readPaymentMethodId({ paymentMethodId: "6a6b2f2efd434c71c9762748" })).toBe(
-      "6a6b2f2efd434c71c9762748",
+    expect(readPaymentMethodId({ paymentMethodId: "bbbbbbbbbbbbbbbbbbbbbbbb" })).toBe(
+      "bbbbbbbbbbbbbbbbbbbbbbbb",
     );
-    expect(readPaymentMethodId("6a6b2f2efd434c71c9762748")).toBe("6a6b2f2efd434c71c9762748");
+    expect(readPaymentMethodId("bbbbbbbbbbbbbbbbbbbbbbbb")).toBe("bbbbbbbbbbbbbbbbbbbbbbbb");
   });
 
   it("accepts the UUID shape their payment service also issues", () => {
-    expect(readPaymentMethodId({ _id: "9bee8a3f-421d-4aab-8cff-983ac94557de" })).toBe(
-      "9bee8a3f-421d-4aab-8cff-983ac94557de",
+    expect(readPaymentMethodId({ _id: "00000000-0000-4000-8000-000000000001" })).toBe(
+      "00000000-0000-4000-8000-000000000001",
     );
   });
 
@@ -160,7 +160,7 @@ describe("hosted tokenization", () => {
     // handing it to the instant-reservation endpoint, which validates nothing,
     // would confirm a room with no payment behind it (GY-EXAMPLE01).
     expect(
-      readPaymentMethodId({ PaymentToken: "9bee8a3f-421d-4aab-8cff-983ac94557de" }),
+      readPaymentMethodId({ PaymentToken: "00000000-0000-4000-8000-000000000001" }),
     ).toBeNull();
   });
 
@@ -169,9 +169,9 @@ describe("hosted tokenization", () => {
       {},
       { _id: "" },
       { _id: "not-a-token" },
-      { _id: "6a6b2f2efd434c71c976274" },
+      { _id: "bbbbbbbbbbbbbbbbbbbbbbb" },
       { _id: 12345 },
-      { _id: "9bee8a3f-421d-4aab-8cff-983ac94557d" },
+      { _id: "00000000-0000-4000-8000-00000000001" },
       null,
       "string",
       "not-a-real-token",
@@ -304,14 +304,14 @@ describe("what Guesty's submit() rejects with becomes an error an error tracker 
 
 describe("ids that go into a Guesty path or a charge", () => {
   it("accepts a 24-hex Guesty id and refuses anything that could rewrite a path", () => {
-    expect(isGuestyId("6a92dc399177537dcc74c001")).toBe(true);
-    for (const bad of ["../../v1/anything", "6a92dc399177537dcc74c00", "", null, 12]) {
+    expect(isGuestyId("6a0000000000000000c0c001")).toBe(true);
+    for (const bad of ["../../v1/anything", "6a0000000000000000c0c00", "", null, 12]) {
       expect(isGuestyId(bad), String(bad)).toBe(false);
     }
   });
 
   it("recognizes only the shapes GuestyPay issues as a payment method id", () => {
-    expect(isPlausibleCardToken("6a92dc3a424ad23263107777")).toBe(true);
+    expect(isPlausibleCardToken("6a0000000000000000d07777")).toBe(true);
     expect(isPlausibleCardToken("0b8d6c1e-2f3a-4b5c-8d9e-0a1b2c3d4e5f")).toBe(true);
     expect(isPlausibleCardToken("not-a-real-token")).toBe(false);
     expect(isPlausibleCardToken(undefined)).toBe(false);
