@@ -1,6 +1,6 @@
 {
   "name": "@iserlabs/web-kit",
-  "version": "0.20.3",
+  "version": "0.21.0",
   "private": false,
   "type": "module",
   "license": "MIT",
@@ -68,6 +68,10 @@
     "./email/preview": {
       "types": "./src/email/preview.d.mts",
       "default": "./src/email/preview.mjs"
+    },
+    "./email/journey": {
+      "types": "./src/email/journey/index.d.mts",
+      "default": "./src/email/journey/index.mjs"
     },
     "./motion": "./src/motion/index.ts",
     "./motion/tokens": "./src/motion/tokens.ts",

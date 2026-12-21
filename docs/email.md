@@ -70,3 +70,32 @@ paragraph are written `[label](https://url)`. The sign-off is the brand's `perso
 
 Do not edit `src/email/specimen.mjs` or `specimen.d.mts`: change the sign-kit's `signer-email-core.ts`
 and run `pnpm emails:vendor-webkit <this repo>` there.
+
+## Guest journey: the five emails after a direct booking
+
+`@iserlabs/web-kit/email/journey` renders the guest emails every direct-booking site sends, in the
+Folio look Jake approved on 2026-12-21 (Columbus, Roam North Stays, Owner Hosted Homes).
+
+| Kind | Sends |
+|---|---|
+| `booked` | Minutes after the card is charged |
+| `before` | 3 days before check-in, 10:00 AM (skipped inside 3 days) |
+| `nudge` | Check-in day, 8:00 AM, only if the form is not done |
+| `codes` | Check-in day, 12:00 PM, once the form and payment are in |
+| `after` | Checkout day, 2:00 PM |
+
+```js
+import { renderGuestEmail, KINDS, WHEN } from "@iserlabs/web-kit/email/journey";
+const email = renderGuestEmail("booked", brand, stay); // { subject, preheader, html, text, when }
+```
+
+- A **brand pack** is the only thing that changes between businesses: logo or mark-plus-name lockup,
+  the site's own typefaces and colors, phone, site, an optional hold and cancellation window. Each
+  site keeps its own pack; `src/email/journey/fixtures.mjs` has the four current ones as examples.
+- A **stay** is one reservation: guest, dates with offsets, the home's way in, the registration or
+  check-in form link, codes, Wi-Fi, checkout steps. `hostedBy` adds the "hosted by" line (Owner
+  Hosted Homes); `timeZone` sets a home's own clock; `keyLink` puts a KeyCafe link before the codes.
+- Door codes appear only in `codes`. Sending stays with the site, each kind behind its own switch
+  (`mailSwitch`, `deliver`), all off until Jake turns them on.
+- `journey.test.ts` locks every approved render by hash. A change to what guests see fails it: show
+  Jake the before and after, then update the hash.

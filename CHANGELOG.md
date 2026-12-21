@@ -1,9 +1,12 @@
 # Changelog
 
 ## Unreleased
+- landstar donor-parity (replacing its general scripts with the kit): still pending.
+
+## 0.21.0
+- **email/journey, new export** (`@iserlabs/web-kit/email/journey`): the five guest emails a direct booking sends (booked and paid, before you arrive, registration nudge, door codes, after your stay) in the Folio look Jake approved on 2026-12-21. `renderGuestEmail(kind, brand, stay)` returns the subject, preheader, HTML and plain text; a site passes its brand pack and one reservation. Optional fields cover a host line, the home's own time zone, a KeyCafe link, codes another system sends, extra links and a guide link. See `docs/email.md`, "Guest journey".
 - **`web-kit audit --tier <name>` refuses a tier that does not exist.** It used to run the required set and print `audit (<name>): OK`, so a call for a "browser" tier read as a passing browser check when none had run. It now exits 2 and names the real tiers: v3, required and extended.
 - **v3 audits pages behind a sign-in.** `GATE_COOKIE="name=value"` sets that one cookie on the audited origin before the checks run; it is never printed, and unset or malformed sets nothing.
-- landstar donor-parity (replacing its general scripts with the kit): still pending.
 
 ## 0.20.3
 - **`baseSentryOptions` keeps private data out on Sentry 11.** Sentry 11 ignores `sendDefaultPii: false` and collects user IPs, cookies, request bodies and more by default. The options now also set `dataCollection`, which turns those off (also exported as `privateDataCollection()`). Query strings are off too, on Sentry 10.57 and later as well. A site that sets its own `dataCollection` after the spread keeps its own.
