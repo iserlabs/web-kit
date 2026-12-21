@@ -84,7 +84,8 @@ export interface GuestStay {
   /** card: "Visa ending 4242" when the record holds it. */
   paid: { amount: string; card?: string };
   receipt: [string, string][];
-  registration: { url: string; name: string; asks: string[]; done: boolean };
+  /** done: true, false, or null when the site cannot tell (the email then claims neither). */
+  registration: { url: string; name: string; asks: string[]; done: boolean | null };
   arrival: GuestStep[];
   /** A link that must come before the codes (the guest's own KeyCafe booking). */
   keyLink?: { label: string; href: string };
