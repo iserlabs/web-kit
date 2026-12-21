@@ -55,7 +55,8 @@ function base(brand, stay) {
   const reg = stay.registration;
   const regAction =
     reg.name === "check-in form" ? "Finish my check-in form" : "Complete my registration";
-  const codeWord = stay.codes.length === 1 ? "code" : "codes";
+  // A stay whose codes another system sends (codes: []) names how many with codeWord.
+  const codeWord = stay.codeWord ?? (stay.codes.length === 1 ? "code" : "codes");
   return { c, nights, codesAt, hold, cancel, reg, regAction, codeWord };
 }
 

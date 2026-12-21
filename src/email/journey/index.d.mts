@@ -89,6 +89,8 @@ export interface GuestStay {
   /** A link that must come before the codes (the guest's own KeyCafe booking). */
   keyLink?: { label: string; href: string };
   codes: { label: string; code: string }[];
+  /** "code" or "codes", when the codes come from another system and `codes` is empty. */
+  codeWord?: "code" | "codes";
   codesNote?: string;
   /** "HH:MM" on check-in day when the codes go out; default "12:00". */
   codesHour?: string;
