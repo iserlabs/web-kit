@@ -3,6 +3,9 @@
 ## Unreleased
 - landstar donor-parity (replacing its general scripts with the kit): still pending.
 
+## 0.21.1
+- **email/journey: a registration the site cannot see.** `registration.done` may be `null` when the site cannot read whether the guest finished it (Columbus, Roam North). The before-you-arrive email then says the codes arrive once it is done and the button opens the registration, instead of saying it is not done. Renders for `true` and `false` are unchanged.
+
 ## 0.21.0
 - **email/journey, new export** (`@iserlabs/web-kit/email/journey`): the five guest emails a direct booking sends (booked and paid, before you arrive, registration nudge, door codes, after your stay) in the Folio look Jake approved on 2026-12-21. `renderGuestEmail(kind, brand, stay)` returns the subject, preheader, HTML and plain text; a site passes its brand pack and one reservation. Optional fields cover a host line, the home's own time zone, a KeyCafe link, codes another system sends, extra links and a guide link. See `docs/email.md`, "Guest journey".
 - **`web-kit audit --tier <name>` refuses a tier that does not exist.** It used to run the required set and print `audit (<name>): OK`, so a call for a "browser" tier read as a passing browser check when none had run. It now exits 2 and names the real tiers: v3, required and extended.
