@@ -49,7 +49,8 @@ export interface GuestBrand {
 }
 
 export interface GuestStep {
-  title: string;
+  /** Optional: a step can be one sentence. */
+  title?: string;
   text: string;
 }
 
@@ -63,7 +64,7 @@ export interface GuestStay {
   property: {
     name: string;
     street: string;
-    cityLine: string;
+    cityLine?: string;
     town?: string;
     mapQuery: string;
     guideUrl: string;
@@ -80,7 +81,8 @@ export interface GuestStay {
   checkInNote: string;
   wayInShort: string;
   confirmation: string;
-  paid: { amount: string; card: string };
+  /** card: "Visa ending 4242" when the record holds it. */
+  paid: { amount: string; card?: string };
   receipt: [string, string][];
   registration: { url: string; name: string; asks: string[]; done: boolean };
   arrival: GuestStep[];
@@ -88,6 +90,8 @@ export interface GuestStay {
   keyLink?: { label: string; href: string };
   codes: { label: string; code: string }[];
   codesNote?: string;
+  /** "HH:MM" on check-in day when the codes go out; default "12:00". */
+  codesHour?: string;
   /** "{phone}" is replaced with the brand's phone link. */
   codeTrouble: string;
   wifi: { network: string; password: string } | null;
@@ -95,7 +99,7 @@ export interface GuestStay {
   rules: string | null;
   perk: string | null;
   parkingShort: string;
-  calendarUrl: string;
+  calendarUrl?: string | null;
   ratingUrl: (n: number) => string;
 }
 

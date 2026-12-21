@@ -107,4 +107,28 @@ describe("guest journey emails", () => {
       "Your codes are waiting on your guest registration",
     );
   });
+
+  it("works from a sparser record: no card, no calendar, untitled steps, a later code time", () => {
+    const stay = {
+      ...F.ohhChezCeci,
+      paid: { amount: "$1,186.40" },
+      calendarUrl: null,
+      property: { ...F.ohhChezCeci.property, cityLine: undefined },
+      arrival: [{ text: "Keypad on the front door." }],
+      codesHour: "16:00",
+    };
+    const booked = renderGuestEmail("booked", F.ohh, stay);
+    expect(booked.text).toContain("Paid on December 21.");
+    expect(booked.text).not.toContain("Add to calendar");
+    expect(booked.text).not.toContain("undefined");
+    expect(booked.text).toContain("Fri, Jan 15, 4:00 PM: Your front door code arrives");
+    const before = renderGuestEmail("before", F.ohh, stay);
+    expect(before.text).toContain("1) Keypad on the front door.");
+    expect(
+      renderGuestEmail("nudge", F.ohh, {
+        ...stay,
+        registration: { ...stay.registration, done: false },
+      }).subject,
+    ).toBe("Your code is waiting on your check-in form");
+  });
 });

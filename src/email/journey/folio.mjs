@@ -174,7 +174,7 @@ function arrival(T, heading, steps) {
   const rows = steps
     .map(
       (s, i) =>
-        `<tr><td valign="top" style="width:44px;padding:0 0 18px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" valign="middle" style="width:28px;height:28px;border:1px solid ${T.hair};border-radius:14px;font-family:${T.head};font-size:15px;line-height:15px;color:${T.accent};">${i + 1}</td></tr></table></td><td valign="top" style="padding:2px 0 18px;"><p style="margin:0 0 4px;font-family:${T.head};font-size:19px;line-height:25px;font-weight:500;color:${T.deep};">${esc(s.title)}</p>${para(T, s.text, { s: 16, m: "0" })}</td></tr>`,
+        `<tr><td valign="top" style="width:44px;padding:0 0 18px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" valign="middle" style="width:28px;height:28px;border:1px solid ${T.hair};border-radius:14px;font-family:${T.head};font-size:15px;line-height:15px;color:${T.accent};">${i + 1}</td></tr></table></td><td valign="top" style="padding:2px 0 18px;">${s.title ? `<p style="margin:0 0 4px;font-family:${T.head};font-size:19px;line-height:25px;font-weight:500;color:${T.deep};">${esc(s.title)}</p>` : ""}${para(T, s.text, { s: 16, m: "0" })}</td></tr>`,
     )
     .join("");
   return row(
@@ -374,7 +374,7 @@ function textPart(m) {
     steps(m.links, (l) => `${l.label}: ${l.href}`);
   } else if (m.kind === "before") {
     add(m.lead, "", m.arrivalHeading);
-    steps(m.arrival, (s, i) => `${i + 1}) ${s.title}. ${s.text}`);
+    steps(m.arrival, (s, i) => `${i + 1}) ${s.title ? `${s.title}. ` : ""}${s.text}`);
     add(
       "",
       `${m.regStatus.label}. ${m.regStatus.text}`,
@@ -392,7 +392,7 @@ function textPart(m) {
     if (m.keyLink) add(`${m.keyLink.label}: ${m.keyLink.href}`);
     steps(m.codes, (c) => `${c.label}: ${c.code}`);
     add(m.codesNote, "", m.arrivalHeading);
-    steps(m.arrival, (s, i) => `${i + 1}) ${s.title}. ${s.text}`);
+    steps(m.arrival, (s, i) => `${i + 1}) ${s.title ? `${s.title}. ` : ""}${s.text}`);
     if (m.wifi) add("", `Wi-Fi network: ${m.wifi.network}`, `Wi-Fi password: ${m.wifi.password}`);
     add(
       "",

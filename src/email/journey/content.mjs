@@ -36,7 +36,8 @@ function base(brand, stay) {
     (new Date(stay.checkOut).getTime() - new Date(stay.checkIn).getTime() + 6 * H) / (24 * H),
   );
   const codesDay = stay.checkIn.slice(0, 10);
-  const codesAt = `${codesDay}T12:00:00${stay.checkIn.slice(19)}`;
+  // When the codes go out on check-in day: the site's real automation, 12:00 PM unless set.
+  const codesAt = `${codesDay}T${stay.codesHour ?? "12:00"}:00${stay.checkIn.slice(19)}`;
   const hold = brand.hold
     ? {
         amount: brand.hold.amount,
@@ -92,7 +93,7 @@ export function compose(kind, brand, stay) {
   const guide = { label: `Open ${stay.property.guideLabel}`, href: stay.property.guideUrl };
   const where = mapLink(
     stay.property.mapQuery,
-    `${stay.property.street}, ${stay.property.cityLine}`,
+    [stay.property.street, stay.property.cityLine].filter(Boolean).join(", "),
   );
   const regAsks = stay.registration.asks;
   const out = {
@@ -146,7 +147,9 @@ export function compose(kind, brand, stay) {
       where,
       paid: {
         label: "Paid in full",
-        line: `${stay.paid.amount} on ${stay.paid.card}, ${c.monthDay(stay.bookedAt)}.`,
+        line: stay.paid.card
+          ? `${stay.paid.amount} on ${stay.paid.card}, ${c.monthDay(stay.bookedAt)}.`
+          : `${stay.paid.amount}, ${c.monthDay(stay.bookedAt)}.`,
       },
       action: {
         heading: `One step left: your ${reg.name}`,
@@ -167,8 +170,8 @@ export function compose(kind, brand, stay) {
             ]
           : []),
         {
-          when: `${c.wd(codesAt)}, ${c.monDay(codesAt)}, 12:00 PM`,
-          short: [`${c.wd(codesAt)}, ${c.monDay(codesAt)}`, "12:00 PM"],
+          when: `${c.wd(codesAt)}, ${c.monDay(codesAt)}, ${c.time(codesAt)}`,
+          short: [`${c.wd(codesAt)}, ${c.monDay(codesAt)}`, c.time(codesAt)],
           text: stay.codesWhat,
         },
         {
@@ -188,12 +191,14 @@ export function compose(kind, brand, stay) {
         heading: "Receipt",
         rows: stay.receipt,
         total: ["Total paid", stay.paid.amount],
-        note: `Charged to ${stay.paid.card} on ${c.monthDay(stay.bookedAt)}.`,
+        note: stay.paid.card
+          ? `Charged to ${stay.paid.card} on ${c.monthDay(stay.bookedAt)}.`
+          : `Paid on ${c.monthDay(stay.bookedAt)}.`,
       },
       links: [
         { label: `Read ${stay.property.guideLabel}`, href: stay.property.guideUrl },
-        { label: "Add to calendar", href: stay.calendarUrl },
-      ],
+        stay.calendarUrl && { label: "Add to calendar", href: stay.calendarUrl },
+      ].filter(Boolean),
     };
   }
 
@@ -202,7 +207,7 @@ export function compose(kind, brand, stay) {
     return {
       ...out,
       subject: `${inDay} at ${place}: how to get in`,
-      preheader: `${stay.wayInShort} Your ${codeWord} arrive ${inDay} at 12:00 PM.`,
+      preheader: `${stay.wayInShort} Your ${codeWord} arrive ${inDay} at ${c.time(codesAt)}.`,
       status: { label: "In 3 days", tone: "neutral" },
       headline: `See you ${inDay}, ${first}.`,
       lead: `Check-in from ${c.time(stay.checkIn)} on ${inDay}, ${c.monthDay(stay.checkIn)}. Here is the way in.`,
@@ -212,7 +217,7 @@ export function compose(kind, brand, stay) {
         ? {
             tone: "positive",
             label: `${cap(reg.name)} done`,
-            text: `Your ${codeWord} arrive ${inDay} at 12:00 PM.`,
+            text: `Your ${codeWord} arrive ${inDay} at ${c.time(codesAt)}.`,
           }
         : {
             tone: "warn",
@@ -233,21 +238,21 @@ export function compose(kind, brand, stay) {
     return {
       ...out,
       subject: `Your ${codeWord} are waiting on your ${reg.name}`.replace("code are", "code is"),
-      preheader: `Finish it and your ${codeWord} go out at 12:00 PM today.`.replace(
+      preheader: `Finish it and your ${codeWord} go out at ${c.time(codesAt)} today.`.replace(
         "code go",
         "code goes",
       ),
       status: { label: `${cap(reg.name)} not done`, tone: "warn" },
       headline:
-        `${first}, your ${codeWord} go out at 12:00 PM today, once your ${reg.name} is done.`.replace(
+        `${first}, your ${codeWord} go out at ${c.time(codesAt)} today, once your ${reg.name} is done.`.replace(
           "code go",
           "code goes",
         ),
       deadline: {
         label: `${cap(codeWord)} go out`.replace("Code go", "Code goes"),
-        time: "12:00 PM",
+        time: c.time(codesAt),
         day: `today, ${inDay}, ${c.monthDay(stay.checkIn)}`,
-        sub: "If you finish after 12:00 PM, they go out the minute you submit it.",
+        sub: `If you finish after ${c.time(codesAt)}, they go out the minute you submit it.`,
       },
       tracker: tracker(c, stay, false, codesAt),
       asksHeading: "It asks for",
