@@ -32,6 +32,8 @@
     "./questionnaire": "./src/questionnaire/index.ts",
     "./questionnaire/autosave": "./src/questionnaire/use-autosave.ts",
     "./inquiry": "./src/inquiry/index.ts",
+    "./guesty-booking": "./src/guesty-booking/index.ts",
+    "./guesty-booking/react": "./src/guesty-booking/react.tsx",
     "./owner-portal": "./src/owner-portal/index.ts",
     "./env": "./src/env/index.ts",
     "./utils": "./src/utils/index.ts",

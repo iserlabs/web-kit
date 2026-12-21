@@ -52,6 +52,12 @@ The full export list is `exports` in `package.json`. Notes:
   `.ts` with no brand names; the visible UI is scaffolded into each site by
   `web-kit inquiry init` and art-directed there. See `docs/inquiry.md`.
 
+- `guesty-booking` is "charge the card at booking" for Guesty sites (`chargeAndReserve`, `finishBankCheck`,
+  `interpretCharge`, `interpretVerify`, `classifyChargeError`, `claimPaymentLock`, `buildTokenizationSubmit`).
+  Framework-free `.ts` (no Next.js, no `process.env`; the site passes base URL, token getter and fetch), so it
+  runs in a Cloudflare function. `guesty-booking/react` is the card iframe and 3DS helper. See
+  `src/guesty-booking/README.md`.
+
 - `questionnaire` (plus `questionnaire/autosave`, React) is the private multi-section form engine
   (`defineQuestionnaire`, `progress`, `cleanChanges`, `buildDigest`, `createRedisStore`,
   `createQuestionnaireServer`, `useQuestionnaireAutosave`): signed link, autosave, check answers,
