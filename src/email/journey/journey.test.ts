@@ -13,25 +13,26 @@ const SETS = [
 
 // Every approved render, locked. Jake approved the Folio look and these words on 2026-12-21 for
 // Columbus, Roam North Stays and Owner Hosted Homes. A change here is a change to what guests see:
-// show him the before and after, then update the hash.
+// show him the before and after, then update the hash. 2026-12-21: "before" gained the street
+// address and the guide link under the form button (gaps found on the before/after board).
 const APPROVED: Record<string, string> = {
   "columbus.booked": "df5350f112a29a48",
-  "columbus.before": "38f350ad6ae54bac",
+  "columbus.before": "8b08112547e78d8d",
   "columbus.nudge": "54492df96ff067b1",
   "columbus.codes": "9d44acfc9a7112dc",
   "columbus.after": "9b062f7d129ac871",
   "roamNorth.booked": "49be398bfc5eecfb",
-  "roamNorth.before": "5eed65220d09ef91",
+  "roamNorth.before": "acad03567a591b3f",
   "roamNorth.nudge": "64cf1c951c3ba5ea",
   "roamNorth.codes": "4fa92ed1e9d260cf",
   "roamNorth.after": "a41b70960eaedc1e",
   "ohh.booked": "dd1420e95042ac00",
-  "ohh.before": "010c8e52a61f0cf1",
+  "ohh.before": "31b1ff30a11c30d0",
   "ohh.nudge": "51386fc1e1496352",
   "ohh.codes": "3917dd826ed4b266",
   "ohh.after": "86ff9ed6162e3391",
   "palisade.booked": "2544c144bf7cddd7",
-  "palisade.before": "26dafd5e5db396ac",
+  "palisade.before": "4670689fc7e331a2",
   "palisade.nudge": "3c127f36bcddbe9d",
   "palisade.codes": "5bb1ee558c69d6c6",
   "palisade.after": "61dd50428074d09e",

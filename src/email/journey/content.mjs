@@ -212,7 +212,7 @@ export function compose(kind, brand, stay) {
       preheader: `${stay.wayInShort} Your ${codeWord} arrive ${inDay} at ${c.time(codesAt)}.`,
       status: { label: "In 3 days", tone: "neutral" },
       headline: `See you ${inDay}, ${first}.`,
-      lead: `Check-in from ${c.time(stay.checkIn)} on ${inDay}, ${c.monthDay(stay.checkIn)}. Here is the way in.`,
+      lead: `Check-in from ${c.time(stay.checkIn)} on ${inDay}, ${c.monthDay(stay.checkIn)}, at ${where}. Here is the way in.`,
       arrivalHeading: "The way in",
       arrival: stay.arrival,
       regStatus: done
@@ -233,6 +233,8 @@ export function compose(kind, brand, stay) {
       ].filter(Boolean),
       aside: stay.perk,
       action: done ? guide : { label: regAction, href: reg.url },
+      // With the form still open the button is the form, so the guide rides as a link under it.
+      guideLink: done ? null : guide,
     };
   }
 

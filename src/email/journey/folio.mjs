@@ -274,6 +274,7 @@ function bodyRows(T, m) {
       gap(22),
       action(T, m),
     );
+    if (m.guideLink) r.push(gap(4), links(T, [m.guideLink]));
   } else if (k === "nudge") {
     r.push(
       deadline(T, m.deadline),
@@ -383,6 +384,7 @@ function textPart(m) {
       "",
       `${m.action.label}: ${m.action.href}`,
     );
+    if (m.guideLink) add(`${m.guideLink.label}: ${m.guideLink.href}`);
   } else if (m.kind === "nudge") {
     add(`${m.deadline.label}: ${m.deadline.time}, ${m.deadline.day}.`, m.deadline.sub, "");
     add(`${m.action.label}: ${m.action.href}`, "", `${m.asksHeading}:`);
