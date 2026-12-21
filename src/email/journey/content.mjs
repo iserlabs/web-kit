@@ -199,6 +199,7 @@ export function compose(kind, brand, stay) {
       links: [
         { label: `Read ${stay.property.guideLabel}`, href: stay.property.guideUrl },
         stay.calendarUrl && { label: "Add to calendar", href: stay.calendarUrl },
+        ...(stay.moreLinks ?? []),
       ].filter(Boolean),
     };
   }

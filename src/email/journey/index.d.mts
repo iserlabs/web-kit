@@ -102,6 +102,8 @@ export interface GuestStay {
   perk: string | null;
   parkingShort: string;
   calendarUrl?: string | null;
+  /** More links under the first email, after the guide and calendar (a trip page). */
+  moreLinks?: { label: string; href: string }[];
   ratingUrl: (n: number) => string;
 }
 
