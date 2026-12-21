@@ -69,6 +69,10 @@
       "types": "./src/email/preview.d.mts",
       "default": "./src/email/preview.mjs"
     },
+    "./email/journey": {
+      "types": "./src/email/journey/index.d.mts",
+      "default": "./src/email/journey/index.mjs"
+    },
     "./motion": "./src/motion/index.ts",
     "./motion/tokens": "./src/motion/tokens.ts",
     "./motion/css": "./src/motion/motion.css",
