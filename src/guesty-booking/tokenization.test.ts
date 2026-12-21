@@ -31,7 +31,7 @@ describe("the payload Guesty's submit() actually accepts", () => {
    * filled-in card on the live site.
    */
   const ok = {
-    listingId: "6a2c393f2308010013587886",
+    listingId: "6a0000000000000000000001",
     quoteId: "6a92d5229177537dcc747e8c",
     amount: 442.4,
     currency: "USD",
@@ -94,7 +94,7 @@ describe("the payload Guesty's submit() actually accepts", () => {
     const bad = [
       { ...ok, listingId: "" },
       { ...ok, listingId: "not-an-object-id" },
-      { ...ok, listingId: "6a2c393f230801001358788" },
+      { ...ok, listingId: "6a000000000000000000000" },
       { ...ok, quoteId: "" },
       { ...ok, quoteId: "nope" },
       { ...ok, guest: { firstName: "", lastName: "Lovelace" } },
@@ -158,7 +158,7 @@ describe("hosted tokenization", () => {
   it("never reads the processor's own PaymentToken, which is not a Guesty id", () => {
     // A declined body carries one. It names a card at the processor, and
     // handing it to the instant-reservation endpoint, which validates nothing,
-    // would confirm a room with no payment behind it (GY-qQR87d9T).
+    // would confirm a room with no payment behind it (GY-EXAMPLE01).
     expect(
       readPaymentMethodId({ PaymentToken: "9bee8a3f-421d-4aab-8cff-983ac94557de" }),
     ).toBeNull();
@@ -238,10 +238,10 @@ describe("tearing the frame down can never take the page with it", () => {
   });
 });
 
-describe("what Guesty's submit() rejects with becomes an error Sentry can read", () => {
+describe("what Guesty's submit() rejects with becomes an error an error tracker can read", () => {
   /**
-   * On 2026-09-23 a guest's card was refused on the live /book page and the
-   * report that reached Sentry (THE-COLUMBUS-HOTEL-2) was titled "Object
+   * In an earlier incident a guest's card was refused on a live booking page and the
+   * report that reached the error tracker was titled "Object
    * captured as exception with keys: code, message, response". Their SDK
    * rejects with a plain object, not an Error, so the two fields that said
    * what happened were thrown away and every future refusal would have been

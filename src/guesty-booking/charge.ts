@@ -14,7 +14,7 @@
  * Failure is checked FIRST, ahead of paidAt: `{ status: FAILED, paidAt }` is a
  * charge that did not settle. Anything unrecognized is never "paid". Guesty's
  * docs print no payment status list; the readers accept the likely spellings
- * and refuse everything else. Proven live on a production hotel booking site; the
+ * and refuse everything else. Proven live on a live client booking site; the
  * challenge here is GuestyPay's (Forter or Amaryllis), not Stripe's.
  */
 
@@ -152,9 +152,7 @@ export function interpretCharge(raw: unknown): ChargeOutcome {
       why: rsv.reservationId ? `reservation_${rsv.status || "no_code"}` : "no_reservation",
     };
   }
-  // No payment block. instant-charge confirms only after a successful charge,
-  // so a confirmed reservation with its code is accepted; anything less is
-  // unknown, never a guess.
+  // No payment block.
   // Guesty documents the payment section as always present, so an answer
   // without one is not proof of payment: unknown, and a person looks.
   return { ...base, why: "no_payment_block" };

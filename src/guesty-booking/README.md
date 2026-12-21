@@ -49,10 +49,10 @@ Two entries:
 - It never reads the environment. The site hands everything in.
 - It does not store bookings, send email or report errors. Those stay in the site.
 
-## The two proofs (Columbus Hotel, 2026-12-21)
+## The two proofs (live on a client site, 12/21/2026)
 
-1. A made-up card: Guesty answered 404, the site showed "Your card was not accepted. No booking was
-   made and no money was taken." (HTTP 402 to the browser), and no reservation existed.
+1. A made-up card: the site refused it with HTTP 402 and "Your card was not accepted. No booking was
+   made and no money was taken.", and no reservation existed.
 2. One real card was charged for a stay and then refunded: one `instant-charge` call, a confirmed
    reservation with its confirmation code, and the money read back from Guesty.
 

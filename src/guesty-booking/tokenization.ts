@@ -192,7 +192,7 @@ export function isPlausibleCardToken(token: unknown): token is string {
  * (a UUID from the processor), and it identifies a card at the processor, not a
  * payment method at Guesty. Guesty's instant-reservation endpoint does not
  * validate the token it is handed, so passing the wrong one would confirm a
- * room with no payment behind it, which is the GY-qQR87d9T incident the reserve
+ * room with no payment behind it, which is an earlier incident the reserve
  * route's guard exists to prevent.
  */
 const ID_KEYS = ["_id", "id", "paymentMethodId"] as const;
@@ -290,9 +290,9 @@ function summarizeResponse(raw: unknown): unknown {
 /**
  * Turn whatever `submit()` or `render()` rejected with into an Error.
  *
- * On 2026-09-23 a guest's card was refused on the live /book page. Their SDK
+ * In an earlier incident a guest's card was refused on a live booking page. Their SDK
  * rejected with a plain `{ code, message, response }` object rather than an
- * Error, and it was captured as-is, so the report that reached Sentry
+ * Error, and it was captured as-is, so the report that reached the error tracker
  * was titled "Object captured as exception with keys:
  * code, message, response": the SDK has nothing to title a non-Error by except
  * its key names, and the values are dropped. Every later refusal, whether a

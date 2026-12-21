@@ -39,7 +39,11 @@ async function tokenWithinBudget(getToken: () => Promise<string>): Promise<strin
     );
   });
   try {
-    return await Promise.race([getToken(), late]);
+    const token: unknown = await Promise.race([getToken(), late]);
+    if (typeof token !== "string" || token.length === 0) {
+      throw new GuestyNotSentError("Guesty token request returned no usable token");
+    }
+    return token;
   } catch (error) {
     if (error instanceof GuestyNotSentError) throw error;
     throw new GuestyNotSentError(
@@ -73,7 +77,6 @@ export async function guestyPost<T>(deps: GuestyDeps, path: string, init: PostIn
         "content-type": "application/json",
       },
       body: JSON.stringify(init.body),
-      cache: "no-store",
       signal: limit.signal,
     });
     if (!res.ok) {
