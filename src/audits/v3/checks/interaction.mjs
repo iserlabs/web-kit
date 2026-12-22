@@ -314,6 +314,14 @@ export const C27 = {
         if (!e || e === document.body || e === document.documentElement) return { body: true };
         e.__v3seen = true;
         if (e.tagName === "IFRAME") return { skip: true }; // focus moves inside the frame, which draws its own ring
+        /* A browser date or time field takes one Tab per part (month, day, year, then its picker
+           button) while the field itself stays focused, so the same field twice in a row is the walk
+           moving through it, not a loop (a housing request form's move-in date, 2026-12-21). */
+        const parts =
+          e.tagName === "INPUT" && /^(date|time|datetime-local|month|week)$/i.test(e.type || "");
+        const again = parts && window.__v3lastFocus === e;
+        window.__v3lastFocus = e;
+        if (again) return { skip: true };
         const sig = () => {
           const c = getComputedStyle(e);
           return [

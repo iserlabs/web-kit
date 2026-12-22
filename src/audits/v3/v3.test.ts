@@ -415,6 +415,23 @@ describe("C51 holds a bar of controls together at every width", () => {
   }, 180000);
 });
 
+describe("C51 starts from its own page", () => {
+  it("real-site regression: a panel an earlier check opened is not read at 320px", async () => {
+    /* The feedback check (C30) clicks expanding buttons on the shared page; a header date picker
+       it opened at desktop width then read as poking past the edge at 320px (2026-12-21). */
+    const url = server.add(
+      doc(
+        "<button aria-expanded=\"false\" onclick=\"this.setAttribute('aria-expanded','true');document.getElementById('p').hidden=false\">Dates</button>" +
+          '<div id="p" hidden style="position:absolute;left:300px;top:60px;gap:8px"><button>6</button><button>7</button></div>',
+        "#p:not([hidden]){display:flex}",
+      ),
+    );
+    const out = await runV3Audit(url, { browser, routes: ["/"], only: ["C30", "C51"] });
+    const c51 = out.results.find((r: { id: string }) => r.id === "C51");
+    expect(c51?.status, c51?.reason).toBe("PASS");
+  }, 180000);
+});
+
 describe("each bad page fails its check", () => {
   it.each(BAD.map((b) => [b.id, b] as const))(
     "%s fails on its bad fixture",
@@ -654,6 +671,20 @@ describe("decisions, baseline and printing", () => {
       ),
     );
     expect(r.status).toBe("PASS");
+  }, 60000);
+
+  it("real-site regression: a date field's parts are not a keyboard trap", async () => {
+    /* A browser date field takes one Tab per part while it stays focused; the walk read the
+       repeat as a loop and every control after it as unreachable (a housing request form). */
+    const r = await runOne(
+      server,
+      browser,
+      "C27",
+      doc(
+        '<a href="/a">Start</a><form><label for="d">Move-in date</label><input id="d" type="date"><label for="n">Nights</label><input id="n" type="number"><button>Send</button></form><a href="/b">End</a>',
+      ),
+    );
+    expect(r.status, r.reason).toBe("PASS");
   }, 60000);
 
   it("real-site regression: a link inside a closed details box is not unreachable", async () => {
