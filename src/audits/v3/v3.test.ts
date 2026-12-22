@@ -432,6 +432,24 @@ describe("C51 starts from its own page", () => {
   }, 180000);
 });
 
+describe("C30 presses each control from the page a visitor sees", () => {
+  it("real-site regression: a second opener of a dialog an earlier press left open is not dead", async () => {
+    /* A header dates button opened the picker dialog; C30 left it open, so the page's own
+       "Add dates" (the same dialog) changed nothing and read as "shows no response" (2026-12-22). */
+    const open = "document.getElementById('dp').showModal()";
+    const url = server.add(
+      doc(
+        `<button type="button" aria-haspopup="dialog" aria-controls="dp" onclick="${open}">Dates</button>` +
+          '<dialog id="dp"><p>Pick a day</p></dialog><p>Homes in this place</p>' +
+          `<button type="button" aria-haspopup="dialog" aria-controls="dp" onclick="${open}">Add dates</button>`,
+      ),
+    );
+    const out = await runV3Audit(url, { browser, routes: ["/"], only: ["C30"] });
+    const c30 = out.results.find((r: { id: string }) => r.id === "C30");
+    expect(c30?.status, c30?.reason).toBe("PASS");
+  }, 180000);
+});
+
 describe("each bad page fails its check", () => {
   it.each(BAD.map((b) => [b.id, b] as const))(
     "%s fails on its bad fixture",
