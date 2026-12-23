@@ -643,8 +643,18 @@ export const C30 = {
       ]
         .filter((e) => window.__v3.vis(e))
         .slice(0, 6);
+      // Each control is pressed from the page a visitor would see. A dialog an earlier press left
+      // open made a second opener of the same dialog look dead: the header's dates button opened
+      // the picker, then the page's own "Add dates" (same dialog) changed nothing (2026-12-22).
+      const shown = () =>
+        new Set([
+          ...document.querySelectorAll("dialog[open],details[open]"),
+          ...[...document.querySelectorAll("[popover]")].filter((p) => p.matches(":popover-open")),
+        ]);
       for (const el of ctrls) {
         tested++;
+        const before = shown();
+        const expandedBefore = el.getAttribute("aria-expanded");
         const ms = await new Promise((res) => {
           const t0 = performance.now();
           const mo = new MutationObserver(() => {
@@ -665,6 +675,22 @@ export const C30 = {
         });
         if (ms == null) bad.push(`${window.__v3.label(el)} shows no response`);
         else if (ms > 100) bad.push(`${window.__v3.label(el)} responds after ${Math.round(ms)} ms`);
+        // Put back what this press opened: close a dialog, popover or details it opened; a plain
+        // disclosure it expanded is pressed again. Then let those changes settle, so they are not
+        // read as the next control's response.
+        const opened = [...shown()].filter((e) => !before.has(e));
+        for (const e of opened) {
+          if (e instanceof HTMLDialogElement) e.close();
+          else if (e instanceof HTMLDetailsElement) e.open = false;
+          else e.hidePopover?.();
+        }
+        if (
+          !opened.length &&
+          expandedBefore === "false" &&
+          el.getAttribute("aria-expanded") === "true"
+        )
+          el.click();
+        await new Promise((r) => setTimeout(r, 150));
       }
       for (const el of document.querySelectorAll("a,button,input,select,summary,[role=button]")) {
         if (!window.__v3.vis(el)) continue;
