@@ -750,7 +750,7 @@ export const C32 = {
     const r = await page.evaluate(() => {
       const out = [];
       for (const m of new Set(window.__v3.moves))
-        if (!/addHitTarget|UtilityScript|<anonymous>/.test(m))
+        if (!/addHitTarget|UtilityScript|<anonymous>/.test(m) && !window.__v3.delegated(m))
           out.push(`mouse-move listener: ${m}`);
       for (const el of document.querySelectorAll("html,body,body *")) {
         const cs = getComputedStyle(el);

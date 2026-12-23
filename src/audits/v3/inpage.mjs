@@ -5,7 +5,8 @@
  * window.__v3 offers: rgba(css) any CSS color to [r,g,b,a]; effOpacity(el); vis(el); label(el);
  * leafs() every element with its own visible text; exempt(el) true inside a verbatim quote or
  * review; words(str); lum / contrast for WCAG math. It also records mouse-move listeners
- * (window.__v3.moves) and long tasks so the checks can read them later.
+ * (window.__v3.moves; delegated(m) is true for a framework adding every event type from one line)
+ * and long tasks so the checks can read them later.
  */
 export const INPAGE = String.raw`(() => {
   if (window.__v3) return;
@@ -62,13 +63,25 @@ export const INPAGE = String.raw`(() => {
     return base;
   };
   const moves = [];
+  // The event types each caller line added to each target. A framework's event delegation (React,
+  // which a Next.js App Router page hydrates onto the whole document) adds one listener per type
+  // from one helper line, mousemove among dozens; a mouse effect adds only the move events
+  // (2026-12-22, C32's first day out of probation).
+  const typesFrom = new Map();
   const orig = EventTarget.prototype.addEventListener;
   EventTarget.prototype.addEventListener = function (type, fn, opts) {
-    if (type === 'mousemove' || type === 'pointermove') {
-      let who = this === window ? 'window' : this === document ? 'document' : (this.tagName ? this.tagName.toLowerCase() : 'target');
-      moves.push(type + ' on ' + who + ' from ' + ((new Error().stack || '').split('\n')[2] || '').trim().slice(0, 90));
-    }
+    const who = this === window ? 'window' : this === document ? 'document' : (this.tagName ? this.tagName.toLowerCase() : 'target');
+    const key = who + ' from ' + ((new Error().stack || '').split('\n')[2] || '').trim().slice(0, 90);
+    if (!typesFrom.has(key)) typesFrom.set(key, new Set());
+    typesFrom.get(key).add(type);
+    if (type === 'mousemove' || type === 'pointermove') moves.push(type + ' on ' + key);
     return orig.call(this, type, fn, opts);
   };
-  window.__v3 = { rgba, effOpacity, vis, label, exempt, leafs, words, lum, contrast, bgOf, moves };
+  // True when the line that added this move listener also added click, keydown and at least six
+  // other types to the same target: delegation, not a mouse-follow effect.
+  const delegated = (m) => {
+    const t = typesFrom.get(m.replace(/^\S+ on /, ''));
+    return !!t && t.has('click') && t.has('keydown') && t.size >= 8;
+  };
+  window.__v3 = { rgba, effOpacity, vis, label, exempt, leafs, words, lum, contrast, bgOf, moves, delegated };
 })();`;

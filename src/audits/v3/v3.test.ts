@@ -432,6 +432,60 @@ describe("C51 starts from its own page", () => {
   }, 180000);
 });
 
+describe("C32 tells a framework's event delegation from a mouse effect", () => {
+  it("real-site regression: one helper adding every event type to the page is not a mouse effect", async () => {
+    /* React (a Next.js App Router page hydrates the whole document) adds one listener per event
+       type to the document from the same helper, mousemove among them. When C32 left probation on
+       2026-12-22 that read as a mouse-follow effect on every page of a Next.js site. */
+    const types = [
+      "click",
+      "keydown",
+      "keyup",
+      "input",
+      "change",
+      "focusin",
+      "focusout",
+      "pointerdown",
+      "pointerup",
+      "pointerover",
+      "mousedown",
+      "mouseup",
+      "mouseover",
+      "mousemove",
+      "pointermove",
+    ];
+    const url = server.add(
+      doc(
+        `<p>Homes</p><script>function listen(n){document.addEventListener(n,function(){},false)}${JSON.stringify(types)}.forEach(listen)</script>`,
+      ),
+    );
+    const out = await runV3Audit(url, {
+      browser,
+      routes: ["/"],
+      only: ["C32"],
+      today: "2027-01-01",
+    });
+    const c32 = out.results.find((r: { id: string }) => r.id === "C32");
+    expect(c32?.status, c32?.reason).toBe("PASS");
+  }, 180000);
+
+  it("a helper that adds only the move events still fails", async () => {
+    const url = server.add(
+      doc(
+        '<p>Homes</p><script>function follow(n){document.addEventListener(n,function(){})}["mousemove","pointermove"].forEach(follow)</script>',
+      ),
+    );
+    const out = await runV3Audit(url, {
+      browser,
+      routes: ["/"],
+      only: ["C32"],
+      today: "2027-01-01",
+    });
+    const c32 = out.results.find((r: { id: string }) => r.id === "C32");
+    expect(c32?.status, c32?.reason).toBe("FAIL");
+  }, 180000);
+});
+
 describe("C30 presses each control from the page a visitor sees", () => {
   it("real-site regression: a second opener of a dialog an earlier press left open is not dead", async () => {
     /* A header dates button opened the picker dialog; C30 left it open, so the page's own
